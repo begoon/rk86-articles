@@ -438,7 +438,7 @@ def main():
         a["_clean"] = clean_html(tune_headings(r["html"]), titles_to_url, 2)
         body_html = inject_bars(a["_clean"], bars)
         toc = headings(body_html)
-        words = len(re.findall(r"\w+", re.sub(r"<pre.*?</pre>|<[^>]+>", " ", body_html, flags=re.S)))
+        words = len(re.findall(r"\w+", re.sub(r"<pre.*?</pre>|<[^>]+>", " ", a["_clean"], flags=re.S)))
         a["words"] = words
         a["figures"] = body_html.count("<img ")
         prev_a = meta[i - 1] if i > 0 else None

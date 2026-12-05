@@ -231,7 +231,7 @@
   "source": "http://retro.h1.ru/RK86/Naladka/TapeProb.html",
   "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_04-87/%D0%9E_%D0%B2%D0%B2%D0%BE%D0%B4%D0%B5_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85_%D1%81_%D0%BC%D0%B0%D0%B3%D0%BD%D0%B8%D1%82%D0%BD%D0%BE%D0%B9_%D0%BB%D0%B5%D0%BD%D1%82%D1%8B",
   "url": "a/1987-04-o-vvode-dannykh-s-magnitnoy-lenty/",
-  "words": 1006,
+  "words": 988,
   "figures": 3,
   "dumps": [
    {
@@ -383,7 +383,7 @@
   "source": "http://retro.h1.ru/RK86/Programm/Modify.html",
   "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_08-87/%D0%9F%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0-%D0%BC%D0%BE%D0%B4%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%82%D0%BE%D1%80",
   "url": "a/1987-08-programma-modifikator/",
-  "words": 288,
+  "words": 270,
   "figures": 0,
   "dumps": [
    {
@@ -466,7 +466,7 @@
   "source": "http://retro.h1.ru/RK86/Morze/Morze.html",
   "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_10-87/%D0%9F%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0_%22%D0%9C%D0%BE%D1%80%D0%B7%D0%B5-%D1%82%D1%80%D0%B5%D0%BD%D0%B0%D0%B6%D0%B5%D1%80%22",
   "url": "a/1987-10-programma-morze-trenazher/",
-  "words": 794,
+  "words": 760,
   "figures": 0,
   "dumps": [
    {
@@ -571,7 +571,7 @@
   "source": "http://retro.h1.ru/RK86/Sound/Sintez.html",
   "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_12-87/%D0%9F%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BD%D1%8B%D0%B9_%D1%81%D0%B8%D0%BD%D1%82%D0%B5%D0%B7%D0%B0%D1%82%D0%BE%D1%80_%D1%80%D0%B5%D1%87%D0%B8",
   "url": "a/1987-12-programmnyy-sintezator-rechi/",
-  "words": 725,
+  "words": 691,
   "figures": 0,
   "dumps": [
    {
@@ -616,7 +616,7 @@
   "source": "http://retro.h1.ru/RK86/Bas_Serv/BasServ.php",
   "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_01-88/%D0%91%D0%B5%D0%B9%D1%81%D0%B8%D0%BA_%D0%A1%D0%B5%D1%80%D0%B2%D0%B8%D1%81",
   "url": "a/1988-01-beysik-servis/",
-  "words": 2128,
+  "words": 2055,
   "figures": 0,
   "dumps": [
    {
@@ -951,7 +951,7 @@
   "source": "http://retro.h1.ru/RK86/Games/Rally.php",
   "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_05,06-88/%D0%98%D0%B3%D1%80%D0%B0%D0%B5%D0%BC_%D0%B2_%D0%A0%D0%B0%D0%BB%D0%BB%D0%B8",
   "url": "a/1988-05-igraem-v-ralli/",
-  "words": 1583,
+  "words": 1553,
   "figures": 4,
   "dumps": [
    {
@@ -1698,7 +1698,7 @@
   "source": "http://retro.h1.ru/RK86/RS232/Terminal.php",
   "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_05-89/%D0%A2%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB_%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%D0%B0%D1%87%D0%B8_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85",
   "url": "a/1989-05-terminal-peredachi-dannykh/",
-  "words": 1583,
+  "words": 1499,
   "figures": 1,
   "dumps": [
    {
@@ -1996,7 +1996,7 @@
   "source": "http://retro.h1.ru/RK86/Windows/TestPNP.html",
   "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_03-90/%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80_%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D1%8F%D0%B5%D1%82_%D1%82%D1%80%D0%B0%D0%BD%D0%B7%D0%B8%D1%81%D1%82%D0%BE%D1%80%D1%8B",
   "url": "a/1990-03-kompyuter-proveryaet-tranzistory/",
-  "words": 468,
+  "words": 420,
   "figures": 1,
   "dumps": [
    {
@@ -2055,7 +2055,7 @@
   "source": "http://retro.h1.ru/RK86/WinBas/MakeWin.html",
   "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_04-90/%D0%9E%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F_%D0%BE%D0%BA%D0%BE%D0%BD_%D0%B2_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0%D1%85_%D0%BD%D0%B0_Basic",
   "url": "a/1990-04-organizatsiya-okon-v-programmakh-na-basic/",
-  "words": 1327,
+  "words": 1173,
   "figures": 0,
   "dumps": [
    {
@@ -2156,7 +2156,7 @@
   "source": "http://retro.h1.ru/RK86/WinBas/ReceiveMrz.html",
   "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_04-90/%D0%9F%D1%80%D0%B8%D0%BD%D0%B8%D0%BC%D0%B0%D0%B5%D0%BC_%D0%BC%D0%BE%D1%80%D0%B7%D1%8F%D0%BD%D0%BA%D1%83",
   "url": "a/1990-04-prinimaem-morzyanku/",
-  "words": 538,
+  "words": 453,
   "figures": 0,
   "dumps": [
    {
@@ -2703,7 +2703,7 @@
   "source": "http://retro.h1.ru/RK86/Basic/BasPoisk.php",
   "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_03-91/%D0%9F%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0_%D0%91%D0%95%D0%99%D0%A1%D0%98%D0%9A-%D0%9F%D0%9E%D0%98%D0%A1%D0%9A",
   "url": "a/1991-03-programma-beysik-poisk/",
-  "words": 1099,
+  "words": 1053,
   "figures": 0,
   "dumps": [
    {
@@ -3389,7 +3389,7 @@
   "source": "http://retro.h1.ru/RK86/KeyBrd/KeyMC7007.html",
   "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_12-91/%D0%9A%D0%BB%D0%B0%D0%B2%D0%B8%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D0%AD%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BD%D0%B8%D0%BA%D0%B0_%D0%9C%D0%A17007",
   "url": "a/1991-12-klaviatura-elektronika-ms7007/",
-  "words": 575,
+  "words": 446,
   "figures": 2,
   "dumps": [
    {
@@ -3523,7 +3523,7 @@
   "source": "http://retro.h1.ru/RK86/Floppy/Floppy.php",
   "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_1,2-93/%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80_%D0%BD%D0%B0%D0%BA%D0%BE%D0%BF%D0%B8%D1%82%D0%B5%D0%BB%D1%8F_%D0%BD%D0%B0_%D0%93%D0%9C%D0%94",
   "url": "a/1993-01-kontroller-nakopitelya-na-gmd/",
-  "words": 5101,
+  "words": 5042,
   "figures": 10,
   "dumps": [
    {
