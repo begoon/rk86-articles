@@ -3,7 +3,8 @@
 A catalog and searchable reader for the Радио-86РК articles printed in «Радио» magazine (1986–1997).
 The texts come from [emuverse.ru](https://emuverse.ru/wiki/Категория:Радио-86РК/Публикации).
 
-Site: https://demin.ws/rk86-articles/
+Site: https://articles.rk86.ru/ (also reachable as https://rk86.ru/articles). Programs from the dumps open
+in the [Радио-86РК emulator](https://rk86.ru) with one click.
 
 ## Contents
 
@@ -12,7 +13,7 @@ Site: https://demin.ws/rk86-articles/
 - Full-text search over articles and listings with [Pagefind](https://pagefind.app), including Russian stemming
 - [`data/catalog.json`](data/catalog.json): the catalog as machine-readable data
 - Binary images of the 33 hex dumps printed in the articles, with checksum verification (see below)
-- [`llms.txt`](https://demin.ws/rk86-articles/llms.txt), `llms-full.txt` and an `index.md` next to every
+- [`llms.txt`](https://articles.rk86.ru/llms.txt), `llms-full.txt` and an `index.md` next to every
   article page, so LLMs can read the site as Markdown ([llmstxt.org](https://llmstxt.org))
 
 ## Binary files from hex dumps

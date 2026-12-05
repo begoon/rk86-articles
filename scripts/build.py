@@ -191,6 +191,14 @@ STATUS_TEXT = {
 }
 
 
+EMULATOR = "https://rk86.ru/"
+
+
+def emulator_url(mode, rkr_path):
+    """rk86.ru autoload link: ?run= loads and starts, ?load= only loads."""
+    return f"{EMULATOR}?{mode}=" + urllib.parse.quote(llms.SITE + rkr_path, safe="")
+
+
 def process_dumps(raw_html, page_name, is_listing, out_dir, url_dir, stated_all):
     """Find hex dumps in a page, write .bin/.rkr files and return
     (records for catalog, {pre index: bar html})."""
@@ -245,7 +253,9 @@ def process_dumps(raw_html, page_name, is_listing, out_dir, url_dir, stated_all)
         records.append(rec)
         files = "".join(
             f'<span class="dump-seg"><span class="mono">{g["start"]}–{g["end"]} · {g["size"]} байт · КС {g["checksum"]}</span>'
-            f'<a class="chip" href="{g["_file"]}.bin" download>.bin</a><a class="chip" href="{g["_file"]}.rkr" download title="Формат ленты «Радио-86РК»: E6, начало, конец, данные, 00 00 E6, контрольная сумма">.rkr</a></span>'
+            f'<a class="chip" href="{g["_file"]}.bin" download>.bin</a><a class="chip" href="{g["_file"]}.rkr" download title="Формат ленты «Радио-86РК»: E6, начало, конец, данные, 00 00 E6, контрольная сумма">.rkr</a>'
+            f'<a class="chip run" href="{emulator_url("run", g["rkr"])}" target="_blank" rel="noopener" title="Загрузить в эмулятор rk86.ru и запустить с адреса {g["start"]}">▶ запустить</a>'
+            f'<a class="chip" href="{emulator_url("load", g["rkr"])}" target="_blank" rel="noopener" title="Загрузить в эмулятор rk86.ru без запуска">в эмулятор</a></span>'
             for g in segs
         )
         icon = {"ok": "ok", "fix": "fix", "warn": "warn", "err": "err"}
@@ -276,8 +286,8 @@ def inject_bars(cleaned, bars):
     return "".join(out)
 
 
-def page(title, body, depth, description="", extra_head="", body_class=""):
-    up = "../" * depth
+def page(title, body, depth, description="", extra_head="", body_class="", root=None):
+    up = root if root is not None else "../" * depth
     return f"""<!doctype html>
 <html lang="ru">
 <head>
@@ -298,6 +308,7 @@ def page(title, body, depth, description="", extra_head="", body_class=""):
   <button class="icon-btn nav-toggle" aria-label="Оглавление" data-action="nav">☰</button>
   <a class="brand" href="{up}index.html"><span class="brand-mark">РК</span><span class="brand-text">Радио-86РК <span class="muted">· публикации</span></span></a>
   <button class="search-trigger" data-action="search" aria-label="Поиск"><span>Поиск по статьям…</span><kbd>/</kbd></button>
+  <a class="emu-link" href="https://rk86.ru/" title="Эмулятор «Радио-86РК» в браузере">Эмулятор ↗</a>
   <button class="icon-btn" data-action="theme" aria-label="Тема">◐</button>
 </header>
 {body}
@@ -603,7 +614,7 @@ def main():
     (OUT / "llms-full.txt").write_text("\n\n".join(full), encoding="utf-8")
 
     (OUT / "404.html").write_text(
-        page("Не найдено · Радио-86РК", '<main class="home"><section class="hero"><div class="hero-text"><h1>?SN ERROR</h1><p class="lead">Страница не найдена. <a href="/rk86-articles/">К каталогу</a></p></div></section></main>', 0),
+        page("Не найдено · Радио-86РК", '<main class="home"><section class="hero"><div class="hero-text"><h1>?SN ERROR</h1><p class="lead">Страница не найдена. <a href="/">К каталогу</a></p></div></section></main>', 0, root="/"),
         encoding="utf-8",
     )
 
