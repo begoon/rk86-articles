@@ -1,0 +1,505 @@
+#!/usr/bin/env python3
+"""Build the static site into _site/ from data/raw (see fetch.py).
+
+Also writes data/catalog.json. Search index is built afterwards by Pagefind.
+"""
+
+import html
+import json
+import pathlib
+import re
+import shutil
+import urllib.parse
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+RAW = ROOT / "data" / "raw"
+IMAGES = ROOT / "data" / "images"
+STATIC = ROOT / "static"
+OUT = ROOT / "_site"
+
+WIKI = "https://emuverse.ru/wiki/"
+CATEGORY_URL = WIKI + urllib.parse.quote("Категория:Радио-86РК/Публикации")
+REPO_URL = "https://github.com/begoon/rk86-articles"
+PREFIX = "Радио-86РК/"
+
+MONTHS = ["", "январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"]
+
+TRANSLIT = dict(
+    zip(
+        "абвгдеёжзийклмнопрстуфхцчшщъыьэюя",
+        ["a", "b", "v", "g", "d", "e", "e", "zh", "z", "i", "y", "k", "l", "m", "n", "o", "p", "r", "s", "t", "u", "f", "kh", "ts", "ch", "sh", "shch", "", "y", "", "e", "yu", "ya"],
+    )
+)
+
+
+def slugify(s):
+    s = "".join(TRANSLIT.get(c, c) for c in s.lower())
+    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    return s
+
+
+def wiki_url(title):
+    return WIKI + urllib.parse.quote(title.replace(" ", "_"), safe="/:,")
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+# ---------------------------------------------------------------- metadata
+
+
+def parse_issue(label):
+    """'Радио 04-07-86' -> (1986, [4, 7], 'Радио № 4–7, 1986')"""
+    m = re.fullmatch(r"Радио (.+)-(\d\d)", label)
+    months_part, yy = m.group(1), int(m.group(2))
+    year = 1900 + yy
+    nums = [int(x) for x in re.split(r"[-,]", months_part)]
+    sep = "–" if "-" in months_part else ", "
+    pretty = f"«Радио» № {sep.join(str(n) for n in nums)}, {year}"
+    return year, nums, pretty
+
+
+def parse_template(wikitext):
+    m = re.search(r"\{\{ДИ\s*\|(.*?)\}\}", wikitext, re.S)
+    out = {}
+    if m:
+        for part in m.group(1).split("|"):
+            if "=" in part:
+                k, v = part.split("=", 1)
+                out[k.strip()] = v.strip()
+    return out
+
+
+NAME_RE = re.compile(r"([A-ZА-ЯЁ]\.\s*(?:[A-ZА-ЯЁ]\.\s*)?)([A-ZА-ЯЁ][A-ZА-ЯЁa-zа-яё-]+)")
+
+
+def parse_authors(s):
+    names = []
+    for initials, surname in NAME_RE.findall(s or ""):
+        initials = re.sub(r"\s+", "", initials).translate(str.maketrans("ABCEHKMOPTX", "АВСЕНКМОРТХ")).replace(".", ". ").strip()
+        surname = surname[0] + surname[1:].lower()
+        surname = "-".join(p[:1].upper() + p[1:] for p in surname.split("-"))
+        names.append(f"{initials} {surname}")
+    return names
+
+
+# ---------------------------------------------------------------- html cleanup
+
+
+def image_name(src):
+    src = urllib.parse.unquote(src)
+    m = re.search(r"/w/images/thumb/[0-9a-f]/[0-9a-f]{2}/([^/]+)/", src) or re.search(r"/w/images/[0-9a-f]/[0-9a-f]{2}/([^/?]+)", src)
+    return m.group(1) if m else None
+
+
+def clean_html(raw, titles_to_url, depth):
+    up = "../" * depth
+    s = raw
+    s = re.sub(r'^<div class="mw-parser-output">', "", s)
+    s = re.sub(r"</div>\s*$", "", s)
+    # copyright / source box (rendered into page header instead)
+    s = re.sub(r'<table cellspacing="8"[^>]*background-color:#f1f1de.*?</table>', "", s, count=1, flags=re.S)
+    # TOCright wrapper and plain TOC
+    s = re.sub(r'<table align="right"[^>]*>.*?</table>', "", s, flags=re.S)
+    s = re.sub(r'<div id="toc".*?</ul>\s*</div>', "", s, flags=re.S)
+    s = re.sub(r"<!--.*?-->", "", s, flags=re.S)
+
+    def img(m):
+        tag = m.group(0)
+        src = re.search(r'src="([^"]+)"', tag).group(1)
+        name = image_name(src)
+        if not name:
+            return tag
+        w = re.search(r'width="(\d+)"', tag)
+        h = re.search(r'height="(\d+)"', tag)
+        wh = (f' width="{w.group(1)}"' if w else "") + (f' height="{h.group(1)}"' if h else "")
+        return f'<img src="{up}images/{esc(name)}" alt=""{wh} loading="lazy" decoding="async">'
+
+    s = re.sub(r"<img [^>]*>", img, s)
+
+    def link(m):
+        attrs = m.group(1)
+        href = re.search(r'href="([^"]*)"', attrs)
+        if not href:
+            return m.group(0)
+        h = html.unescape(href.group(1))
+        if h.startswith("/wiki/"):
+            target = urllib.parse.unquote(h[6:])
+            frag = ""
+            if "#" in target:
+                target, frag = target.split("#", 1)
+                frag = "#" + frag
+            title = target.replace("_", " ")
+            if title.startswith("Файл:"):
+                return f'<a href="{up}images/{esc(title[5:].replace(" ", "_"))}" class="img-link">'
+            if title in titles_to_url:
+                return f'<a href="{up}{titles_to_url[title]}{esc(frag)}">'
+            return f'<a href="{esc(wiki_url(title))}{esc(frag)}" class="ext" rel="noopener">'
+        if h.startswith("/"):
+            return f'<a href="https://emuverse.ru{esc(h)}" class="ext" rel="noopener">'
+        if h.startswith("#"):
+            return f'<a href="{esc(h)}">'
+        return f'<a href="{esc(h)}" class="ext" rel="nofollow noopener">'
+
+    s = re.sub(r"<a ([^>]*)>", link, s)
+    # strip presentational attributes
+    junk = re.compile(r'\s(?:style|cellspacing|cellpadding|decoding|typeof|bgcolor|valign|width|height|border)="[^"]*"')
+    s = re.sub(r"<(?!img\b)([a-z0-9]+)(\s[^>]*)>", lambda m: f"<{m.group(1)}{junk.sub('', m.group(2))}>", s)
+    s = re.sub(r'<table([^>]*)\salign="center"', r'<table\1 data-center', s)
+    s = s.replace('<figcaption></figcaption>', "")
+    s = re.sub(r'<span class="mw-headline" id="([^"]+)">(.*?)</span>', r'\2', s)
+    # headings: keep ids for toc anchors
+    s = re.sub(r"<p>\s*<br\s*/?>\s*</p>", "", s)
+    # wrap tables for horizontal scrolling
+    s = re.sub(r"(<table.*?</table>)", r'<div class="table-wrap">\1</div>', s, flags=re.S)
+    return s.strip()
+
+
+def headings(s):
+    out = []
+    for m in re.finditer(r'<h([23]) id="([^"]+)">(.*?)</h\1>', s, re.S):
+        text = re.sub(r"<[^>]+>", "", m.group(3)).strip()
+        out.append((int(m.group(1)), m.group(2), html.unescape(text)))
+    return out
+
+
+def pre_text(raw_html):
+    blocks = re.findall(r"<pre[^>]*>(.*?)</pre>", raw_html, re.S)
+    return "\n\n".join(html.unescape(re.sub(r"<[^>]+>", "", b)).strip("\n") for b in blocks)
+
+
+def tune_headings(s):
+    """MediaWiki puts the id on the span; move it to the heading."""
+    return re.sub(r'<h([23])><span class="mw-headline" id="([^"]+)">(.*?)</span></h\1>', r'<h\1 id="\2">\3</h\1>', s, flags=re.S)
+
+
+# ---------------------------------------------------------------- templates
+
+
+def page(title, body, depth, description="", extra_head="", body_class=""):
+    up = "../" * depth
+    return f"""<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(description)}">
+<link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{up}style.css">
+<script>try{{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+{extra_head}
+</head>
+<body class="{body_class}" data-root="{up}">
+<header class="topbar">
+  <button class="icon-btn nav-toggle" aria-label="Оглавление" data-action="nav">☰</button>
+  <a class="brand" href="{up}index.html"><span class="brand-mark">РК</span><span class="brand-text">Радио-86РК <span class="muted">· публикации</span></span></a>
+  <button class="search-trigger" data-action="search" aria-label="Поиск"><span>Поиск по статьям…</span><kbd>/</kbd></button>
+  <button class="icon-btn" data-action="theme" aria-label="Тема">◐</button>
+</header>
+{body}
+<div class="search-modal" hidden>
+  <div class="search-backdrop" data-action="close"></div>
+  <div class="search-panel" role="dialog" aria-label="Поиск">
+    <div class="search-box">
+      <input type="search" placeholder="Искать: КР580ВГ75, ассемблер, Бейсик, магнитофон…" autocomplete="off" spellcheck="false">
+      <button class="icon-btn" data-action="close" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="search-filters"></div>
+    <div class="search-results" aria-live="polite"></div>
+    <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> выбор</span><span><kbd>Enter</kbd> открыть</span><span><kbd>Esc</kbd> закрыть</span></div>
+  </div>
+</div>
+<script src="{up}app.js" defer></script>
+</body>
+</html>
+"""
+
+
+def sidebar(articles, current_slug, depth):
+    up = "../" * depth
+    years = {}
+    for a in articles:
+        years.setdefault(a["year"], []).append(a)
+    parts = ['<nav class="sidebar" aria-label="Статьи по годам"><div class="sidebar-inner">']
+    for y, items in years.items():
+        open_ = any(a["slug"] == current_slug for a in items)
+        parts.append(f'<details class="year"{" open" if open_ else ""}><summary>{y} <span class="count">{len(items)}</span></summary><ul>')
+        for a in items:
+            cur = ' aria-current="page"' if a["slug"] == current_slug else ""
+            parts.append(f'<li><a href="{up}{a["url"]}"{cur}><span class="iss">{esc(a["issue_short"])}</span>{esc(a["name"])}</a></li>')
+        parts.append("</ul></details>")
+    parts.append("</div></nav>")
+    return "".join(parts)
+
+
+# ---------------------------------------------------------------- build
+
+
+def main():
+    recs = {}
+    for f in RAW.glob("*.json"):
+        if f.name == "index.json":
+            continue
+        r = json.loads(f.read_text(encoding="utf-8"))
+        recs[r["title"]] = r
+
+    # split into articles and subpages
+    articles, subs = {}, {}
+    for t, r in recs.items():
+        rest = t[len(PREFIX) :].split("/")
+        if len(rest) == 2:
+            articles[t] = r
+        else:
+            subs[t] = r
+
+    meta = []
+    for t, r in articles.items():
+        issue_label, name = t[len(PREFIX) :].split("/")
+        year, months, pretty = parse_issue(issue_label)
+        tpl = parse_template(r["wikitext"])
+        slug = f"{year}-{months[0]:02d}-{slugify(name)}"
+        meta.append(
+            {
+                "title": t,
+                "name": name,
+                "issue_label": issue_label,
+                "issue": pretty,
+                "issue_short": f"{'/'.join(f'{m:02d}' for m in months)}",
+                "year": year,
+                "months": months,
+                "slug": slug,
+                "url": f"a/{slug}/",
+                "authors": parse_authors(tpl.get("Автор", "")),
+                "authors_raw": tpl.get("Автор", ""),
+                "source": tpl.get("Источник", ""),
+                "emuverse": wiki_url(t),
+                "listings": [],
+            }
+        )
+    meta.sort(key=lambda a: (a["year"], a["months"][0], a["name"]))
+    by_title = {a["title"]: a for a in meta}
+
+    for t, r in sorted(subs.items()):
+        parent_title = PREFIX + "/".join(t[len(PREFIX) :].split("/")[:2])
+        parent = by_title[parent_title]
+        sub_name = t.split("/")[-1]
+        sub_slug = slugify(sub_name.replace(".txt", "")) or "listing"
+        tpl = parse_template(r["wikitext"])
+        parent["listings"].append(
+            {
+                "title": t,
+                "name": sub_name,
+                "slug": sub_slug,
+                "url": f"{parent['url']}{sub_slug}/",
+                "txt": f"{parent['url']}{sub_slug}/{sub_slug}.txt",
+                "source": tpl.get("Источник", "") or parent["source"],
+                "emuverse": wiki_url(t),
+            }
+        )
+    for a in meta:
+        a["listings"].sort(key=lambda s: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", s["name"])])
+
+    titles_to_url = {a["title"]: a["url"] for a in meta}
+    for a in meta:
+        for s in a["listings"]:
+            titles_to_url[s["title"]] = s["url"]
+
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
+    shutil.copytree(IMAGES, OUT / "images")
+    for f in STATIC.iterdir():
+        shutil.copy(f, OUT / f.name)
+    (OUT / ".nojekyll").write_text("")
+
+    # ---- article pages
+    for i, a in enumerate(meta):
+        r = articles[a["title"]]
+        body_html = clean_html(tune_headings(r["html"]), titles_to_url, 2)
+        toc = headings(body_html)
+        words = len(re.findall(r"\w+", re.sub(r"<pre.*?</pre>|<[^>]+>", " ", body_html, flags=re.S)))
+        a["words"] = words
+        a["figures"] = body_html.count("<img ")
+        prev_a = meta[i - 1] if i > 0 else None
+        next_a = meta[i + 1] if i + 1 < len(meta) else None
+
+        authors = ", ".join(a["authors"]) or esc(a["authors_raw"])
+        links = [f'<a href="{esc(a["emuverse"])}" class="chip ext" rel="noopener">emuverse</a>']
+        if a["source"]:
+            links.append(f'<a href="{esc(a["source"])}" class="chip ext" rel="nofollow noopener">первоисточник</a>')
+
+        aside = ""
+        if toc or a["listings"]:
+            items = "".join(f'<li class="l{lvl}"><a href="#{esc(hid)}">{esc(text)}</a></li>' for lvl, hid, text in toc)
+            lst = "".join(f'<li><a href="../../{s["url"]}">{esc(s["name"])}</a></li>' for s in a["listings"])
+            aside = '<aside class="toc"><div class="toc-inner">'
+            if items:
+                aside += f"<h2>Содержание</h2><ul>{items}</ul>"
+            if lst:
+                aside += f"<h2>Листинги</h2><ul>{lst}</ul>"
+            aside += "</div></aside>"
+
+        listings_block = ""
+        if a["listings"]:
+            cards = "".join(
+                f'<li><a href="../../{s["url"]}"><span class="lst-icon">▤</span>{esc(s["name"])}</a>'
+                f'<a class="dl" href="../../{s["txt"]}" download title="Скачать .txt">.txt ↓</a></li>'
+                for s in a["listings"]
+            )
+            listings_block = f'<section class="listings" id="listings"><h2>Листинги и таблицы</h2><ul>{cards}</ul></section>'
+
+        pager = '<nav class="pager">'
+        pager += f'<a class="prev" href="../../{prev_a["url"]}"><small>← {esc(prev_a["issue"])}</small>{esc(prev_a["name"])}</a>' if prev_a else "<span></span>"
+        pager += f'<a class="next" href="../../{next_a["url"]}"><small>{esc(next_a["issue"])} →</small>{esc(next_a["name"])}</a>' if next_a else "<span></span>"
+        pager += "</nav>"
+
+        body = f"""<div class="layout">
+{sidebar(meta, a["slug"], 2)}
+<main class="content" data-pagefind-body>
+<article class="article">
+  <header class="article-head">
+    <p class="kicker"><a href="../../index.html#y{a["year"]}" data-pagefind-ignore>{esc(a["issue"])}</a></p>
+    <h1 data-pagefind-meta="title">{esc(a["name"])}</h1>
+    <p class="byline">{esc(authors)}</p>
+    <p class="chips" data-pagefind-ignore>{"".join(links)}</p>
+    <span hidden data-pagefind-filter="Год">{a["year"]}</span>
+    <span hidden data-pagefind-filter="Тип">статья</span>
+    <span hidden data-pagefind-meta="issue">{esc(a["issue"])}</span>
+  </header>
+  <div class="prose">
+{body_html}
+  </div>
+  {listings_block}
+  <p class="copyright" data-pagefind-ignore>Материал защищён авторскими правами и опубликован в журнале «Радио». Размещён для образовательных некоммерческих целей; текст взят с <a href="{esc(a["emuverse"])}">emuverse.ru</a>.</p>
+</article>
+<div data-pagefind-ignore>{pager}</div>
+</main>
+{aside}
+</div>"""
+        d = OUT / a["url"]
+        d.mkdir(parents=True)
+        desc = f"{a['name']} — {a['issue']}. {', '.join(a['authors'])}"
+        (d / "index.html").write_text(page(f"{a['name']} · Радио-86РК", body, 2, desc, body_class="article-page"), encoding="utf-8")
+
+        # ---- listing pages
+        for s in a["listings"]:
+            sr = subs[s["title"]]
+            sbody = clean_html(tune_headings(sr["html"]), titles_to_url, 3)
+            text = pre_text(sr["html"])
+            sd = OUT / s["url"]
+            sd.mkdir(parents=True)
+            (sd / f"{s['slug']}.txt").write_text(text + "\n", encoding="utf-8")
+            s["lines"] = text.count("\n") + 1
+            siblings = "".join(
+                f'<a class="chip{" on" if o is s else ""}" href="../../../{o["url"]}">{esc(o["name"])}</a>' for o in a["listings"]
+            )
+            lbody = f"""<div class="layout">
+{sidebar(meta, a["slug"], 3)}
+<main class="content wide" data-pagefind-body>
+<article class="article listing-page">
+  <header class="article-head">
+    <p class="kicker" data-pagefind-ignore><a href="../../../index.html#y{a["year"]}">{esc(a["issue"])}</a> · <a href="../">{esc(a["name"])}</a></p>
+    <h1 data-pagefind-meta="title:{esc(a["name"])} — {esc(s["name"])}">{esc(s["name"])}</h1>
+    <p class="byline">к статье «<a href="../">{esc(a["name"])}</a>» · {esc(authors)}</p>
+    <p class="chips" data-pagefind-ignore>
+      <a class="chip primary" href="{esc(s["slug"])}.txt" download>Скачать .txt</a>
+      <button class="chip" data-action="copy">Копировать</button>
+      <button class="chip" data-action="wrap">Перенос строк</button>
+      <a href="{esc(s["emuverse"])}" class="chip ext" rel="noopener">emuverse</a>
+    </p>
+    <span hidden data-pagefind-filter="Год">{a["year"]}</span>
+    <span hidden data-pagefind-filter="Тип">листинг</span>
+    <span hidden data-pagefind-meta="issue">{esc(a["issue"])}</span>
+  </header>
+  {f'<p class="siblings" data-pagefind-ignore>{siblings}</p>' if len(a["listings"]) > 1 else ""}
+  <div class="prose listing">
+{sbody}
+  </div>
+</article>
+</main>
+</div>"""
+            (sd / "index.html").write_text(page(f"{s['name']} — {a['name']} · Радио-86РК", lbody, 3, f"{s['name']} к статье «{a['name']}», {a['issue']}"), encoding="utf-8")
+
+    # ---- home page
+    years = {}
+    for a in meta:
+        years.setdefault(a["year"], []).append(a)
+    timeline = "".join(f'<a href="#y{y}"><b>{y}</b><span>{len(v)}</span></a>' for y, v in years.items())
+    rows = []
+    for y, items in years.items():
+        rows.append(f'<tbody id="y{y}" data-year="{y}"><tr class="year-row"><th colspan="4">{y}</th></tr>')
+        for a in items:
+            lst = f'<span class="badge" title="листинги">▤ {len(a["listings"])}</span>' if a["listings"] else ""
+            fig = f'<span class="badge" title="рисунки">◫ {a["figures"]}</span>' if a["figures"] else ""
+            hay = " ".join([a["name"], a["issue"], a["authors_raw"], " ".join(a["authors"])]).lower()
+            rows.append(
+                f'<tr data-hay="{esc(hay)}" data-sort-issue="{a["year"]}{a["months"][0]:02d}" data-sort-title="{esc(a["name"].lower())}" data-sort-author="{esc((a["authors"] or [a["authors_raw"]])[0].split(" ")[-1].lower())}">'
+                f'<td class="c-issue">{esc(a["issue_short"])}.{str(a["year"])[2:]}</td>'
+                f'<td class="c-title"><a href="{a["url"]}">{esc(a["name"])}</a></td>'
+                f'<td class="c-author">{esc(", ".join(a["authors"]) or a["authors_raw"])}</td>'
+                f'<td class="c-extra">{lst}{fig}</td></tr>'
+            )
+        rows.append("</tbody>")
+    n_listings = sum(len(a["listings"]) for a in meta)
+    n_figs = sum(a["figures"] for a in meta)
+    home = f"""<main class="home">
+<section class="hero">
+  <div class="hero-text">
+    <h1>Радио-86РК в журнале «Радио»</h1>
+    <p class="lead">Все статьи о Радио-86РК, вышедшие в журнале «Радио» с {meta[0]["year"]} по {meta[-1]["year"]} год: схемы, доработки, программы и листинги в кодах. Есть полнотекстовый поиск, в том числе по листингам.</p>
+    <p class="stats"><span><b>{len(meta)}</b> статей</span><span><b>{n_listings}</b> листингов</span><span><b>{n_figs}</b> рисунков</span><span><b>{meta[0]["year"]}–{meta[-1]["year"]}</b></span></p>
+    <button class="hero-search" data-action="search"><span>Поиск по статьям и листингам…</span><kbd>/</kbd></button>
+  </div>
+  <pre class="hero-screen" aria-hidden="true">РАДИО-86РК
+-->D0,FF
+0000 C3 13 00 C3 2A 00 AF 0C
+0008 00 00 47 0C 50 02 C0 00
+-->G6000
+<span class="cursor">█</span></pre>
+</section>
+<nav class="timeline" aria-label="Годы">{timeline}</nav>
+<section class="catalog">
+  <div class="catalog-bar">
+    <input type="search" id="filter" placeholder="Фильтр по названию, автору, номеру…" autocomplete="off">
+    <div class="sort" role="group" aria-label="Сортировка">
+      <button data-sort="issue" class="on">по номеру</button><button data-sort="title">по названию</button><button data-sort="author">по автору</button>
+    </div>
+  </div>
+  <table class="catalog-table" id="catalog">
+    <thead><tr><th>№</th><th>Статья</th><th>Авторы</th><th></th></tr></thead>
+    {"".join(rows)}
+  </table>
+  <p class="empty" hidden>Ничего не найдено. Попробуйте <button class="linkish" data-action="search">полнотекстовый поиск</button>.</p>
+</section>
+<footer class="foot">
+  <p>Тексты взяты из раздела <a href="{CATEGORY_URL}">Радио-86РК/Публикации</a> на emuverse.ru. Статьи защищены авторскими правами и размещены для образовательных некоммерческих целей. Каталог: <a href="catalog.json">catalog.json</a> · <a href="{REPO_URL}">исходный код</a>.</p>
+</footer>
+</main>"""
+    (OUT / "index.html").write_text(
+        page("Радио-86РК · публикации в журнале «Радио»", home, 0, "Каталог и поиск по статьям о Радио-86РК из журнала «Радио», 1986–1996", body_class="home-page"),
+        encoding="utf-8",
+    )
+
+    (OUT / "404.html").write_text(
+        page("Не найдено · Радио-86РК", '<main class="home"><section class="hero"><div class="hero-text"><h1>?SN ERROR</h1><p class="lead">Страница не найдена. <a href="/rk86-articles/">К каталогу</a></p></div></section></main>', 0),
+        encoding="utf-8",
+    )
+
+    catalog = [
+        {k: a[k] for k in ("slug", "name", "issue", "issue_label", "year", "months", "authors", "source", "emuverse", "url", "words", "figures")}
+        | {"listings": [{k: s[k] for k in ("name", "url", "txt", "source", "emuverse", "lines")} for s in a["listings"]]}
+        for a in meta
+    ]
+    text = json.dumps(catalog, ensure_ascii=False, indent=1)
+    (ROOT / "data" / "catalog.json").write_text(text + "\n", encoding="utf-8")
+    (OUT / "catalog.json").write_text(text + "\n", encoding="utf-8")
+    print(f"{len(meta)} articles, {n_listings} listings, {n_figs} figures -> {OUT}")
+
+
+if __name__ == "__main__":
+    main()
