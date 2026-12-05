@@ -3,7 +3,7 @@
 A catalog and searchable reader for the Радио-86РК articles printed in «Радио» magazine (1986–1997).
 The texts come from [emuverse.ru](https://emuverse.ru/wiki/Категория:Радио-86РК/Публикации).
 
-Site: https://begoon.github.io/rk86-articles/
+Site: https://demin.ws/rk86-articles/
 
 ## Contents
 
