@@ -20,6 +20,7 @@
   "url": "a/1986-04-klaviatura/",
   "words": 899,
   "figures": 0,
+  "dumps": [],
   "listings": []
  },
  {
@@ -43,6 +44,7 @@
   "url": "a/1986-04-protsessornyy-modul/",
   "words": 3947,
   "figures": 0,
+  "dumps": [],
   "listings": []
  },
  {
@@ -66,6 +68,7 @@
   "url": "a/1986-08-programmnoe-obespechenie/",
   "words": 2333,
   "figures": 0,
+  "dumps": [],
   "listings": []
  },
  {
@@ -85,6 +88,7 @@
   "url": "a/1986-10-radio-o-radio-86rk/",
   "words": 1954,
   "figures": 6,
+  "dumps": [],
   "listings": []
  },
  {
@@ -104,6 +108,7 @@
   "url": "a/1986-11-blok-pitaniya/",
   "words": 2110,
   "figures": 1,
+  "dumps": [],
   "listings": []
  },
  {
@@ -126,6 +131,7 @@
   "url": "a/1986-12-dlya-sobirayushchikh-radio-86rk/",
   "words": 672,
   "figures": 0,
+  "dumps": [],
   "listings": []
  },
  {
@@ -145,6 +151,7 @@
   "url": "a/1987-01-beysik-dlya-radio-86rk/",
   "words": 1169,
   "figures": 0,
+  "dumps": [],
   "listings": []
  },
  {
@@ -165,6 +172,7 @@
   "url": "a/1987-02-kompyuternye-igry/",
   "words": 3016,
   "figures": 1,
+  "dumps": [],
   "listings": []
  },
  {
@@ -184,6 +192,7 @@
   "url": "a/1987-03-pzu-dlya-beysika/",
   "words": 303,
   "figures": 1,
+  "dumps": [],
   "listings": []
  },
  {
@@ -204,6 +213,7 @@
   "url": "a/1987-04-nemnogo-o-programmirovanii/",
   "words": 2861,
   "figures": 0,
+  "dumps": [],
   "listings": []
  },
  {
@@ -221,8 +231,29 @@
   "source": "http://retro.h1.ru/RK86/Naladka/TapeProb.html",
   "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_04-87/%D0%9E_%D0%B2%D0%B2%D0%BE%D0%B4%D0%B5_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85_%D1%81_%D0%BC%D0%B0%D0%B3%D0%BD%D0%B8%D1%82%D0%BD%D0%BE%D0%B9_%D0%BB%D0%B5%D0%BD%D1%82%D1%8B",
   "url": "a/1987-04-o-vvode-dannykh-s-magnitnoy-lenty/",
-  "words": 988,
+  "words": 1003,
   "figures": 3,
+  "dumps": [
+   {
+    "label": "Коды программы",
+    "status": "ok",
+    "verified": false,
+    "line_checksums": null,
+    "block_checksums": null,
+    "stated_checksums": [],
+    "segments": [
+     {
+      "start": "3000",
+      "end": "3070",
+      "size": 113,
+      "checksum": "7F59",
+      "bin": "a/1987-04-o-vvode-dannykh-s-magnitnoy-lenty/kody-programmy.bin",
+      "rkr": "a/1987-04-o-vvode-dannykh-s-magnitnoy-lenty/kody-programmy.rkr"
+     }
+    ],
+    "notes": []
+   }
+  ],
   "listings": [
    {
     "name": "Программа",
@@ -230,7 +261,8 @@
     "txt": "a/1987-04-o-vvode-dannykh-s-magnitnoy-lenty/programma/programma.txt",
     "source": "http://retro.h1.ru/RK86/Naladka/TapeProb.html",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_04-87/%D0%9E_%D0%B2%D0%B2%D0%BE%D0%B4%D0%B5_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85_%D1%81_%D0%BC%D0%B0%D0%B3%D0%BD%D0%B8%D1%82%D0%BD%D0%BE%D0%B9_%D0%BB%D0%B5%D0%BD%D1%82%D1%8B/%D0%9F%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0",
-    "lines": 57
+    "lines": 57,
+    "dumps": []
    }
   ]
  },
@@ -252,6 +284,7 @@
   "url": "a/1987-05-esli-net-kr580vg75/",
   "words": 2412,
   "figures": 5,
+  "dumps": [],
   "listings": []
  },
  {
@@ -271,6 +304,7 @@
   "url": "a/1987-05-spravochnye-tablitsy/",
   "words": 348,
   "figures": 3,
+  "dumps": [],
   "listings": []
  },
  {
@@ -288,6 +322,7 @@
   "url": "a/1987-05-chto-takoe-kontrolnaya-summa/",
   "words": 684,
   "figures": 0,
+  "dumps": [],
   "listings": []
  },
  {
@@ -307,6 +342,7 @@
   "url": "a/1987-06-o-zamene-mikroskhem/",
   "words": 233,
   "figures": 3,
+  "dumps": [],
   "listings": []
  },
  {
@@ -328,6 +364,7 @@
   "url": "a/1987-07-redaktor-i-assembler/",
   "words": 2433,
   "figures": 0,
+  "dumps": [],
   "listings": []
  },
  {
@@ -346,8 +383,29 @@
   "source": "http://retro.h1.ru/RK86/Programm/Modify.html",
   "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_08-87/%D0%9F%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0-%D0%BC%D0%BE%D0%B4%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%82%D0%BE%D1%80",
   "url": "a/1987-08-programma-modifikator/",
-  "words": 270,
+  "words": 285,
   "figures": 0,
+  "dumps": [
+   {
+    "label": "Коды программы",
+    "status": "ok",
+    "verified": false,
+    "line_checksums": null,
+    "block_checksums": null,
+    "stated_checksums": [],
+    "segments": [
+     {
+      "start": "1000",
+      "end": "121F",
+      "size": 544,
+      "checksum": "82DD",
+      "bin": "a/1987-08-programma-modifikator/kody-programmy.bin",
+      "rkr": "a/1987-08-programma-modifikator/kody-programmy.rkr"
+     }
+    ],
+    "notes": []
+   }
+  ],
   "listings": []
  },
  {
@@ -369,6 +427,7 @@
   "url": "a/1987-08-programmator-pzu/",
   "words": 3158,
   "figures": 11,
+  "dumps": [],
   "listings": []
  },
  {
@@ -389,6 +448,7 @@
   "url": "a/1987-10-prinimaem-rtty/",
   "words": 965,
   "figures": 0,
+  "dumps": [],
   "listings": []
  },
  {
@@ -406,8 +466,34 @@
   "source": "http://retro.h1.ru/RK86/Morze/Morze.html",
   "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_10-87/%D0%9F%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0_%22%D0%9C%D0%BE%D1%80%D0%B7%D0%B5-%D1%82%D1%80%D0%B5%D0%BD%D0%B0%D0%B6%D0%B5%D1%80%22",
   "url": "a/1987-10-programma-morze-trenazher/",
-  "words": 760,
+  "words": 791,
   "figures": 0,
+  "dumps": [
+   {
+    "label": "Коды программы",
+    "status": "ok",
+    "verified": false,
+    "line_checksums": null,
+    "block_checksums": null,
+    "stated_checksums": [],
+    "segments": [
+     {
+      "start": "19F0",
+      "end": "1ABF",
+      "size": 208,
+      "checksum": "C393",
+      "bin": "a/1987-10-programma-morze-trenazher/kody-programmy.bin",
+      "rkr": "a/1987-10-programma-morze-trenazher/kody-programmy.rkr"
+     }
+    ],
+    "notes": [
+     {
+      "kind": "fix",
+      "text": "Исправлено распознавание 21 знаков (буквы кириллицы, O→0, P→F и т. п.)."
+     }
+    ]
+   }
+  ],
   "listings": []
  },
  {
@@ -427,6 +513,7 @@
   "url": "a/1987-11-taymer-kr580vi53/",
   "words": 2911,
   "figures": 3,
+  "dumps": [],
   "listings": []
  },
  {
@@ -446,6 +533,7 @@
   "url": "a/1987-12-vechnyy-kalendar/",
   "words": 243,
   "figures": 0,
+  "dumps": [],
   "listings": []
  },
  {
@@ -465,6 +553,7 @@
   "url": "a/1987-12-dinamicheskoe-pitanie-pzu/",
   "words": 499,
   "figures": 2,
+  "dumps": [],
   "listings": []
  },
  {
@@ -482,8 +571,34 @@
   "source": "http://retro.h1.ru/RK86/Sound/Sintez.html",
   "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_12-87/%D0%9F%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BD%D1%8B%D0%B9_%D1%81%D0%B8%D0%BD%D1%82%D0%B5%D0%B7%D0%B0%D1%82%D0%BE%D1%80_%D1%80%D0%B5%D1%87%D0%B8",
   "url": "a/1987-12-programmnyy-sintezator-rechi/",
-  "words": 691,
+  "words": 722,
   "figures": 0,
+  "dumps": [
+   {
+    "label": "Коды программы",
+    "status": "ok",
+    "verified": false,
+    "line_checksums": null,
+    "block_checksums": null,
+    "stated_checksums": [],
+    "segments": [
+     {
+      "start": "3000",
+      "end": "309F",
+      "size": 160,
+      "checksum": "A976",
+      "bin": "a/1987-12-programmnyy-sintezator-rechi/kody-programmy.bin",
+      "rkr": "a/1987-12-programmnyy-sintezator-rechi/kody-programmy.rkr"
+     }
+    ],
+    "notes": [
+     {
+      "kind": "fix",
+      "text": "Исправлено распознавание 8 знаков (буквы кириллицы, O→0, P→F и т. п.)."
+     }
+    ]
+   }
+  ],
   "listings": []
  },
  {
@@ -501,8 +616,54 @@
   "source": "http://retro.h1.ru/RK86/Bas_Serv/BasServ.php",
   "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_01-88/%D0%91%D0%B5%D0%B9%D1%81%D0%B8%D0%BA_%D0%A1%D0%B5%D1%80%D0%B2%D0%B8%D1%81",
   "url": "a/1988-01-beysik-servis/",
-  "words": 2055,
+  "words": 2122,
   "figures": 0,
+  "dumps": [
+   {
+    "label": "Коды программы",
+    "status": "warn",
+    "verified": false,
+    "line_checksums": null,
+    "block_checksums": null,
+    "stated_checksums": [],
+    "segments": [
+     {
+      "start": "0490",
+      "end": "04DA",
+      "size": 75,
+      "checksum": "C4BC",
+      "bin": "a/1988-01-beysik-servis/kody-programmy-0490.bin",
+      "rkr": "a/1988-01-beysik-servis/kody-programmy-0490.rkr"
+     },
+     {
+      "start": "19EE",
+      "end": "1CFF",
+      "size": 786,
+      "checksum": "B259",
+      "bin": "a/1988-01-beysik-servis/kody-programmy-19ee.bin",
+      "rkr": "a/1988-01-beysik-servis/kody-programmy-19ee.rkr"
+     }
+    ],
+    "notes": [
+     {
+      "kind": "fix",
+      "text": "Адрес строки «1EB0» исправлен на 1BB0 по соседним строкам."
+     },
+     {
+      "kind": "fix",
+      "text": "Адрес строки «1995» исправлен на 04D0 по соседним строкам."
+     },
+     {
+      "kind": "fix",
+      "text": "Исправлено распознавание 51 знаков (буквы кириллицы, O→0, P→F и т. п.)."
+     },
+     {
+      "kind": "warn",
+      "text": "Строки таблицы идут не по порядку адресов; в файле они упорядочены."
+     }
+    ]
+   }
+  ],
   "listings": []
  },
  {
@@ -523,6 +684,7 @@
   "url": "a/1988-02-programmirovanie-odnokratno-programmiruemykh-pzu/",
   "words": 2568,
   "figures": 1,
+  "dumps": [],
   "listings": [
    {
     "name": "HexEdit.txt",
@@ -530,7 +692,45 @@
     "txt": "a/1988-02-programmirovanie-odnokratno-programmiruemykh-pzu/hexedit/hexedit.txt",
     "source": "http://retro.h1.ru/RK86/PrgOZU/BurnPPZU.php",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_02-88/%D0%9F%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%BE%D0%B4%D0%BD%D0%BE%D0%BA%D1%80%D0%B0%D1%82%D0%BD%D0%BE_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D1%83%D0%B5%D0%BC%D1%8B%D1%85_%D0%9F%D0%97%D0%A3/HexEdit.txt",
-    "lines": 263
+    "lines": 263,
+    "dumps": [
+     {
+      "label": "HexEdit.txt",
+      "status": "ok",
+      "verified": true,
+      "line_checksums": {
+       "algo": "rk-full",
+       "lines": 234,
+       "bad": 0
+      },
+      "block_checksums": {
+       "algo": "rk-full",
+       "blocks": 15,
+       "bad": 0
+      },
+      "stated_checksums": [],
+      "segments": [
+       {
+        "start": "0000",
+        "end": "0E9F",
+        "size": 3744,
+        "checksum": "F4D0",
+        "bin": "a/1988-02-programmirovanie-odnokratno-programmiruemykh-pzu/hexedit/hexedit.bin",
+        "rkr": "a/1988-02-programmirovanie-odnokratno-programmiruemykh-pzu/hexedit/hexedit.rkr"
+       }
+      ],
+      "notes": [
+       {
+        "kind": "ok",
+        "text": "Все построчные контрольные суммы (234) совпали (алгоритм МОНИТОРа, все байты в старшем разряде)."
+       },
+       {
+        "kind": "ok",
+        "text": "Все контрольные суммы блоков (15) совпали (алгоритм МОНИТОРа, все байты в старшем разряде)."
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -552,6 +752,7 @@
   "url": "a/1988-03-dizassembler/",
   "words": 2082,
   "figures": 0,
+  "dumps": [],
   "listings": [
    {
     "name": "EditDasm.txt",
@@ -559,7 +760,59 @@
     "txt": "a/1988-03-dizassembler/editdasm/editdasm.txt",
     "source": "http://retro.h1.ru/RK86/Edit/DizAsm.php",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_03-88/%D0%94%D0%B8%D0%B7%D0%B0%D1%81%D1%81%D0%B5%D0%BC%D0%B1%D0%BB%D0%B5%D1%80/EditDasm.txt",
-    "lines": 287
+    "lines": 287,
+    "dumps": [
+     {
+      "label": "EditDasm.txt",
+      "status": "ok",
+      "verified": true,
+      "line_checksums": {
+       "algo": "rk-full",
+       "lines": 256,
+       "bad": 0
+      },
+      "block_checksums": {
+       "algo": "rk-full",
+       "blocks": 16,
+       "bad": 0
+      },
+      "stated_checksums": [
+       {
+        "start": "0000",
+        "end": "0FFF",
+        "stated": [
+         "5422"
+        ],
+        "computed": "5422",
+        "ok": true
+       }
+      ],
+      "segments": [
+       {
+        "start": "0000",
+        "end": "0FFF",
+        "size": 4096,
+        "checksum": "5422",
+        "bin": "a/1988-03-dizassembler/editdasm/editdasm.bin",
+        "rkr": "a/1988-03-dizassembler/editdasm/editdasm.rkr"
+       }
+      ],
+      "notes": [
+       {
+        "kind": "ok",
+        "text": "Все построчные контрольные суммы (256) совпали (алгоритм МОНИТОРа, все байты в старшем разряде)."
+       },
+       {
+        "kind": "ok",
+        "text": "Все контрольные суммы блоков (16) совпали (алгоритм МОНИТОРа, все байты в старшем разряде)."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0000–0FFF совпала с указанной в таблице контрольных сумм статьи: 5422."
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -580,6 +833,7 @@
   "url": "a/1988-03-peremeshchayushchiy-zagruzchik/",
   "words": 685,
   "figures": 0,
+  "dumps": [],
   "listings": []
  },
  {
@@ -599,6 +853,7 @@
   "url": "a/1988-04-programma-obrabotki-tekstov-na-beysike/",
   "words": 971,
   "figures": 0,
+  "dumps": [],
   "listings": [
    {
     "name": "Таблица 1",
@@ -606,7 +861,37 @@
     "txt": "a/1988-04-programma-obrabotki-tekstov-na-beysike/tablitsa-1/tablitsa-1.txt",
     "source": "http://retro.h1.ru/RK86/Basic/TxtBas.php",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_04-88/%D0%9F%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0_%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B8_%D1%82%D0%B5%D0%BA%D1%81%D1%82%D0%BE%D0%B2_%D0%BD%D0%B0_%D0%91%D0%B5%D0%B9%D1%81%D0%B8%D0%BA%D0%B5/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0_1",
-    "lines": 75
+    "lines": 75,
+    "dumps": [
+     {
+      "label": "Таблица 1",
+      "status": "ok",
+      "verified": false,
+      "line_checksums": null,
+      "block_checksums": null,
+      "stated_checksums": [],
+      "segments": [
+       {
+        "start": "6000",
+        "end": "64AF",
+        "size": 1200,
+        "checksum": "0CEB",
+        "bin": "a/1988-04-programma-obrabotki-tekstov-na-beysike/tablitsa-1/tablitsa-1.bin",
+        "rkr": "a/1988-04-programma-obrabotki-tekstov-na-beysike/tablitsa-1/tablitsa-1.rkr"
+       }
+      ],
+      "notes": [
+       {
+        "kind": "fix",
+        "text": "Адрес строки «6BF0» исправлен на 60F0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «635B» исправлен на 6350 по соседним строкам."
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -627,6 +912,7 @@
   "url": "a/1988-04-programma-multimetr/",
   "words": 1590,
   "figures": 1,
+  "dumps": [],
   "listings": [
    {
     "name": "Таблица 1",
@@ -634,7 +920,8 @@
     "txt": "a/1988-04-programma-multimetr/tablitsa-1/tablitsa-1.txt",
     "source": "http://retro.h1.ru/RK86/Multim/Multimet.php",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_04-88/%D0%9F%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0-%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BC%D0%B5%D1%82%D1%80/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0_1",
-    "lines": 116
+    "lines": 116,
+    "dumps": []
    },
    {
     "name": "Таблица 2",
@@ -642,7 +929,8 @@
     "txt": "a/1988-04-programma-multimetr/tablitsa-2/tablitsa-2.txt",
     "source": "http://retro.h1.ru/RK86/Multim/Multimet.php",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_04-88/%D0%9F%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0-%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BC%D0%B5%D1%82%D1%80/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0_2",
-    "lines": 71
+    "lines": 71,
+    "dumps": []
    }
   ]
  },
@@ -663,8 +951,34 @@
   "source": "http://retro.h1.ru/RK86/Games/Rally.php",
   "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_05,06-88/%D0%98%D0%B3%D1%80%D0%B0%D0%B5%D0%BC_%D0%B2_%D0%A0%D0%B0%D0%BB%D0%BB%D0%B8",
   "url": "a/1988-05-igraem-v-ralli/",
-  "words": 1553,
+  "words": 1580,
   "figures": 4,
+  "dumps": [
+   {
+    "label": "Таблица 1",
+    "status": "ok",
+    "verified": false,
+    "line_checksums": null,
+    "block_checksums": null,
+    "stated_checksums": [],
+    "segments": [
+     {
+      "start": "0000",
+      "end": "045F",
+      "size": 1120,
+      "checksum": "23A6",
+      "bin": "a/1988-05-igraem-v-ralli/tablitsa-1.bin",
+      "rkr": "a/1988-05-igraem-v-ralli/tablitsa-1.rkr"
+     }
+    ],
+    "notes": [
+     {
+      "kind": "fix",
+      "text": "Адрес строки «03B8» исправлен на 03B0 по соседним строкам."
+     }
+    ]
+   }
+  ],
   "listings": []
  },
  {
@@ -684,6 +998,7 @@
   "url": "a/1988-05-pishem-peremeshchaemye-programmy/",
   "words": 764,
   "figures": 0,
+  "dumps": [],
   "listings": []
  },
  {
@@ -705,6 +1020,7 @@
   "url": "a/1988-07-eshche-raz-o-naladke/",
   "words": 3968,
   "figures": 1,
+  "dumps": [],
   "listings": []
  },
  {
@@ -724,6 +1040,7 @@
   "url": "a/1988-07-kompyuter-pomogaet-nastroit-televizor/",
   "words": 222,
   "figures": 0,
+  "dumps": [],
   "listings": []
  },
  {
@@ -744,6 +1061,7 @@
   "url": "a/1988-08-beysik-mikron/",
   "words": 2945,
   "figures": 0,
+  "dumps": [],
   "listings": [
    {
     "name": "Таблица 1",
@@ -751,7 +1069,462 @@
     "txt": "a/1988-08-beysik-mikron/tablitsa-1/tablitsa-1.txt",
     "source": "http://retro.h1.ru/RK86/Bas_Micron/BasMicTbl1.txt",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_08-88/%D0%91%D0%B5%D0%B9%D1%81%D0%B8%D0%BA_%D0%9C%D0%98%D0%9A%D0%A0%D0%9E%D0%9D/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0_1",
-    "lines": 576
+    "lines": 576,
+    "dumps": [
+     {
+      "label": "Таблица 1",
+      "status": "ok",
+      "verified": true,
+      "line_checksums": {
+       "algo": "rk-full",
+       "lines": 512,
+       "bad": 0
+      },
+      "block_checksums": {
+       "algo": "rk-full",
+       "blocks": 32,
+       "bad": 0
+      },
+      "stated_checksums": [
+       {
+        "start": "0000",
+        "end": "00FF",
+        "stated": [
+         "A85E"
+        ],
+        "computed": "A85E",
+        "ok": true
+       },
+       {
+        "start": "0000",
+        "end": "1FFF",
+        "stated": [
+         "55C1"
+        ],
+        "computed": "55C1",
+        "ok": true
+       },
+       {
+        "start": "0100",
+        "end": "01FF",
+        "stated": [
+         "C163"
+        ],
+        "computed": "C163",
+        "ok": true
+       },
+       {
+        "start": "0200",
+        "end": "02FF",
+        "stated": [
+         "61B6"
+        ],
+        "computed": "61B6",
+        "ok": true
+       },
+       {
+        "start": "0300",
+        "end": "03FF",
+        "stated": [
+         "5D10"
+        ],
+        "computed": "5D10",
+        "ok": true
+       },
+       {
+        "start": "0400",
+        "end": "04FF",
+        "stated": [
+         "2BC9"
+        ],
+        "computed": "2BC9",
+        "ok": true
+       },
+       {
+        "start": "0500",
+        "end": "05FF",
+        "stated": [
+         "175B"
+        ],
+        "computed": "175B",
+        "ok": true
+       },
+       {
+        "start": "0600",
+        "end": "06FF",
+        "stated": [
+         "C956"
+        ],
+        "computed": "C956",
+        "ok": true
+       },
+       {
+        "start": "0700",
+        "end": "07FF",
+        "stated": [
+         "5991"
+        ],
+        "computed": "5991",
+        "ok": true
+       },
+       {
+        "start": "0800",
+        "end": "08FF",
+        "stated": [
+         "AA4A"
+        ],
+        "computed": "AA4A",
+        "ok": true
+       },
+       {
+        "start": "0900",
+        "end": "09FF",
+        "stated": [
+         "1B65"
+        ],
+        "computed": "1B65",
+        "ok": true
+       },
+       {
+        "start": "0A00",
+        "end": "0AFF",
+        "stated": [
+         "E7F6"
+        ],
+        "computed": "E7F6",
+        "ok": true
+       },
+       {
+        "start": "0B00",
+        "end": "0BFF",
+        "stated": [
+         "C941"
+        ],
+        "computed": "C941",
+        "ok": true
+       },
+       {
+        "start": "0C00",
+        "end": "0CFF",
+        "stated": [
+         "37E5"
+        ],
+        "computed": "37E5",
+        "ok": true
+       },
+       {
+        "start": "0D00",
+        "end": "0DFF",
+        "stated": [
+         "D336"
+        ],
+        "computed": "D336",
+        "ok": true
+       },
+       {
+        "start": "0E00",
+        "end": "0EFF",
+        "stated": [
+         "49E7"
+        ],
+        "computed": "49E7",
+        "ok": true
+       },
+       {
+        "start": "0F00",
+        "end": "0FFF",
+        "stated": [
+         "DC59"
+        ],
+        "computed": "DC59",
+        "ok": true
+       },
+       {
+        "start": "1000",
+        "end": "10FF",
+        "stated": [
+         "38B8"
+        ],
+        "computed": "38B8",
+        "ok": true
+       },
+       {
+        "start": "1100",
+        "end": "11FF",
+        "stated": [
+         "AE06"
+        ],
+        "computed": "AE06",
+        "ok": true
+       },
+       {
+        "start": "1200",
+        "end": "12FF",
+        "stated": [
+         "9CE6"
+        ],
+        "computed": "9CE6",
+        "ok": true
+       },
+       {
+        "start": "1300",
+        "end": "13FF",
+        "stated": [
+         "8C27"
+        ],
+        "computed": "8C27",
+        "ok": true
+       },
+       {
+        "start": "1400",
+        "end": "14FF",
+        "stated": [
+         "F492"
+        ],
+        "computed": "F492",
+        "ok": true
+       },
+       {
+        "start": "1500",
+        "end": "15FF",
+        "stated": [
+         "CA43"
+        ],
+        "computed": "CA43",
+        "ok": true
+       },
+       {
+        "start": "1600",
+        "end": "16FF",
+        "stated": [
+         "2EAE"
+        ],
+        "computed": "2EAE",
+        "ok": true
+       },
+       {
+        "start": "1800",
+        "end": "18FF",
+        "stated": [
+         "3C25"
+        ],
+        "computed": "3C25",
+        "ok": true
+       },
+       {
+        "start": "1900",
+        "end": "19FF",
+        "stated": [
+         "7499"
+        ],
+        "computed": "7499",
+        "ok": true
+       },
+       {
+        "start": "1A00",
+        "end": "1AFF",
+        "stated": [
+         "0665"
+        ],
+        "computed": "0665",
+        "ok": true
+       },
+       {
+        "start": "1B00",
+        "end": "1BFF",
+        "stated": [
+         "AA4E"
+        ],
+        "computed": "AA4E",
+        "ok": true
+       },
+       {
+        "start": "1C00",
+        "end": "1CEF",
+        "stated": [
+         "11AA"
+        ],
+        "computed": "2B1B",
+        "ok": true
+       },
+       {
+        "start": "1D00",
+        "end": "1DFF",
+        "stated": [
+         "E3F5"
+        ],
+        "computed": "E3F5",
+        "ok": true
+       },
+       {
+        "start": "1E00",
+        "end": "1EFF",
+        "stated": [
+         "784B"
+        ],
+        "computed": "784B",
+        "ok": true
+       },
+       {
+        "start": "1F00",
+        "end": "1FFF",
+        "stated": [
+         "422C"
+        ],
+        "computed": "422C",
+        "ok": true
+       }
+      ],
+      "segments": [
+       {
+        "start": "0000",
+        "end": "1FFF",
+        "size": 8192,
+        "checksum": "55C1",
+        "bin": "a/1988-08-beysik-mikron/tablitsa-1/tablitsa-1.bin",
+        "rkr": "a/1988-08-beysik-mikron/tablitsa-1/tablitsa-1.rkr"
+       }
+      ],
+      "notes": [
+       {
+        "kind": "ok",
+        "text": "Все построчные контрольные суммы (512) совпали (алгоритм МОНИТОРа, все байты в старшем разряде)."
+       },
+       {
+        "kind": "ok",
+        "text": "Все контрольные суммы блоков (32) совпали (алгоритм МОНИТОРа, все байты в старшем разряде)."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0000–00FF совпала с указанной в таблице контрольных сумм статьи: A85E."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0000–1FFF совпала с указанной в таблице контрольных сумм статьи: 55C1."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0100–01FF совпала с указанной в таблице контрольных сумм статьи: C163."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0200–02FF совпала с указанной в таблице контрольных сумм статьи: 61B6."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0300–03FF совпала с указанной в таблице контрольных сумм статьи: 5D10."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0400–04FF совпала с указанной в таблице контрольных сумм статьи: 2BC9."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0500–05FF совпала с указанной в таблице контрольных сумм статьи: 175B."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0600–06FF совпала с указанной в таблице контрольных сумм статьи: C956."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0700–07FF совпала с указанной в таблице контрольных сумм статьи: 5991."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0800–08FF совпала с указанной в таблице контрольных сумм статьи: AA4A."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0900–09FF совпала с указанной в таблице контрольных сумм статьи: 1B65."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0A00–0AFF совпала с указанной в таблице контрольных сумм статьи: E7F6."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0B00–0BFF совпала с указанной в таблице контрольных сумм статьи: C941."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0C00–0CFF совпала с указанной в таблице контрольных сумм статьи: 37E5."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0D00–0DFF совпала с указанной в таблице контрольных сумм статьи: D336."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0E00–0EFF совпала с указанной в таблице контрольных сумм статьи: 49E7."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0F00–0FFF совпала с указанной в таблице контрольных сумм статьи: DC59."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 1000–10FF совпала с указанной в таблице контрольных сумм статьи: 38B8."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 1100–11FF совпала с указанной в таблице контрольных сумм статьи: AE06."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 1200–12FF совпала с указанной в таблице контрольных сумм статьи: 9CE6."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 1300–13FF совпала с указанной в таблице контрольных сумм статьи: 8C27."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 1400–14FF совпала с указанной в таблице контрольных сумм статьи: F492."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 1500–15FF совпала с указанной в таблице контрольных сумм статьи: CA43."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 1600–16FF совпала с указанной в таблице контрольных сумм статьи: 2EAE."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 1800–18FF совпала с указанной в таблице контрольных сумм статьи: 3C25."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 1900–19FF совпала с указанной в таблице контрольных сумм статьи: 7499."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 1A00–1AFF совпала с указанной в таблице контрольных сумм статьи: 0665."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 1B00–1BFF совпала с указанной в таблице контрольных сумм статьи: AA4E."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 1C00–1CFF совпала с указанной в таблице контрольных сумм статьи: 11AA (в статье диапазон, видимо, распознан как 1C00–1CEF)."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 1D00–1DFF совпала с указанной в таблице контрольных сумм статьи: E3F5."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 1E00–1EFF совпала с указанной в таблице контрольных сумм статьи: 784B."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 1F00–1FFF совпала с указанной в таблице контрольных сумм статьи: 422C."
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -772,6 +1545,7 @@
   "url": "a/1988-09-otladchik/",
   "words": 3622,
   "figures": 0,
+  "dumps": [],
   "listings": [
    {
     "name": "Таблица 6",
@@ -779,7 +1553,45 @@
     "txt": "a/1988-09-otladchik/tablitsa-6/tablitsa-6.txt",
     "source": "http://retro.h1.ru/RK86/Debug/DbgTbl6.txt",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_09-88/%D0%9E%D1%82%D0%BB%D0%B0%D0%B4%D1%87%D0%B8%D0%BA/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0_6",
-    "lines": 342
+    "lines": 342,
+    "dumps": [
+     {
+      "label": "Таблица 6",
+      "status": "ok",
+      "verified": true,
+      "line_checksums": {
+       "algo": "rk-full",
+       "lines": 304,
+       "bad": 0
+      },
+      "block_checksums": {
+       "algo": "rk-full",
+       "blocks": 19,
+       "bad": 0
+      },
+      "stated_checksums": [],
+      "segments": [
+       {
+        "start": "6100",
+        "end": "73FF",
+        "size": 4864,
+        "checksum": "A68D",
+        "bin": "a/1988-09-otladchik/tablitsa-6/tablitsa-6.bin",
+        "rkr": "a/1988-09-otladchik/tablitsa-6/tablitsa-6.rkr"
+       }
+      ],
+      "notes": [
+       {
+        "kind": "ok",
+        "text": "Все построчные контрольные суммы (304) совпали (алгоритм МОНИТОРа, все байты в старшем разряде)."
+       },
+       {
+        "kind": "ok",
+        "text": "Все контрольные суммы блоков (19) совпали (алгоритм МОНИТОРа, все байты в старшем разряде)."
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -800,6 +1612,7 @@
   "url": "a/1988-10-muzykalnaya-sistema/",
   "words": 1530,
   "figures": 0,
+  "dumps": [],
   "listings": [
    {
     "name": "Таблица 1",
@@ -807,7 +1620,45 @@
     "txt": "a/1988-10-muzykalnaya-sistema/tablitsa-1/tablitsa-1.txt",
     "source": "http://retro.h1.ru/RK86/Sound/MusTbl1.txt",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_10-88/%D0%9C%D1%83%D0%B7%D1%8B%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0_1",
-    "lines": 330
+    "lines": 330,
+    "dumps": [
+     {
+      "label": "Таблица 1",
+      "status": "ok",
+      "verified": true,
+      "line_checksums": {
+       "algo": "rk-full",
+       "lines": 292,
+       "bad": 0
+      },
+      "block_checksums": {
+       "algo": "rk-full",
+       "blocks": 19,
+       "bad": 0
+      },
+      "stated_checksums": [],
+      "segments": [
+       {
+        "start": "0000",
+        "end": "123F",
+        "size": 4672,
+        "checksum": "1EA0",
+        "bin": "a/1988-10-muzykalnaya-sistema/tablitsa-1/tablitsa-1.bin",
+        "rkr": "a/1988-10-muzykalnaya-sistema/tablitsa-1/tablitsa-1.rkr"
+       }
+      ],
+      "notes": [
+       {
+        "kind": "ok",
+        "text": "Все построчные контрольные суммы (292) совпали (алгоритм МОНИТОРа, все байты в старшем разряде)."
+       },
+       {
+        "kind": "ok",
+        "text": "Все контрольные суммы блоков (19) совпали (алгоритм МОНИТОРа, все байты в старшем разряде)."
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -829,6 +1680,7 @@
   "url": "a/1989-05-pechat/",
   "words": 474,
   "figures": 0,
+  "dumps": [],
   "listings": []
  },
  {
@@ -846,8 +1698,66 @@
   "source": "http://retro.h1.ru/RK86/RS232/Terminal.php",
   "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_05-89/%D0%A2%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB_%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%D0%B0%D1%87%D0%B8_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85",
   "url": "a/1989-05-terminal-peredachi-dannykh/",
-  "words": 1499,
+  "words": 1577,
   "figures": 1,
+  "dumps": [
+   {
+    "label": "Таблица 7",
+    "status": "ok",
+    "verified": false,
+    "line_checksums": null,
+    "block_checksums": null,
+    "stated_checksums": [],
+    "segments": [
+     {
+      "start": "7400",
+      "end": "74EF",
+      "size": 240,
+      "checksum": "08AA",
+      "bin": "a/1989-05-terminal-peredachi-dannykh/tablitsa-7.bin",
+      "rkr": "a/1989-05-terminal-peredachi-dannykh/tablitsa-7.rkr"
+     }
+    ],
+    "notes": [
+     {
+      "kind": "fix",
+      "text": "Адрес строки «7400:» исправлен на 74D0 по соседним строкам."
+     },
+     {
+      "kind": "fix",
+      "text": "Исправлено распознавание 34 знаков (буквы кириллицы, O→0, P→F и т. п.)."
+     }
+    ]
+   },
+   {
+    "label": "Таблица 8",
+    "status": "err",
+    "verified": false,
+    "line_checksums": null,
+    "block_checksums": null,
+    "stated_checksums": [],
+    "segments": [
+     {
+      "start": "7400",
+      "end": "748F",
+      "size": 144,
+      "checksum": "4510",
+      "bin": "a/1989-05-terminal-peredachi-dannykh/tablitsa-8.bin",
+      "rkr": "a/1989-05-terminal-peredachi-dannykh/tablitsa-8.rkr"
+     }
+    ],
+    "notes": [
+     {
+      "kind": "fix",
+      "text": "Исправлено распознавание 23 знаков (буквы кириллицы, O→0, P→F и т. п.)."
+     },
+     {
+      "kind": "err",
+      "text": "7439: нечитаемый байт «?F», в файл записан 00."
+     }
+    ]
+   }
+  ],
   "listings": [
    {
     "name": "Таблица 1",
@@ -855,7 +1765,8 @@
     "txt": "a/1989-05-terminal-peredachi-dannykh/tablitsa-1/tablitsa-1.txt",
     "source": "http://retro.h1.ru/RK86/RS232/TermTbl1.txt",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_05-89/%D0%A2%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB_%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%D0%B0%D1%87%D0%B8_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0_1",
-    "lines": 192
+    "lines": 192,
+    "dumps": []
    },
    {
     "name": "Таблица 2",
@@ -863,7 +1774,102 @@
     "txt": "a/1989-05-terminal-peredachi-dannykh/tablitsa-2/tablitsa-2.txt",
     "source": "http://retro.h1.ru/RK86/RS232/TermTbl2.txt",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_05-89/%D0%A2%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB_%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%D0%B0%D1%87%D0%B8_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0_2",
-    "lines": 78
+    "lines": 78,
+    "dumps": [
+     {
+      "label": "Таблица 2",
+      "status": "ok",
+      "verified": true,
+      "line_checksums": null,
+      "block_checksums": null,
+      "stated_checksums": [
+       {
+        "start": "0800",
+        "end": "0CDF",
+        "stated": [
+         "194F"
+        ],
+        "computed": "194F",
+        "ok": true
+       },
+       {
+        "start": "0A00",
+        "end": "0AFF",
+        "stated": [
+         "D027"
+        ],
+        "computed": "D027",
+        "ok": true
+       },
+       {
+        "start": "0B00",
+        "end": "0BFF",
+        "stated": [
+         "C399"
+        ],
+        "computed": "C399",
+        "ok": true
+       },
+       {
+        "start": "0C00",
+        "end": "0CDF",
+        "stated": [
+         "8A56"
+        ],
+        "computed": "8A56",
+        "ok": true
+       }
+      ],
+      "segments": [
+       {
+        "start": "0800",
+        "end": "0CDF",
+        "size": 1248,
+        "checksum": "194F",
+        "bin": "a/1989-05-terminal-peredachi-dannykh/tablitsa-2/tablitsa-2.bin",
+        "rkr": "a/1989-05-terminal-peredachi-dannykh/tablitsa-2/tablitsa-2.rkr"
+       }
+      ],
+      "notes": [
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0850» исправлен на 0B50 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0870» исправлен на 0B70 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0B80» исправлен на 0BB0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «08D0» исправлен на 0BD0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «08F0» исправлен на 0BF0 по соседним строкам."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0800–0CDF совпала с указанной в таблице контрольных сумм статьи: 194F."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0A00–0AFF совпала с указанной в таблице контрольных сумм статьи: D027."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0B00–0BFF совпала с указанной в таблице контрольных сумм статьи: C399."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0C00–0CDF совпала с указанной в таблице контрольных сумм статьи: 8A56."
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -884,6 +1890,7 @@
   "url": "a/1989-06-kontroller-posledovatelnogo-interfeysa/",
   "words": 2479,
   "figures": 7,
+  "dumps": [],
   "listings": [
    {
     "name": "Таблица 3",
@@ -891,7 +1898,8 @@
     "txt": "a/1989-06-kontroller-posledovatelnogo-interfeysa/tablitsa-3/tablitsa-3.txt",
     "source": "http://retro.h1.ru/RK86/RS232/RS232p.asm",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_06-89/%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80_%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE_%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81%D0%B0/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0_3",
-    "lines": 147
+    "lines": 147,
+    "dumps": []
    },
    {
     "name": "Таблица 4",
@@ -899,7 +1907,8 @@
     "txt": "a/1989-06-kontroller-posledovatelnogo-interfeysa/tablitsa-4/tablitsa-4.txt",
     "source": "http://retro.h1.ru/RK86/RS232/RS232s.asm",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_06-89/%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80_%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE_%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81%D0%B0/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0_4",
-    "lines": 142
+    "lines": 142,
+    "dumps": []
    },
    {
     "name": "Таблица 5",
@@ -907,7 +1916,8 @@
     "txt": "a/1989-06-kontroller-posledovatelnogo-interfeysa/tablitsa-5/tablitsa-5.txt",
     "source": "http://retro.h1.ru/RK86/RS232/Rs232io.asm",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_06-89/%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80_%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE_%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81%D0%B0/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0_5",
-    "lines": 127
+    "lines": 127,
+    "dumps": []
    }
   ]
  },
@@ -928,6 +1938,7 @@
   "url": "a/1989-08-muzykalnyy-redaktor/",
   "words": 1884,
   "figures": 1,
+  "dumps": [],
   "listings": [
    {
     "name": "Таблица 1",
@@ -935,7 +1946,8 @@
     "txt": "a/1989-08-muzykalnyy-redaktor/tablitsa-1/tablitsa-1.txt",
     "source": "http://retro.h1.ru/RK86/Sound/EdtMusTbl1.txt",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_08-89/%D0%9C%D1%83%D0%B7%D1%8B%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D1%80%D0%B5%D0%B4%D0%B0%D0%BA%D1%82%D0%BE%D1%80/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0_1",
-    "lines": 199
+    "lines": 199,
+    "dumps": []
    }
   ]
  },
@@ -956,6 +1968,7 @@
   "url": "a/1990-03-drayver-okonnogo-interfeysa/",
   "words": 1069,
   "figures": 0,
+  "dumps": [],
   "listings": [
    {
     "name": "Таблица 1",
@@ -963,7 +1976,8 @@
     "txt": "a/1990-03-drayver-okonnogo-interfeysa/tablitsa-1/tablitsa-1.txt",
     "source": "http://retro.h1.ru/RK86/Windows/RWinTbl.txt",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_03-90/%D0%94%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80_%D0%BE%D0%BA%D0%BE%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE_%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81%D0%B0/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0_1",
-    "lines": 329
+    "lines": 329,
+    "dumps": []
    }
   ]
  },
@@ -982,8 +1996,48 @@
   "source": "http://retro.h1.ru/RK86/Windows/TestPNP.html",
   "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_03-90/%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80_%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D1%8F%D0%B5%D1%82_%D1%82%D1%80%D0%B0%D0%BD%D0%B7%D0%B8%D1%81%D1%82%D0%BE%D1%80%D1%8B",
   "url": "a/1990-03-kompyuter-proveryaet-tranzistory/",
-  "words": 420,
+  "words": 465,
   "figures": 1,
+  "dumps": [
+   {
+    "label": "Коды программы",
+    "status": "err",
+    "verified": false,
+    "line_checksums": null,
+    "block_checksums": null,
+    "stated_checksums": [
+     {
+      "start": "0000",
+      "end": "009E",
+      "stated": [
+       "500D"
+      ],
+      "computed": "5B18",
+      "ok": false
+     }
+    ],
+    "segments": [
+     {
+      "start": "0000",
+      "end": "009E",
+      "size": 159,
+      "checksum": "5B18",
+      "bin": "a/1990-03-kompyuter-proveryaet-tranzistory/kody-programmy.bin",
+      "rkr": "a/1990-03-kompyuter-proveryaet-tranzistory/kody-programmy.rkr"
+     }
+    ],
+    "notes": [
+     {
+      "kind": "fix",
+      "text": "Исправлено распознавание 60 знаков (буквы кириллицы, O→0, P→F и т. п.)."
+     },
+     {
+      "kind": "err",
+      "text": "Контрольная сумма 0000–009E: в тексте статьи («контрольная сумма равна 500DH») указано 500D, вычислено 5B18."
+     }
+    ]
+   }
+  ],
   "listings": []
  },
  {
@@ -1001,8 +2055,90 @@
   "source": "http://retro.h1.ru/RK86/WinBas/MakeWin.html",
   "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_04-90/%D0%9E%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F_%D0%BE%D0%BA%D0%BE%D0%BD_%D0%B2_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0%D1%85_%D0%BD%D0%B0_Basic",
   "url": "a/1990-04-organizatsiya-okon-v-programmakh-na-basic/",
-  "words": 1173,
+  "words": 1321,
   "figures": 0,
+  "dumps": [
+   {
+    "label": "Коды программы",
+    "status": "warn",
+    "verified": false,
+    "line_checksums": null,
+    "block_checksums": null,
+    "stated_checksums": [],
+    "segments": [
+     {
+      "start": "0300",
+      "end": "034F",
+      "size": 80,
+      "checksum": "24A0",
+      "bin": "a/1990-04-organizatsiya-okon-v-programmakh-na-basic/kody-programmy-0300.bin",
+      "rkr": "a/1990-04-organizatsiya-okon-v-programmakh-na-basic/kody-programmy-0300.rkr"
+     },
+     {
+      "start": "6800",
+      "end": "6A4F",
+      "size": 592,
+      "checksum": "322D",
+      "bin": "a/1990-04-organizatsiya-okon-v-programmakh-na-basic/kody-programmy-6800.bin",
+      "rkr": "a/1990-04-organizatsiya-okon-v-programmakh-na-basic/kody-programmy-6800.rkr"
+     }
+    ],
+    "notes": [
+     {
+      "kind": "fix",
+      "text": "Адрес строки «4810:» исправлен на 6810 по соседним строкам."
+     },
+     {
+      "kind": "fix",
+      "text": "Адрес строки «6848:» исправлен на 6840 по соседним строкам."
+     },
+     {
+      "kind": "fix",
+      "text": "Адрес строки «68A8:» исправлен на 68A0 по соседним строкам."
+     },
+     {
+      "kind": "fix",
+      "text": "Адрес строки «68C8:» исправлен на 68C0 по соседним строкам."
+     },
+     {
+      "kind": "fix",
+      "text": "Адрес строки «68E8:» исправлен на 68E0 по соседним строкам."
+     },
+     {
+      "kind": "fix",
+      "text": "Адрес строки «6918:» исправлен на 6910 по соседним строкам."
+     },
+     {
+      "kind": "fix",
+      "text": "Адрес строки «6948:» исправлен на 6940 по соседним строкам."
+     },
+     {
+      "kind": "fix",
+      "text": "Адрес строки «6958:» исправлен на 6950 по соседним строкам."
+     },
+     {
+      "kind": "fix",
+      "text": "Адрес строки «6998:» исправлен на 6990 по соседним строкам."
+     },
+     {
+      "kind": "fix",
+      "text": "Адрес строки «69E8:» исправлен на 69E0 по соседним строкам."
+     },
+     {
+      "kind": "fix",
+      "text": "Адрес строки «69F8:» исправлен на 69F0 по соседним строкам."
+     },
+     {
+      "kind": "fix",
+      "text": "Исправлено распознавание 31 знаков (буквы кириллицы, O→0, P→F и т. п.)."
+     },
+     {
+      "kind": "warn",
+      "text": "Строки таблицы идут не по порядку адресов; в файле они упорядочены."
+     }
+    ]
+   }
+  ],
   "listings": []
  },
  {
@@ -1020,8 +2156,87 @@
   "source": "http://retro.h1.ru/RK86/WinBas/ReceiveMrz.html",
   "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_04-90/%D0%9F%D1%80%D0%B8%D0%BD%D0%B8%D0%BC%D0%B0%D0%B5%D0%BC_%D0%BC%D0%BE%D1%80%D0%B7%D1%8F%D0%BD%D0%BA%D1%83",
   "url": "a/1990-04-prinimaem-morzyanku/",
-  "words": 453,
+  "words": 535,
   "figures": 0,
+  "dumps": [
+   {
+    "label": "Коды программы",
+    "status": "err",
+    "verified": false,
+    "line_checksums": null,
+    "block_checksums": null,
+    "stated_checksums": [
+     {
+      "start": "0000",
+      "end": "00FF",
+      "stated": [
+       "7052"
+      ],
+      "computed": "542D",
+      "ok": false
+     },
+     {
+      "start": "0000",
+      "end": "02D2",
+      "stated": [
+       "633E"
+      ],
+      "computed": "7252",
+      "ok": false
+     },
+     {
+      "start": "0100",
+      "end": "01FF",
+      "stated": [
+       "5E77"
+      ],
+      "computed": "4B66",
+      "ok": false
+     },
+     {
+      "start": "0200",
+      "end": "02D2",
+      "stated": [
+       "E775"
+      ],
+      "computed": "30BF",
+      "ok": false
+     }
+    ],
+    "segments": [
+     {
+      "start": "0000",
+      "end": "02D2",
+      "size": 723,
+      "checksum": "7252",
+      "bin": "a/1990-04-prinimaem-morzyanku/kody-programmy.bin",
+      "rkr": "a/1990-04-prinimaem-morzyanku/kody-programmy.rkr"
+     }
+    ],
+    "notes": [
+     {
+      "kind": "fix",
+      "text": "Исправлено распознавание 30 знаков (буквы кириллицы, O→0, P→F и т. п.)."
+     },
+     {
+      "kind": "err",
+      "text": "Контрольная сумма 0000–00FF: в таблице контрольных сумм статьи указано 7052, вычислено 542D."
+     },
+     {
+      "kind": "err",
+      "text": "Контрольная сумма 0000–02D2: в таблице контрольных сумм статьи указано 633E, вычислено 7252."
+     },
+     {
+      "kind": "err",
+      "text": "Контрольная сумма 0100–01FF: в таблице контрольных сумм статьи указано 5E77, вычислено 4B66."
+     },
+     {
+      "kind": "err",
+      "text": "Контрольная сумма 0200–02D2: в таблице контрольных сумм статьи указано E775, вычислено 30BF."
+     }
+    ]
+   }
+  ],
   "listings": []
  },
  {
@@ -1041,6 +2256,7 @@
   "url": "a/1990-06-preobrazovatel-interfeysa/",
   "words": 2097,
   "figures": 6,
+  "dumps": [],
   "listings": []
  },
  {
@@ -1060,6 +2276,7 @@
   "url": "a/1990-07-blok-pitaniya/",
   "words": 1549,
   "figures": 7,
+  "dumps": [],
   "listings": []
  },
  {
@@ -1079,6 +2296,7 @@
   "url": "a/1990-07-obrabotka-faylov-na-kompyuterakh-ibm/",
   "words": 763,
   "figures": 0,
+  "dumps": [],
   "listings": [
    {
     "name": "Листинг 1",
@@ -1086,7 +2304,8 @@
     "txt": "a/1990-07-obrabotka-faylov-na-kompyuterakh-ibm/listing-1/listing-1.txt",
     "source": "http://retro.h1.ru/RK86/RK_PC/ProgrammRK86.txt",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_07-90/%D0%9E%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2_%D0%BD%D0%B0_%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%B0%D1%85_IBM/%D0%9B%D0%B8%D1%81%D1%82%D0%B8%D0%BD%D0%B3_1",
-    "lines": 406
+    "lines": 406,
+    "dumps": []
    },
    {
     "name": "Листинг 2",
@@ -1094,7 +2313,8 @@
     "txt": "a/1990-07-obrabotka-faylov-na-kompyuterakh-ibm/listing-2/listing-2.txt",
     "source": "http://retro.h1.ru/RK86/RK_PC/RK86-PC.C",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_07-90/%D0%9E%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2_%D0%BD%D0%B0_%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%B0%D1%85_IBM/%D0%9B%D0%B8%D1%81%D1%82%D0%B8%D0%BD%D0%B3_2",
-    "lines": 652
+    "lines": 652,
+    "dumps": []
    }
   ]
  },
@@ -1115,6 +2335,7 @@
   "url": "a/1990-09-ekrannyy-generator-best/",
   "words": 757,
   "figures": 0,
+  "dumps": [],
   "listings": [
    {
     "name": "Таблица 1",
@@ -1122,7 +2343,155 @@
     "txt": "a/1990-09-ekrannyy-generator-best/tablitsa-1/tablitsa-1.txt",
     "source": "http://retro.h1.ru/RK86/Best/RBstTbl1.txt",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_09-90/%D0%AD%D0%BA%D1%80%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_BEST/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0_1",
-    "lines": 129
+    "lines": 129,
+    "dumps": [
+     {
+      "label": "Таблица 1",
+      "status": "err",
+      "verified": true,
+      "line_checksums": null,
+      "block_checksums": null,
+      "stated_checksums": [
+       {
+        "start": "6000",
+        "end": "60FF",
+        "stated": [
+         "931F"
+        ],
+        "computed": "931F",
+        "ok": true
+       },
+       {
+        "start": "6000",
+        "end": "67FF",
+        "stated": [
+         "CBD5"
+        ],
+        "computed": "919B",
+        "ok": false
+       },
+       {
+        "start": "6100",
+        "end": "61FF",
+        "stated": [
+         "5F49"
+        ],
+        "computed": "5F49",
+        "ok": true
+       },
+       {
+        "start": "6200",
+        "end": "62FF",
+        "stated": [
+         "6F28"
+        ],
+        "computed": "912A",
+        "ok": false
+       },
+       {
+        "start": "6300",
+        "end": "63FF",
+        "stated": [
+         "4FA8"
+        ],
+        "computed": "6FC8",
+        "ok": false
+       },
+       {
+        "start": "6400",
+        "end": "64FF",
+        "stated": [
+         "BDC0"
+        ],
+        "computed": "6266",
+        "ok": false
+       },
+       {
+        "start": "6500",
+        "end": "65FF",
+        "stated": [
+         "6F3B"
+        ],
+        "computed": "6F3B",
+        "ok": true
+       },
+       {
+        "start": "6600",
+        "end": "66FF",
+        "stated": [
+         "2745"
+        ],
+        "computed": "2543",
+        "ok": false
+       },
+       {
+        "start": "6700",
+        "end": "67FF",
+        "stated": [
+         "595D"
+        ],
+        "computed": "595D",
+        "ok": true
+       }
+      ],
+      "segments": [
+       {
+        "start": "6000",
+        "end": "67FF",
+        "size": 2048,
+        "checksum": "919B",
+        "bin": "a/1990-09-ekrannyy-generator-best/tablitsa-1/tablitsa-1.bin",
+        "rkr": "a/1990-09-ekrannyy-generator-best/tablitsa-1/tablitsa-1.rkr"
+       }
+      ],
+      "notes": [
+       {
+        "kind": "fix",
+        "text": "Исправлено распознавание 25 знаков (буквы кириллицы, O→0, P→F и т. п.)."
+       },
+       {
+        "kind": "err",
+        "text": "6461: нечитаемый байт «?A», в файл записан 00."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 6000–60FF совпала с указанной в таблице контрольных сумм статьи: 931F."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 6000–67FF: в таблице контрольных сумм статьи указано CBD5, вычислено 919B."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 6100–61FF совпала с указанной в таблице контрольных сумм статьи: 5F49."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 6200–62FF: в таблице контрольных сумм статьи указано 6F28, вычислено 912A."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 6300–63FF: в таблице контрольных сумм статьи указано 4FA8, вычислено 6FC8."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 6400–64FF: в таблице контрольных сумм статьи указано BDC0, вычислено 6266."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 6500–65FF совпала с указанной в таблице контрольных сумм статьи: 6F3B."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 6600–66FF: в таблице контрольных сумм статьи указано 2745, вычислено 2543."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 6700–67FF совпала с указанной в таблице контрольных сумм статьи: 595D."
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Таблица 4",
@@ -1130,7 +2499,8 @@
     "txt": "a/1990-09-ekrannyy-generator-best/tablitsa-4/tablitsa-4.txt",
     "source": "http://retro.h1.ru/RK86/Best/RBstTbl4.txt",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_09-90/%D0%AD%D0%BA%D1%80%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_BEST/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0_4",
-    "lines": 188
+    "lines": 188,
+    "dumps": []
    }
   ]
  },
@@ -1152,6 +2522,7 @@
   "url": "a/1990-10-pk-plyus-pc/",
   "words": 1602,
   "figures": 2,
+  "dumps": [],
   "listings": [
    {
     "name": "Таблица 7",
@@ -1159,7 +2530,8 @@
     "txt": "a/1990-10-pk-plyus-pc/tablitsa-7/tablitsa-7.txt",
     "source": "http://retro.h1.ru/RK86/RK_PC/RrkpcTbl7.txt",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_10,11-90/PK_%D0%BF%D0%BB%D1%8E%D1%81_PC/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0_7",
-    "lines": 332
+    "lines": 332,
+    "dumps": []
    }
   ]
  },
@@ -1178,6 +2550,7 @@
   "url": "a/1991-01-bez-problem/",
   "words": 585,
   "figures": 1,
+  "dumps": [],
   "listings": []
  },
  {
@@ -1197,6 +2570,7 @@
   "url": "a/1991-02-programma-dumpcor/",
   "words": 629,
   "figures": 0,
+  "dumps": [],
   "listings": [
    {
     "name": "Таблица 1",
@@ -1204,7 +2578,93 @@
     "txt": "a/1991-02-programma-dumpcor/tablitsa-1/tablitsa-1.txt",
     "source": "http://retro.h1.ru/RK86/Edit/DumpCorTbl1.txt",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_02-91/%D0%9F%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0_DUMPCOR/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0_1",
-    "lines": 76
+    "lines": 76,
+    "dumps": [
+     {
+      "label": "Таблица 1",
+      "status": "err",
+      "verified": false,
+      "line_checksums": null,
+      "block_checksums": null,
+      "stated_checksums": [],
+      "segments": [
+       {
+        "start": "7000",
+        "end": "74BF",
+        "size": 1216,
+        "checksum": "1714",
+        "bin": "a/1991-02-programma-dumpcor/tablitsa-1/tablitsa-1.bin",
+        "rkr": "a/1991-02-programma-dumpcor/tablitsa-1/tablitsa-1.rkr"
+       }
+      ],
+      "notes": [
+       {
+        "kind": "fix",
+        "text": "Адрес строки «7170» исправлен на 7130 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Исправлено распознавание 3 знаков (буквы кириллицы, O→0, P→F и т. п.)."
+       },
+       {
+        "kind": "err",
+        "text": "7005: нечитаемый байт «0?», в файл записан 00."
+       },
+       {
+        "kind": "err",
+        "text": "71C5: нечитаемый байт «0Я», в файл записан 00."
+       },
+       {
+        "kind": "err",
+        "text": "71CF: нечитаемый байт «(2», в файл записан 00."
+       },
+       {
+        "kind": "err",
+        "text": "71E1: нечитаемый байт «0^», в файл записан 00."
+       },
+       {
+        "kind": "err",
+        "text": "71FA: нечитаемый байт «^1», в файл записан 00."
+       },
+       {
+        "kind": "err",
+        "text": "71FB: нечитаемый байт «7^», в файл записан 00."
+       },
+       {
+        "kind": "err",
+        "text": "7200: нечитаемый байт «7^», в файл записан 00."
+       },
+       {
+        "kind": "err",
+        "text": "7209: нечитаемый байт «^E», в файл записан 00."
+       },
+       {
+        "kind": "err",
+        "text": "7216: нечитаемый байт «^0», в файл записан 00."
+       },
+       {
+        "kind": "err",
+        "text": "722E: нечитаемый байт «^A», в файл записан 00."
+       },
+       {
+        "kind": "err",
+        "text": "7239: нечитаемый байт «0^», в файл записан 00."
+       },
+       {
+        "kind": "err",
+        "text": "72A6: нечитаемый байт «^2», в файл записан 00."
+       },
+       {
+        "kind": "err",
+        "text": "7445: нечитаемый байт «0^», в файл записан 00."
+       },
+       {
+        "kind": "warn",
+        "text": "11 байт в таблице не указаны («??», 7004–700F); в файл записаны нули."
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -1225,6 +2685,7 @@
   "url": "a/1991-03-dopolnitelnyy-deshifrator/",
   "words": 572,
   "figures": 1,
+  "dumps": [],
   "listings": []
  },
  {
@@ -1242,8 +2703,48 @@
   "source": "http://retro.h1.ru/RK86/Basic/BasPoisk.php",
   "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_03-91/%D0%9F%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0_%D0%91%D0%95%D0%99%D0%A1%D0%98%D0%9A-%D0%9F%D0%9E%D0%98%D0%A1%D0%9A",
   "url": "a/1991-03-programma-beysik-poisk/",
-  "words": 1053,
+  "words": 1096,
   "figures": 0,
+  "dumps": [
+   {
+    "label": "Таблица 3",
+    "status": "err",
+    "verified": false,
+    "line_checksums": null,
+    "block_checksums": null,
+    "stated_checksums": [
+     {
+      "start": "0300",
+      "end": "0351",
+      "stated": [
+       "7A73"
+      ],
+      "computed": "B6AF",
+      "ok": false
+     }
+    ],
+    "segments": [
+     {
+      "start": "0300",
+      "end": "0351",
+      "size": 82,
+      "checksum": "B6AF",
+      "bin": "a/1991-03-programma-beysik-poisk/tablitsa-3.bin",
+      "rkr": "a/1991-03-programma-beysik-poisk/tablitsa-3.rkr"
+     }
+    ],
+    "notes": [
+     {
+      "kind": "fix",
+      "text": "Исправлено распознавание 5 знаков (буквы кириллицы, O→0, P→F и т. п.)."
+     },
+     {
+      "kind": "err",
+      "text": "Контрольная сумма 0300–0351: в тексте статьи (таблица BITMAP) указано 7A73, вычислено B6AF."
+     }
+    ]
+   }
+  ],
   "listings": [
    {
     "name": "Таблица 1",
@@ -1251,7 +2752,82 @@
     "txt": "a/1991-03-programma-beysik-poisk/tablitsa-1/tablitsa-1.txt",
     "source": "http://retro.h1.ru/RK86/Basic/BasPoTbl1.txt",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_03-91/%D0%9F%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0_%D0%91%D0%95%D0%99%D0%A1%D0%98%D0%9A-%D0%9F%D0%9E%D0%98%D0%A1%D0%9A/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0_1",
-    "lines": 41
+    "lines": 41,
+    "dumps": [
+     {
+      "label": "Таблица 1",
+      "status": "ok",
+      "verified": true,
+      "line_checksums": null,
+      "block_checksums": null,
+      "stated_checksums": [
+       {
+        "start": "6000",
+        "end": "60FF",
+        "stated": [
+         "4C3E"
+        ],
+        "computed": "4C3E",
+        "ok": true
+       },
+       {
+        "start": "6000",
+        "end": "6285",
+        "stated": [
+         "8FBC"
+        ],
+        "computed": "8FBC",
+        "ok": true
+       },
+       {
+        "start": "6100",
+        "end": "61FF",
+        "stated": [
+         "08BE"
+        ],
+        "computed": "08BE",
+        "ok": true
+       },
+       {
+        "start": "6200",
+        "end": "6285",
+        "stated": [
+         "EBC0"
+        ],
+        "computed": "EBC0",
+        "ok": true
+       }
+      ],
+      "segments": [
+       {
+        "start": "6000",
+        "end": "628F",
+        "size": 656,
+        "checksum": "8FBC",
+        "bin": "a/1991-03-programma-beysik-poisk/tablitsa-1/tablitsa-1.bin",
+        "rkr": "a/1991-03-programma-beysik-poisk/tablitsa-1/tablitsa-1.rkr"
+       }
+      ],
+      "notes": [
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 6000–60FF совпала с указанной в таблице контрольных сумм статьи: 4C3E."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 6000–6285 совпала с указанной в таблице контрольных сумм статьи: 8FBC."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 6100–61FF совпала с указанной в таблице контрольных сумм статьи: 08BE."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 6200–6285 совпала с указанной в таблице контрольных сумм статьи: EBC0."
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -1272,6 +2848,7 @@
   "url": "a/1991-03-sortirovka/",
   "words": 904,
   "figures": 0,
+  "dumps": [],
   "listings": [
    {
     "name": "Таблица 1",
@@ -1279,7 +2856,205 @@
     "txt": "a/1991-03-sortirovka/tablitsa-1/tablitsa-1.txt",
     "source": "http://retro.h1.ru/RK86/Programm/SortTbl1.txt",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_03-91/%D0%A1%D0%BE%D1%80%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0_1",
-    "lines": 107
+    "lines": 107,
+    "dumps": [
+     {
+      "label": "Таблица 1",
+      "status": "err",
+      "verified": false,
+      "line_checksums": null,
+      "block_checksums": null,
+      "stated_checksums": [],
+      "segments": [
+       {
+        "start": "0800",
+        "end": "0B5F",
+        "size": 864,
+        "checksum": "120E",
+        "bin": "a/1991-03-sortirovka/tablitsa-1/tablitsa-1-0800.bin",
+        "rkr": "a/1991-03-sortirovka/tablitsa-1/tablitsa-1-0800.rkr"
+       },
+       {
+        "start": "0BB0",
+        "end": "0E95",
+        "size": 742,
+        "checksum": "7995",
+        "bin": "a/1991-03-sortirovka/tablitsa-1/tablitsa-1-0bb0.bin",
+        "rkr": "a/1991-03-sortirovka/tablitsa-1/tablitsa-1-0bb0.rkr"
+       }
+      ],
+      "notes": [
+       {
+        "kind": "fix",
+        "text": "Адрес строки «08ДО» исправлен на 08A0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0900» исправлен на 09D0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «ОД80» исправлен на 0A80 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «OA80» исправлен на 0AB0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «ОДЕО» исправлен на 0AF0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0810» исправлен на 0B10 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0820» исправлен на 0B20 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «OB50» исправлен на 0B50 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «OB60» исправлен на 0860 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0870» исправлен на 0870 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0880» исправлен на 0880 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0890» исправлен на 0890 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «OBAQ» исправлен на 08A0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «OBBO» исправлен на 0BB0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0800» исправлен на 0BD0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «08EO» исправлен на 0BE0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0000» исправлен на 0D00 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0010» исправлен на 0D10 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0020» исправлен на 0D20 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0030» исправлен на 0D30 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0040» исправлен на 0D40 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0050» исправлен на 0D50 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0060» исправлен на 0D60 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0070» исправлен на 0D70 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0080» исправлен на 0D80 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0090» исправлен на 0D90 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «ООДО» исправлен на 0DA0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «OOBO» исправлен на 0DB0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «OOCO» исправлен на 0DC0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0000» исправлен на 0DD0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «OOEO» исправлен на 0DE0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «OOFO» исправлен на 0DF0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Исправлено распознавание 505 знаков (буквы кириллицы, O→0, P→F и т. п.)."
+       },
+       {
+        "kind": "err",
+        "text": "0803: нечитаемый байт «2t», в файл записан 00."
+       },
+       {
+        "kind": "err",
+        "text": "0819: нечитаемый байт «Ъ2», в файл записан 00."
+       },
+       {
+        "kind": "err",
+        "text": "0820: нечитаемый байт «\"D», в файл записан 00."
+       },
+       {
+        "kind": "err",
+        "text": "0BC2: нечитаемый байт «\"A», в файл записан 00."
+       },
+       {
+        "kind": "err",
+        "text": "0BD1: нечитаемый байт «0?», в файл записан 00."
+       },
+       {
+        "kind": "err",
+        "text": "0C91: нечитаемый байт «Зг», в файл записан 00."
+       },
+       {
+        "kind": "err",
+        "text": "0CA4: нечитаемый байт «\"8», в файл записан 00."
+       },
+       {
+        "kind": "warn",
+        "text": "80 байт встречаются в таблице дважды; взято последнее значение."
+       },
+       {
+        "kind": "warn",
+        "text": "Строки таблицы идут не по порядку адресов; в файле они упорядочены."
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Таблица 3",
@@ -1287,7 +3062,8 @@
     "txt": "a/1991-03-sortirovka/tablitsa-3/tablitsa-3.txt",
     "source": "http://retro.h1.ru/RK86/Programm/SortTbl3.txt",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_03-91/%D0%A1%D0%BE%D1%80%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0_3",
-    "lines": 117
+    "lines": 117,
+    "dumps": []
    }
   ]
  },
@@ -1309,6 +3085,7 @@
   "url": "a/1991-07-novyy-znakogenerator/",
   "words": 3335,
   "figures": 7,
+  "dumps": [],
   "listings": [
    {
     "name": "Таблица 1",
@@ -1316,7 +3093,55 @@
     "txt": "a/1991-07-novyy-znakogenerator/tablitsa-1/tablitsa-1.txt",
     "source": "http://retro.h1.ru/RK86/Programm/FontTbl1.txt",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_07,08-91/%D0%9D%D0%BE%D0%B2%D1%8B%D0%B9_%D0%B7%D0%BD%D0%B0%D0%BA%D0%BE%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0_1",
-    "lines": 11
+    "lines": 11,
+    "dumps": [
+     {
+      "label": "Таблица 1",
+      "status": "err",
+      "verified": false,
+      "line_checksums": {
+       "algo": "rk",
+       "lines": 10,
+       "bad": 2
+      },
+      "block_checksums": null,
+      "stated_checksums": [
+       {
+        "start": "6000",
+        "end": "609B",
+        "stated": [
+         "02CF"
+        ],
+        "computed": "F7C4",
+        "ok": false
+       }
+      ],
+      "segments": [
+       {
+        "start": "6000",
+        "end": "609B",
+        "size": 156,
+        "checksum": "F7C4",
+        "bin": "a/1991-07-novyy-znakogenerator/tablitsa-1/tablitsa-1.bin",
+        "rkr": "a/1991-07-novyy-znakogenerator/tablitsa-1/tablitsa-1.rkr"
+       }
+      ],
+      "notes": [
+       {
+        "kind": "err",
+        "text": "6020: контрольная сумма строки F869, вычислено F061 (подходят 6 разных однозначных правок)."
+       },
+       {
+        "kind": "err",
+        "text": "6040: контрольная сумма строки 106B, вычислено 0D68 (подходят 3 разных однозначных правок)."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 6000–609B: в тексте статьи («контрольная сумма программы 02CF») указано 02CF, вычислено F7C4."
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Таблица 2",
@@ -1324,7 +3149,8 @@
     "txt": "a/1991-07-novyy-znakogenerator/tablitsa-2/tablitsa-2.txt",
     "source": "http://retro.h1.ru/RK86/Programm/FontTbl2.txt",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_07,08-91/%D0%9D%D0%BE%D0%B2%D1%8B%D0%B9_%D0%B7%D0%BD%D0%B0%D0%BA%D0%BE%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0_2",
-    "lines": 78
+    "lines": 78,
+    "dumps": []
    },
    {
     "name": "Таблица 3",
@@ -1332,7 +3158,109 @@
     "txt": "a/1991-07-novyy-znakogenerator/tablitsa-3/tablitsa-3.txt",
     "source": "http://retro.h1.ru/RK86/Programm/FontTbl3.txt",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_07,08-91/%D0%9D%D0%BE%D0%B2%D1%8B%D0%B9_%D0%B7%D0%BD%D0%B0%D0%BA%D0%BE%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0_3",
-    "lines": 129
+    "lines": 129,
+    "dumps": [
+     {
+      "label": "Таблица 3",
+      "status": "err",
+      "verified": false,
+      "line_checksums": {
+       "algo": "rk",
+       "lines": 127,
+       "bad": 15
+      },
+      "block_checksums": null,
+      "stated_checksums": [],
+      "segments": [
+       {
+        "start": "0000",
+        "end": "07FF",
+        "size": 2048,
+        "checksum": "229D",
+        "bin": "a/1991-07-novyy-znakogenerator/tablitsa-3/tablitsa-3.bin",
+        "rkr": "a/1991-07-novyy-znakogenerator/tablitsa-3/tablitsa-3.rkr"
+       }
+      ],
+      "notes": [
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0050» исправлен на 0080 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «05BD» исправлен на 05B0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0680» исправлен на 06B0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Исправлено распознавание 307 знаков (буквы кириллицы, O→0, P→F и т. п.)."
+       },
+       {
+        "kind": "fix",
+        "text": "002E: байт F6 исправлен на F8 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0033: байт FB исправлен на F8 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "00AD: байт 00 исправлен на C0 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "00E8: байт FB исправлен на F8 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "01E0: данные строки верны, а её контрольная сумма, видимо, прочитана с ошибкой (9566 вместо 9586)."
+       },
+       {
+        "kind": "fix",
+        "text": "0270: данные строки верны, а её контрольная сумма, видимо, прочитана с ошибкой (06FA вместо 08FA)."
+       },
+       {
+        "kind": "fix",
+        "text": "0300: данные строки верны, а её контрольная сумма, видимо, прочитана с ошибкой (F6EA вместо F8EA)."
+       },
+       {
+        "kind": "fix",
+        "text": "0425: байт FB исправлен на F8 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "048B: байт 07 исправлен на C7 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0492: байт F6 исправлен на F5 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "04A0: данные строки верны, а её контрольная сумма, видимо, прочитана с ошибкой (6416 вместо 6418)."
+       },
+       {
+        "kind": "fix",
+        "text": "0530: данные строки верны, а её контрольная сумма, видимо, прочитана с ошибкой (92B3 вместо 9283)."
+       },
+       {
+        "kind": "fix",
+        "text": "06EE: байт EC исправлен на E0 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0780: байт ED исправлен на E0 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "err",
+        "text": "Не сходятся контрольные суммы 15 строк из 127 — скан таблицы сильно искажён: 0010, 00F0, 0100, 0130, 0180, 02B0, 02E0, 0310, 0360, 0370, 0470, 05C0, 0640, 06A0, 0710."
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -1354,6 +3282,7 @@
   "url": "a/1991-10-rom-disk/",
   "words": 1231,
   "figures": 1,
+  "dumps": [],
   "listings": [
    {
     "name": "Таблица 2",
@@ -1361,7 +3290,8 @@
     "txt": "a/1991-10-rom-disk/tablitsa-2/tablitsa-2.txt",
     "source": "http://retro.h1.ru/RK86/ROMdsk/RomDskTbl2.txt",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_10-91/ROM-%D0%B4%D0%B8%D1%81%D0%BA/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0_2",
-    "lines": 126
+    "lines": 126,
+    "dumps": []
    },
    {
     "name": "Таблица 3",
@@ -1369,7 +3299,77 @@
     "txt": "a/1991-10-rom-disk/tablitsa-3/tablitsa-3.txt",
     "source": "http://retro.h1.ru/RK86/ROMdsk/RomDskTbl3.txt",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_10-91/ROM-%D0%B4%D0%B8%D1%81%D0%BA/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0_3",
-    "lines": 25
+    "lines": 25,
+    "dumps": [
+     {
+      "label": "Таблица 3",
+      "status": "err",
+      "verified": true,
+      "line_checksums": null,
+      "block_checksums": null,
+      "stated_checksums": [
+       {
+        "start": "7400",
+        "end": "74FF",
+        "stated": [
+         "5E25"
+        ],
+        "computed": "6047",
+        "ok": false
+       },
+       {
+        "start": "7400",
+        "end": "7562",
+        "stated": [
+         "6AFB"
+        ],
+        "computed": "8C1D",
+        "ok": false
+       },
+       {
+        "start": "7500",
+        "end": "7562",
+        "stated": [
+         "EDD6"
+        ],
+        "computed": "EDD6",
+        "ok": true
+       }
+      ],
+      "segments": [
+       {
+        "start": "7400",
+        "end": "7562",
+        "size": 355,
+        "checksum": "8C1D",
+        "bin": "a/1991-10-rom-disk/tablitsa-3/tablitsa-3.bin",
+        "rkr": "a/1991-10-rom-disk/tablitsa-3/tablitsa-3.rkr"
+       }
+      ],
+      "notes": [
+       {
+        "kind": "fix",
+        "text": "Исправлено распознавание 62 знаков (буквы кириллицы, O→0, P→F и т. п.)."
+       },
+       {
+        "kind": "err",
+        "text": "7445: нечитаемый байт «Ј9», в файл записан 00."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 7400–74FF: в таблице контрольных сумм статьи указано 5E25, вычислено 6047."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 7400–7562: в таблице контрольных сумм статьи указано 6AFB, вычислено 8C1D."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 7500–7562 совпала с указанной в таблице контрольных сумм статьи: EDD6."
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -1389,8 +3389,101 @@
   "source": "http://retro.h1.ru/RK86/KeyBrd/KeyMC7007.html",
   "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_12-91/%D0%9A%D0%BB%D0%B0%D0%B2%D0%B8%D0%B0%D1%82%D1%83%D1%80%D0%B0_%D0%AD%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BD%D0%B8%D0%BA%D0%B0_%D0%9C%D0%A17007",
   "url": "a/1991-12-klaviatura-elektronika-ms7007/",
-  "words": 446,
+  "words": 572,
   "figures": 2,
+  "dumps": [
+   {
+    "label": "Таблица 1",
+    "status": "err",
+    "verified": false,
+    "line_checksums": {
+     "algo": "rk",
+     "lines": 16,
+     "bad": 3
+    },
+    "block_checksums": null,
+    "stated_checksums": [
+     {
+      "start": "FE72",
+      "end": "FEFF",
+      "stated": [
+       "D04E",
+       "50CE"
+      ],
+      "computed": "FF78",
+      "ok": false
+     },
+     {
+      "start": "FE72",
+      "end": "FF64",
+      "stated": [
+       "FFBD",
+       "FEBD"
+      ],
+      "computed": "1BDA",
+      "ok": false
+     },
+     {
+      "start": "FF00",
+      "end": "FF64",
+      "stated": [
+       "656F",
+       "E4EF"
+      ],
+      "computed": "5862",
+      "ok": false
+     }
+    ],
+    "segments": [
+     {
+      "start": "FE72",
+      "end": "FF64",
+      "size": 243,
+      "checksum": "1BDA",
+      "bin": "a/1991-12-klaviatura-elektronika-ms7007/tablitsa-1.bin",
+      "rkr": "a/1991-12-klaviatura-elektronika-ms7007/tablitsa-1.rkr"
+     }
+    ],
+    "notes": [
+     {
+      "kind": "fix",
+      "text": "Адрес строки «FE70» исправлен на FE72 по соседним строкам."
+     },
+     {
+      "kind": "fix",
+      "text": "Исправлено распознавание 16 знаков (буквы кириллицы, O→0, P→F и т. п.)."
+     },
+     {
+      "kind": "fix",
+      "text": "FF5F: байт 68 исправлен на 6B — единственная правка, при которой сходится контрольная сумма строки."
+     },
+     {
+      "kind": "err",
+      "text": "FEB0: контрольная сумма строки 6D26, вычислено 9C56 (подходят 3 разных однозначных правок)."
+     },
+     {
+      "kind": "err",
+      "text": "FEF0: контрольная сумма строки 03C5, вычислено 03BF."
+     },
+     {
+      "kind": "err",
+      "text": "FF60: контрольная сумма строки BBE6, вычислено AED9 (подходят 2 разных однозначных правок)."
+     },
+     {
+      "kind": "err",
+      "text": "Контрольная сумма FE72–FEFF: в таблице контрольных сумм статьи указано D04E / 50CE, вычислено FF78."
+     },
+     {
+      "kind": "err",
+      "text": "Контрольная сумма FE72–FF64: в таблице контрольных сумм статьи указано FFBD / FEBD, вычислено 1BDA."
+     },
+     {
+      "kind": "err",
+      "text": "Контрольная сумма FF00–FF64: в таблице контрольных сумм статьи указано 656F / E4EF, вычислено 5862."
+     }
+    ]
+   }
+  ],
   "listings": []
  },
  {
@@ -1410,6 +3503,7 @@
   "url": "a/1991-12-peremeshchaemye-programmy/",
   "words": 764,
   "figures": 0,
+  "dumps": [],
   "listings": []
  },
  {
@@ -1429,8 +3523,56 @@
   "source": "http://retro.h1.ru/RK86/Floppy/Floppy.php",
   "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_1,2-93/%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80_%D0%BD%D0%B0%D0%BA%D0%BE%D0%BF%D0%B8%D1%82%D0%B5%D0%BB%D1%8F_%D0%BD%D0%B0_%D0%93%D0%9C%D0%94",
   "url": "a/1993-01-kontroller-nakopitelya-na-gmd/",
-  "words": 5042,
+  "words": 5098,
   "figures": 10,
+  "dumps": [
+   {
+    "label": "Таблица 3",
+    "status": "err",
+    "verified": false,
+    "line_checksums": {
+     "algo": "rk",
+     "lines": 19,
+     "bad": 2
+    },
+    "block_checksums": null,
+    "stated_checksums": [
+     {
+      "start": "0000",
+      "end": "012F",
+      "stated": [
+       "B152"
+      ],
+      "computed": "9738",
+      "ok": false
+     }
+    ],
+    "segments": [
+     {
+      "start": "0000",
+      "end": "012F",
+      "size": 304,
+      "checksum": "9738",
+      "bin": "a/1993-01-kontroller-nakopitelya-na-gmd/tablitsa-3.bin",
+      "rkr": "a/1993-01-kontroller-nakopitelya-na-gmd/tablitsa-3.rkr"
+     }
+    ],
+    "notes": [
+     {
+      "kind": "err",
+      "text": "0030: контрольная сумма строки 798B, вычислено 6C7E (подходят 3 разных однозначных правок)."
+     },
+     {
+      "kind": "err",
+      "text": "0100: контрольная сумма строки 9A00, вычислено 8DF3 (подходят 6 разных однозначных правок)."
+     },
+     {
+      "kind": "err",
+      "text": "Контрольная сумма 0000–012F: в тексте статьи («общая контрольная сумма B152») указано B152, вычислено 9738."
+     }
+    ]
+   }
+  ],
   "listings": []
  },
  {
@@ -1451,6 +3593,7 @@
   "url": "a/1993-03-dos/",
   "words": 4275,
   "figures": 0,
+  "dumps": [],
   "listings": []
  },
  {
@@ -1470,6 +3613,7 @@
   "url": "a/1993-05-assembler-novye-vozmozhnosti/",
   "words": 2118,
   "figures": 1,
+  "dumps": [],
   "listings": [
    {
     "name": "Таблица 3",
@@ -1477,7 +3621,219 @@
     "txt": "a/1993-05-assembler-novye-vozmozhnosti/tablitsa-3/tablitsa-3.txt",
     "source": "http://retro.h1.ru/RK86/AsmNew/AsmNew.php",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_05-93/%D0%90%D1%81%D1%81%D0%B5%D0%BC%D0%B1%D0%BB%D0%B5%D1%80:_%D0%9D%D0%BE%D0%B2%D1%8B%D0%B5_%D0%B2%D0%BE%D0%B7%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%D1%81%D1%82%D0%B8/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0_3",
-    "lines": 174
+    "lines": 174,
+    "dumps": [
+     {
+      "label": "Таблица 3",
+      "status": "err",
+      "verified": true,
+      "line_checksums": {
+       "algo": "rk",
+       "lines": 174,
+       "bad": 3
+      },
+      "block_checksums": null,
+      "stated_checksums": [
+       {
+        "start": "0000",
+        "end": "00FF",
+        "stated": [
+         "364E"
+        ],
+        "computed": "364E",
+        "ok": true
+       },
+       {
+        "start": "0000",
+        "end": "0ADF",
+        "stated": [
+         "A001"
+        ],
+        "computed": "62C3",
+        "ok": false
+       },
+       {
+        "start": "0100",
+        "end": "01FF",
+        "stated": [
+         "9160"
+        ],
+        "computed": "905F",
+        "ok": false
+       },
+       {
+        "start": "0200",
+        "end": "02FF",
+        "stated": [
+         "C564"
+        ],
+        "computed": "C564",
+        "ok": true
+       },
+       {
+        "start": "0300",
+        "end": "03FF",
+        "stated": [
+         "5511"
+        ],
+        "computed": "5511",
+        "ok": true
+       },
+       {
+        "start": "0400",
+        "end": "04FF",
+        "stated": [
+         "04CE"
+        ],
+        "computed": "D49E",
+        "ok": false
+       },
+       {
+        "start": "0500",
+        "end": "05FF",
+        "stated": [
+         "019D"
+        ],
+        "computed": "019D",
+        "ok": true
+       },
+       {
+        "start": "0600",
+        "end": "06FF",
+        "stated": [
+         "D537"
+        ],
+        "computed": "D537",
+        "ok": true
+       },
+       {
+        "start": "0700",
+        "end": "07FF",
+        "stated": [
+         "DC95"
+        ],
+        "computed": "DC95",
+        "ok": true
+       },
+       {
+        "start": "0800",
+        "end": "08FF",
+        "stated": [
+         "C7D7"
+        ],
+        "computed": "C7D7",
+        "ok": true
+       },
+       {
+        "start": "0900",
+        "end": "09FF",
+        "stated": [
+         "E0D0"
+        ],
+        "computed": "E0D0",
+        "ok": true
+       },
+       {
+        "start": "0A00",
+        "end": "0ADF",
+        "stated": [
+         "B700",
+         "0AE0"
+        ],
+        "computed": "AAF3",
+        "ok": false
+       }
+      ],
+      "segments": [
+       {
+        "start": "0000",
+        "end": "0ADF",
+        "size": 2784,
+        "checksum": "62C3",
+        "bin": "a/1993-05-assembler-novye-vozmozhnosti/tablitsa-3/tablitsa-3.bin",
+        "rkr": "a/1993-05-assembler-novye-vozmozhnosti/tablitsa-3/tablitsa-3.rkr"
+       }
+      ],
+      "notes": [
+       {
+        "kind": "fix",
+        "text": "04D0: данные строки верны, а её контрольная сумма, видимо, прочитана с ошибкой (DEED вместо DEBD)."
+       },
+       {
+        "kind": "fix",
+        "text": "05A0: байт 70 исправлен на 7D — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0A30: данные строки верны, а её контрольная сумма, видимо, прочитана с ошибкой (8AFE вместо 8AFB)."
+       },
+       {
+        "kind": "fix",
+        "text": "0A46: байт 1C исправлен на 7C — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "err",
+        "text": "0150: контрольная сумма строки 8E05, вычислено 8D04 (подходят 5 разных однозначных правок)."
+       },
+       {
+        "kind": "err",
+        "text": "0450: контрольная сумма строки EBEB, вычислено BBBB (подходят 3 разных однозначных правок)."
+       },
+       {
+        "kind": "err",
+        "text": "0A70: контрольная сумма строки B1FA, вычислено A4ED (подходят 3 разных однозначных правок)."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0000–00FF совпала с указанной в таблице контрольных сумм статьи: 364E."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0000–0ADF: в таблице контрольных сумм статьи указано A001, вычислено 62C3."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0100–01FF: в таблице контрольных сумм статьи указано 9160, вычислено 905F."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0200–02FF совпала с указанной в таблице контрольных сумм статьи: C564."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0300–03FF совпала с указанной в таблице контрольных сумм статьи: 5511."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0400–04FF: в таблице контрольных сумм статьи указано 04CE, вычислено D49E."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0500–05FF совпала с указанной в таблице контрольных сумм статьи: 019D."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0600–06FF совпала с указанной в таблице контрольных сумм статьи: D537."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0700–07FF совпала с указанной в таблице контрольных сумм статьи: DC95."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0800–08FF совпала с указанной в таблице контрольных сумм статьи: C7D7."
+       },
+       {
+        "kind": "ok",
+        "text": "Контрольная сумма 0900–09FF совпала с указанной в таблице контрольных сумм статьи: E0D0."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0A00–0ADF: в таблице контрольных сумм статьи указано B700 / 0AE0, вычислено AAF3."
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -1500,6 +3856,7 @@
   "url": "a/1995-07-yazyk-fort/",
   "words": 6012,
   "figures": 1,
+  "dumps": [],
   "listings": []
  },
  {
@@ -1520,6 +3877,7 @@
   "url": "a/1996-01-chertezhi-pechatnykh-plat-na-radio-86rk/",
   "words": 2688,
   "figures": 7,
+  "dumps": [],
   "listings": [
    {
     "name": "Таблица 1",
@@ -1527,7 +3885,73 @@
     "txt": "a/1996-01-chertezhi-pechatnykh-plat-na-radio-86rk/tablitsa-1/tablitsa-1.txt",
     "source": "http://retro.h1.ru/RK86/CadRK/CadRK.php",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_01,02-96/%D0%A7%D0%B5%D1%80%D1%82%D0%B5%D0%B6%D0%B8_%D0%BF%D0%B5%D1%87%D0%B0%D1%82%D0%BD%D1%8B%D1%85_%D0%BF%D0%BB%D0%B0%D1%82_%E2%80%93_%D0%BD%D0%B0_%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0_1",
-    "lines": 18
+    "lines": 18,
+    "dumps": [
+     {
+      "label": "Таблица 1",
+      "status": "err",
+      "verified": false,
+      "line_checksums": {
+       "algo": "rk",
+       "lines": 15,
+       "bad": 5
+      },
+      "block_checksums": null,
+      "stated_checksums": [],
+      "segments": [
+       {
+        "start": "0400",
+        "end": "045F",
+        "size": 96,
+        "checksum": "47EB",
+        "bin": "a/1996-01-chertezhi-pechatnykh-plat-na-radio-86rk/tablitsa-1/tablitsa-1-0400.bin",
+        "rkr": "a/1996-01-chertezhi-pechatnykh-plat-na-radio-86rk/tablitsa-1/tablitsa-1-0400.rkr"
+       },
+       {
+        "start": "0470",
+        "end": "0500",
+        "size": 145,
+        "checksum": "194F",
+        "bin": "a/1996-01-chertezhi-pechatnykh-plat-na-radio-86rk/tablitsa-1/tablitsa-1-0470.bin",
+        "rkr": "a/1996-01-chertezhi-pechatnykh-plat-na-radio-86rk/tablitsa-1/tablitsa-1-0470.rkr"
+       }
+      ],
+      "notes": [
+       {
+        "kind": "fix",
+        "text": "Адрес строки «07FF:» исправлен на 0500 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "0483: байт 0E исправлен на DE — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "04AB: байт 0E исправлен на DE — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "err",
+        "text": "0400: контрольная сумма строки ECD9, вычислено E9D3."
+       },
+       {
+        "kind": "err",
+        "text": "0410: контрольная сумма строки 6855, вычислено 654F."
+       },
+       {
+        "kind": "err",
+        "text": "0420: контрольная сумма строки 8572, вычислено 826F (подходят 14 разных однозначных правок)."
+       },
+       {
+        "kind": "err",
+        "text": "0430: контрольная сумма строки 9485, вычислено 8F80."
+       },
+       {
+        "kind": "err",
+        "text": "0450: контрольная сумма строки A091, вычислено 8C7D."
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Таблица 2",
@@ -1535,7 +3959,398 @@
     "txt": "a/1996-01-chertezhi-pechatnykh-plat-na-radio-86rk/tablitsa-2/tablitsa-2.txt",
     "source": "http://retro.h1.ru/RK86/CadRK/CadRK.php",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_01,02-96/%D0%A7%D0%B5%D1%80%D1%82%D0%B5%D0%B6%D0%B8_%D0%BF%D0%B5%D1%87%D0%B0%D1%82%D0%BD%D1%8B%D1%85_%D0%BF%D0%BB%D0%B0%D1%82_%E2%80%93_%D0%BD%D0%B0_%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0_2",
-    "lines": 191
+    "lines": 191,
+    "dumps": [
+     {
+      "label": "Таблица 2",
+      "status": "err",
+      "verified": false,
+      "line_checksums": {
+       "algo": "rk",
+       "lines": 189,
+       "bad": 138
+      },
+      "block_checksums": null,
+      "stated_checksums": [
+       {
+        "start": "0000",
+        "end": "00FF",
+        "stated": [
+         "945C",
+         "F79F"
+        ],
+        "computed": "F1BB",
+        "ok": false
+       },
+       {
+        "start": "0100",
+        "end": "01FF",
+        "stated": [
+         "3431",
+         "CF30"
+        ],
+        "computed": "3433",
+        "ok": false
+       },
+       {
+        "start": "0200",
+        "end": "02FF",
+        "stated": [
+         "F860",
+         "28D2"
+        ],
+        "computed": "4BB3",
+        "ok": false
+       },
+       {
+        "start": "0300",
+        "end": "03FF",
+        "stated": [
+         "EC57",
+         "165F"
+        ],
+        "computed": "48B7",
+        "ok": false
+       },
+       {
+        "start": "0400",
+        "end": "04FF",
+        "stated": [
+         "8992",
+         "5C0B",
+         "26D6"
+        ],
+        "computed": "D689",
+        "ok": false
+       },
+       {
+        "start": "0500",
+        "end": "05FF",
+        "stated": [
+         "309B",
+         "A36C"
+        ],
+        "computed": "B621",
+        "ok": false
+       },
+       {
+        "start": "0600",
+        "end": "06FF",
+        "stated": [
+         "5E0D"
+        ],
+        "computed": "8F36",
+        "ok": false
+       },
+       {
+        "start": "0700",
+        "end": "07FF",
+        "stated": [
+         "DCBA",
+         "5555"
+        ],
+        "computed": "5808",
+        "ok": false
+       },
+       {
+        "start": "0800",
+        "end": "08FF",
+        "stated": [
+         "6E1C",
+         "2463"
+        ],
+        "computed": "6F21",
+        "ok": false
+       },
+       {
+        "start": "0900",
+        "end": "09FF",
+        "stated": [
+         "B940",
+         "B20C"
+        ],
+        "computed": "57DE",
+        "ok": false
+       }
+      ],
+      "segments": [
+       {
+        "start": "0000",
+        "end": "0A9F",
+        "size": 2720,
+        "checksum": "C616",
+        "bin": "a/1996-01-chertezhi-pechatnykh-plat-na-radio-86rk/tablitsa-2/tablitsa-2-0000.bin",
+        "rkr": "a/1996-01-chertezhi-pechatnykh-plat-na-radio-86rk/tablitsa-2/tablitsa-2-0000.rkr"
+       },
+       {
+        "start": "0AB0",
+        "end": "0B7F",
+        "size": 208,
+        "checksum": "FED4",
+        "bin": "a/1996-01-chertezhi-pechatnykh-plat-na-radio-86rk/tablitsa-2/tablitsa-2-0ab0.bin",
+        "rkr": "a/1996-01-chertezhi-pechatnykh-plat-na-radio-86rk/tablitsa-2/tablitsa-2-0ab0.rkr"
+       },
+       {
+        "start": "0BA0",
+        "end": "0BF0",
+        "size": 81,
+        "checksum": "67FB",
+        "bin": "a/1996-01-chertezhi-pechatnykh-plat-na-radio-86rk/tablitsa-2/tablitsa-2-0ba0.bin",
+        "rkr": "a/1996-01-chertezhi-pechatnykh-plat-na-radio-86rk/tablitsa-2/tablitsa-2-0ba0.rkr"
+       }
+      ],
+      "notes": [
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0030:» исправлен на 0050 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «00B0:» исправлен на 0080 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0080:» исправлен на 00B0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0000:» исправлен на 00D0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «00C0:» исправлен на 00F0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0210:» исправлен на 02E0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0110:» исправлен на 0310 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0120:» исправлен на 0320 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «033C:» исправлен на 0330 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0300:» исправлен на 03D0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0460:» исправлен на 0480 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0400:» исправлен на 04D0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «05B0:» исправлен на 0580 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0400:» исправлен на 0600 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0640:» исправлен на 0660 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «06B0:» исправлен на 0680 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0600:» исправлен на 06D0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0B00:» исправлен на 0800 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0B10:» исправлен на 0810 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0650:» исправлен на 0820 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0340:» исправлен на 0840 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0560:» исправлен на 0860 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0CE0:» исправлен на 08E0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0BF0:» исправлен на 08F0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «09A0:» исправлен на 0940 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0980:» исправлен на 09B0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0AA0:» исправлен на 0A90 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0A30:» исправлен на 0AB0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0BC0:» исправлен на 0B00 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0B90:» исправлен на 0B70 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «DBA0:» исправлен на 0BA0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «08C0:» исправлен на 0BC0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "002D: байт 0E исправлен на 0C — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0151: байт 89 исправлен на B9 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "01B0: данные строки верны, а её контрольная сумма, видимо, прочитана с ошибкой (8CB8 вместо BCB8)."
+       },
+       {
+        "kind": "fix",
+        "text": "02F3: байт 5D исправлен на 3D — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "049B: байт 06 исправлен на 0B — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "053F: байт 7B исправлен на 78 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "057C: байт C0 исправлен на CD — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "05B0: данные строки верны, а её контрольная сумма, видимо, прочитана с ошибкой (6D88 вместо 6D68)."
+       },
+       {
+        "kind": "fix",
+        "text": "0690: данные строки верны, а её контрольная сумма, видимо, прочитана с ошибкой (5C5B вместо 5C58)."
+       },
+       {
+        "kind": "fix",
+        "text": "06DF: байт 2B исправлен на 28 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0760: данные строки верны, а её контрольная сумма, видимо, прочитана с ошибкой (B07D вместо 807D)."
+       },
+       {
+        "kind": "fix",
+        "text": "077F: байт 03 исправлен на 0B — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0850: данные строки верны, а её контрольная сумма, видимо, прочитана с ошибкой (ACA8 вместо ACA9)."
+       },
+       {
+        "kind": "fix",
+        "text": "08FF: байт 0B исправлен на 08 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "093A: байт 88 исправлен на B8 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0969: байт DA исправлен на 0A — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "097C: байт 1D исправлен на 10 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0A3E: байт D5 исправлен на 05 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0A90: данные строки верны, а её контрольная сумма, видимо, прочитана с ошибкой (1039 вместо 1D39)."
+       },
+       {
+        "kind": "err",
+        "text": "Не сходятся контрольные суммы 138 строк из 189 — скан таблицы сильно искажён: 0000, 0010, 0030, 0040, 0050, 0060, 0070, 0080, 0090, 00A0, 00B0, 00C0, 00D0, 00E0, 00F0, 0100, 0110, 0130, 0160, 0170, 0190, 01A0, 01C0, 01D0, 01E0, 01F0, 0200, 0210, 0230, 0240, 0250, 0260, 0270, 0280, 0290, 02A0, 02B0, 02C0, 02D0, 02E0, 0300, 0310, 0320, 0340, 0350, 0370, 0380, 03A0, 03B0, 03C0, 03D0, 03E0, 0400, 0410, 0430, 0440, 0450, 0470, 0480, 04A0, 04C0, 04D0, 04E0, 04F0, 0500, 0550, 0560, 0580, 05A0, 05C0, 05D0, 05E0, 0600, 0610, 0620, 0630, 0640, 0660, 0670, 06A0, 06B0, 06C0, 0700, 0710, 0730, 0740, 0750, 0780, 0790, 07A0, 07B0, 07D0, 07E0, 0800, 0810, 0820, 0830, 0840, 0860, 0870, 0880, 0890, 08A0, 08B0, 08C0, 08D0, 08E0, 0900, 0910, 0920, 0940, 0950, 0980, 0990, 09A0, 09C0, 09D0, 09E0, 09F0, 0A00, 0A10, 0A40, 0A50, 0A60, 0A70, 0AB0, 0AC0, 0AF0, 0B00, 0B20, 0B40, 0B60, 0B70, 0BA0, 0BB0, 0BC0, 0BE0, 0BF0."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0000–00FF: в таблице контрольных сумм статьи указано 945C / F79F, вычислено F1BB."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0100–01FF: в таблице контрольных сумм статьи указано 3431 / CF30, вычислено 3433."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0200–02FF: в таблице контрольных сумм статьи указано F860 / 28D2, вычислено 4BB3."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0300–03FF: в таблице контрольных сумм статьи указано EC57 / 165F, вычислено 48B7."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0400–04FF: в таблице контрольных сумм статьи указано 8992 / 5C0B / 26D6, вычислено D689."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0500–05FF: в таблице контрольных сумм статьи указано 309B / A36C, вычислено B621."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0600–06FF: в таблице контрольных сумм статьи указано 5E0D, вычислено 8F36."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0700–07FF: в таблице контрольных сумм статьи указано DCBA / 5555, вычислено 5808."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0800–08FF: в таблице контрольных сумм статьи указано 6E1C / 2463, вычислено 6F21."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0900–09FF: в таблице контрольных сумм статьи указано B940 / B20C, вычислено 57DE."
+       }
+      ]
+     }
+    ]
    },
    {
     "name": "Таблица 6",
@@ -1543,7 +4358,442 @@
     "txt": "a/1996-01-chertezhi-pechatnykh-plat-na-radio-86rk/tablitsa-6/tablitsa-6.txt",
     "source": "http://retro.h1.ru/RK86/CadRK/CadRK.php",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_01,02-96/%D0%A7%D0%B5%D1%80%D1%82%D0%B5%D0%B6%D0%B8_%D0%BF%D0%B5%D1%87%D0%B0%D1%82%D0%BD%D1%8B%D1%85_%D0%BF%D0%BB%D0%B0%D1%82_%E2%80%93_%D0%BD%D0%B0_%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0_6",
-    "lines": 238
+    "lines": 238,
+    "dumps": [
+     {
+      "label": "Таблица 6",
+      "status": "err",
+      "verified": false,
+      "line_checksums": {
+       "algo": "rk",
+       "lines": 236,
+       "bad": 127
+      },
+      "block_checksums": null,
+      "stated_checksums": [
+       {
+        "start": "0000",
+        "end": "00FF",
+        "stated": [
+         "945C",
+         "F79F"
+        ],
+        "computed": "12BB",
+        "ok": false
+       },
+       {
+        "start": "0000",
+        "end": "0BFF",
+        "stated": [
+         "F3D8"
+        ],
+        "computed": "4BAF",
+        "ok": false
+       },
+       {
+        "start": "0000",
+        "end": "0EBD",
+        "stated": [
+         "36B1"
+        ],
+        "computed": "D452",
+        "ok": false
+       },
+       {
+        "start": "0100",
+        "end": "01FF",
+        "stated": [
+         "3431",
+         "CF30"
+        ],
+        "computed": "E956",
+        "ok": false
+       },
+       {
+        "start": "0200",
+        "end": "02FF",
+        "stated": [
+         "F860",
+         "28D2"
+        ],
+        "computed": "6C18",
+        "ok": false
+       },
+       {
+        "start": "0300",
+        "end": "03FF",
+        "stated": [
+         "EC57",
+         "165F"
+        ],
+        "computed": "0B58",
+        "ok": false
+       },
+       {
+        "start": "0400",
+        "end": "04FF",
+        "stated": [
+         "8992",
+         "5C0B",
+         "26D6"
+        ],
+        "computed": "C173",
+        "ok": false
+       },
+       {
+        "start": "0500",
+        "end": "05FF",
+        "stated": [
+         "309B",
+         "A36C"
+        ],
+        "computed": "A06A",
+        "ok": false
+       },
+       {
+        "start": "0600",
+        "end": "06FF",
+        "stated": [
+         "5E0D"
+        ],
+        "computed": "C878",
+        "ok": false
+       },
+       {
+        "start": "0700",
+        "end": "07FF",
+        "stated": [
+         "DCBA",
+         "5555"
+        ],
+        "computed": "A4A4",
+        "ok": false
+       },
+       {
+        "start": "0800",
+        "end": "08FF",
+        "stated": [
+         "6E1C",
+         "2463"
+        ],
+        "computed": "88C6",
+        "ok": false
+       },
+       {
+        "start": "0900",
+        "end": "09FF",
+        "stated": [
+         "B940",
+         "B20C"
+        ],
+        "computed": "449E",
+        "ok": false
+       },
+       {
+        "start": "0A00",
+        "end": "0AFF",
+        "stated": [
+         "E2D1",
+         "AE27"
+        ],
+        "computed": "057B",
+        "ok": false
+       },
+       {
+        "start": "0B00",
+        "end": "0BFF",
+        "stated": [
+         "EFD8",
+         "3CE2"
+        ],
+        "computed": "B256",
+        "ok": false
+       },
+       {
+        "start": "0C00",
+        "end": "0CFF",
+        "stated": [
+         "24BC"
+        ],
+        "computed": "A53B",
+        "ok": false
+       },
+       {
+        "start": "0D00",
+        "end": "0DFF",
+        "stated": [
+         "4EFE"
+        ],
+        "computed": "F3A1",
+        "ok": false
+       }
+      ],
+      "segments": [
+       {
+        "start": "0000",
+        "end": "0EBF",
+        "size": 3776,
+        "checksum": "D452",
+        "bin": "a/1996-01-chertezhi-pechatnykh-plat-na-radio-86rk/tablitsa-6/tablitsa-6.bin",
+        "rkr": "a/1996-01-chertezhi-pechatnykh-plat-na-radio-86rk/tablitsa-6/tablitsa-6.rkr"
+       }
+      ],
+      "notes": [
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0110:» исправлен на 0130 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0210:» исправлен на 0230 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0300:» исправлен на 0380 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0400:» исправлен на 04D0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0590:» исправлен на 05B0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0630:» исправлен на 0680 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0600:» исправлен на 0690 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0600:» исправлен на 06D0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0880:» исправлен на 08B0 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0AB0:» исправлен на 0A80 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0320:» исправлен на 0B20 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "Адрес строки «0B60:» исправлен на 0B80 по соседним строкам."
+       },
+       {
+        "kind": "fix",
+        "text": "01A0: байт 40 исправлен на 4D — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0216: байт 06 исправлен на 08 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0240: байт 30 исправлен на 3D — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "040F: байт B0 исправлен на 80 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "04AB: байт 86 исправлен на B6 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0590: данные строки верны, а её контрольная сумма, видимо, прочитана с ошибкой (0090 вместо 0D90)."
+       },
+       {
+        "kind": "fix",
+        "text": "05A0: байт 60 исправлен на 6D — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0611: байт 2D исправлен на 20 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0624: байт 6B исправлен на 6D — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "07D5: байт C6 исправлен на E6 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "07EF: байт 66 исправлен на 86 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0813: байт B0 исправлен на 80 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0870: данные строки верны, а её контрольная сумма, видимо, прочитана с ошибкой (9180 вместо 918D)."
+       },
+       {
+        "kind": "fix",
+        "text": "08E1: байт B3 исправлен на 83 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0919: байт 60 исправлен на 50 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "092F: байт B0 исправлен на 80 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "096B: байт 30 исправлен на 50 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0A4D: байт D2 исправлен на 02 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0AFE: байт D1 исправлен на 01 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0B0B: байт FB исправлен на F8 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0B78: байт D1 исправлен на 01 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0BE0: данные строки верны, а её контрольная сумма, видимо, прочитана с ошибкой (2300 вместо 230D)."
+       },
+       {
+        "kind": "fix",
+        "text": "0BFF: байт FB исправлен на F8 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0C80: байт D2 исправлен на 02 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0CA0: данные строки верны, а её контрольная сумма, видимо, прочитана с ошибкой (A366 вместо A36B)."
+       },
+       {
+        "kind": "fix",
+        "text": "0CD0: данные строки верны, а её контрольная сумма, видимо, прочитана с ошибкой (877F вместо B77F)."
+       },
+       {
+        "kind": "fix",
+        "text": "0D36: байт D2 исправлен на 02 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0D60: данные строки верны, а её контрольная сумма, видимо, прочитана с ошибкой (7877 вместо 7B77)."
+       },
+       {
+        "kind": "fix",
+        "text": "0DB4: байт D1 исправлен на 01 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0DE0: данные строки верны, а её контрольная сумма, видимо, прочитана с ошибкой (C601 вместо C801)."
+       },
+       {
+        "kind": "fix",
+        "text": "0E13: байт 60 исправлен на 80 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0E5D: байт 4D исправлен на 40 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0E7D: байт 60 исправлен на 50 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "fix",
+        "text": "0EB9: байт 0D исправлен на 00 — единственная правка, при которой сходится контрольная сумма строки."
+       },
+       {
+        "kind": "err",
+        "text": "Не сходятся контрольные суммы 127 строк из 236 — скан таблицы сильно искажён: 0000, 0020, 0030, 0040, 0050, 0080, 00B0, 0110, 0120, 0130, 0140, 0190, 01D0, 01E0, 01F0, 0200, 0220, 0250, 0270, 0280, 0290, 02B0, 02C0, 02D0, 02E0, 0300, 0320, 0340, 0360, 0380, 0390, 03B0, 03C0, 03D0, 03F0, 0410, 0420, 0440, 0450, 04B0, 04C0, 04E0, 04F0, 0500, 0510, 0520, 0530, 0540, 0550, 0570, 0580, 05B0, 05C0, 05D0, 05E0, 0600, 0630, 0640, 0650, 0660, 0670, 0680, 06A0, 06B0, 06F0, 0700, 0710, 0720, 0730, 0740, 0750, 0760, 0770, 0780, 0790, 07A0, 07C0, 0800, 0830, 0840, 0860, 0880, 08A0, 08B0, 08F0, 0900, 0940, 0950, 09A0, 09B0, 09C0, 09D0, 09E0, 0A00, 0A10, 0A20, 0A30, 0A70, 0A80, 0A90, 0AB0, 0AC0, 0AE0, 0B10, 0B20, 0B30, 0B40, 0B50, 0B60, 0B80, 0BA0, 0BC0, 0BD0, 0C50, 0C60, 0C70, 0C90, 0CB0, 0CF0, 0D00, 0D10, 0D20, 0DC0, 0DD0, 0E30, 0E80, 0EA0."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0000–00FF: в таблице контрольных сумм статьи указано 945C / F79F, вычислено 12BB."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0000–0BFF: в таблице контрольных сумм статьи указано F3D8, вычислено 4BAF."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0000–0EBD: в таблице контрольных сумм статьи указано 36B1, вычислено D452."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0100–01FF: в таблице контрольных сумм статьи указано 3431 / CF30, вычислено E956."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0200–02FF: в таблице контрольных сумм статьи указано F860 / 28D2, вычислено 6C18."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0300–03FF: в таблице контрольных сумм статьи указано EC57 / 165F, вычислено 0B58."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0400–04FF: в таблице контрольных сумм статьи указано 8992 / 5C0B / 26D6, вычислено C173."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0500–05FF: в таблице контрольных сумм статьи указано 309B / A36C, вычислено A06A."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0600–06FF: в таблице контрольных сумм статьи указано 5E0D, вычислено C878."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0700–07FF: в таблице контрольных сумм статьи указано DCBA / 5555, вычислено A4A4."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0800–08FF: в таблице контрольных сумм статьи указано 6E1C / 2463, вычислено 88C6."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0900–09FF: в таблице контрольных сумм статьи указано B940 / B20C, вычислено 449E."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0A00–0AFF: в таблице контрольных сумм статьи указано E2D1 / AE27, вычислено 057B."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0B00–0BFF: в таблице контрольных сумм статьи указано EFD8 / 3CE2, вычислено B256."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0C00–0CFF: в таблице контрольных сумм статьи указано 24BC, вычислено A53B."
+       },
+       {
+        "kind": "err",
+        "text": "Контрольная сумма 0D00–0DFF: в таблице контрольных сумм статьи указано 4EFE, вычислено F3A1."
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -1564,6 +4814,7 @@
   "url": "a/1996-02-programmator-pzu/",
   "words": 932,
   "figures": 2,
+  "dumps": [],
   "listings": [
    {
     "name": "Таблица",
@@ -1571,7 +4822,41 @@
     "txt": "a/1996-02-programmator-pzu/tablitsa/tablitsa.txt",
     "source": "http://retro.h1.ru/RK86/ProgRK/PrgRK.html",
     "emuverse": "https://emuverse.ru/wiki/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE-86%D0%A0%D0%9A/%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE_02-96/%D0%9F%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0%D1%82%D0%BE%D1%80_%D0%9F%D0%97%D0%A3/%D0%A2%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0",
-    "lines": 59
+    "lines": 59,
+    "dumps": [
+     {
+      "label": "Таблица",
+      "status": "err",
+      "verified": false,
+      "line_checksums": null,
+      "block_checksums": null,
+      "stated_checksums": [],
+      "segments": [
+       {
+        "start": "2000",
+        "end": "23AF",
+        "size": 944,
+        "checksum": "D193",
+        "bin": "a/1996-02-programmator-pzu/tablitsa/tablitsa.bin",
+        "rkr": "a/1996-02-programmator-pzu/tablitsa/tablitsa.rkr"
+       }
+      ],
+      "notes": [
+       {
+        "kind": "fix",
+        "text": "Исправлено распознавание 17 знаков (буквы кириллицы, O→0, P→F и т. п.)."
+       },
+       {
+        "kind": "err",
+        "text": "209D: нечитаемый байт «Ft», в файл записан 00."
+       },
+       {
+        "kind": "err",
+        "text": "22E4: нечитаемый байт «2?», в файл записан 00."
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -1592,6 +4877,7 @@
   "url": "a/1997-03-modulyator-dendi/",
   "words": 335,
   "figures": 1,
+  "dumps": [],
   "listings": []
  }
 ]

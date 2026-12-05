@@ -11,12 +11,43 @@ Site: https://demin.ws/rk86-articles/
 - 35 program listings and tables (hex dumps, assembler, BASIC, Pascal, C). Each has its own page and a `.txt` download
 - Full-text search over articles and listings with [Pagefind](https://pagefind.app), including Russian stemming
 - [`data/catalog.json`](data/catalog.json): the catalog as machine-readable data
+- Binary images of the 33 hex dumps printed in the articles, with checksum verification (see below)
+- [`llms.txt`](https://demin.ws/rk86-articles/llms.txt), `llms-full.txt` and an `index.md` next to every
+  article page, so LLMs can read the site as Markdown ([llmstxt.org](https://llmstxt.org))
+
+## Binary files from hex dumps
+
+Every hex dump in an article or listing gets two files next to its page:
+
+- `.bin`: the raw bytes from the start address to the end address
+- `.rkr`: a Радио-86РК tape image: `E6`, start and end address (big-endian), the data, `00 00 E6`,
+  then the Monitor checksum (big-endian)
+
+The dumps come from scanned magazine pages, so `scripts/dumps.py` corrects the scan and checks the result:
+
+- Look-alike characters are mapped to hex digits: Cyrillic А/В/С/Е/О/З/Д/Г, `O`→`0`, `P`→`F`, `S`→`5`
+- An address that breaks the line sequence is repaired by a majority vote of neighbouring lines
+- Per-line checksums (`… 5B57` or `CS=5D61`) are verified. The algorithm (Monitor routine F82A, or the
+  variant that adds every byte into the high byte) is picked by which matches most lines.
+  - An unreadable byte is recovered from the line checksum when exactly one value fits
+  - A mismatching line is corrected only when exactly one single-digit change fits (8↔B, 0↔D, …).
+    Otherwise it is reported.
+- "Контрольная сумма блока" lines inside a dump are verified
+- Block and total checksums printed in the article text are verified. They are collected
+  automatically by `scripts/stated.py`, plus totals stated in prose listed in
+  [`data/stated-checksums.json`](data/stated-checksums.json).
+
+Each fix and each mismatch is listed under the dump on the site and in `catalog.json`.
+Unreadable bytes are written as `00`.
 
 ## Layout
 
 ```
 scripts/fetch.py    download pages and images via the emuverse MediaWiki API -> data/raw, data/images
 scripts/build.py    clean the HTML and render the static site -> _site, data/catalog.json
+scripts/dumps.py    parse hex dumps, repair OCR errors, verify checksums, write .bin/.rkr
+scripts/stated.py   collect checksums printed in the article text
+scripts/llms.py     Markdown export: llms.txt, llms-full.txt, a/<slug>/index.md
 static/             style.css, app.js, favicon
 ```
 
