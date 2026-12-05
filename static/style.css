@@ -47,6 +47,9 @@ button { font: inherit; color: inherit; }
 .brand-mark { font: 700 13px/1 var(--mono); background: var(--screen-bg); color: var(--screen-fg); padding: 7px 6px; border-radius: 5px; letter-spacing: .5px; }
 .search-trigger { margin-left: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-width: 260px; padding: 7px 10px 7px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--muted); cursor: pointer; }
 .search-trigger:hover { border-color: var(--accent); }
+.emu-link { flex: none; font: 600 13px var(--sans); color: var(--accent-text); text-decoration: none; padding: 7px 10px; border-radius: 8px; white-space: nowrap; }
+.emu-link:hover { background: var(--accent-soft); }
+.dump-seg .chip.run { background: var(--accent); border-color: var(--accent); color: var(--bg); }
 .icon-btn { border: 1px solid transparent; background: none; border-radius: 8px; width: 36px; height: 36px; cursor: pointer; font-size: 17px; color: var(--muted); flex: none; }
 .icon-btn:hover { background: var(--surface-2); color: var(--text); }
 .nav-toggle { display: none; }
@@ -258,6 +261,7 @@ body.wrap .listing pre { white-space: pre-wrap; }
 }
 @media (max-width: 480px) {
   .brand-text { display: none; }
+  .emu-link { padding: 7px 4px; }
   .search-trigger span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .c-extra, .catalog-table thead th:nth-child(4) { display: none; }
 }

@@ -5,7 +5,7 @@ import html
 import re
 import urllib.parse
 
-SITE = "https://demin.ws/rk86-articles/"
+SITE = "https://articles.rk86.ru/"
 
 
 def _abs(href, page_url):
