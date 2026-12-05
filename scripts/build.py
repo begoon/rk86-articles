@@ -286,6 +286,9 @@ def inject_bars(cleaned, bars):
     return "".join(out)
 
 
+GA_ID = "G-71HZ96YPN4"
+
+
 def page(title, body, depth, description="", extra_head="", body_class="", root=None):
     up = root if root is not None else "../" * depth
     return f"""<!doctype html>
@@ -293,6 +296,14 @@ def page(title, body, depth, description="", extra_head="", body_class="", root=
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){{dataLayer.push(arguments);}}
+gtag('js', new Date());
+
+gtag('config', '{GA_ID}');
+</script>
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
