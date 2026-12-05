@@ -11,6 +11,10 @@ import re
 import shutil
 import urllib.parse
 
+import dumps
+import llms
+import stated
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 IMAGES = ROOT / "data" / "images"
@@ -177,6 +181,101 @@ def tune_headings(s):
 # ---------------------------------------------------------------- templates
 
 
+STATUS_TEXT = {
+    ("ok", True): ("ok", "✓ контрольные суммы сходятся"),
+    ("ok", False): ("plain", "контрольных сумм для проверки нет"),
+    ("warn", True): ("warn", "⚠ контрольные суммы сходятся, есть замечания"),
+    ("warn", False): ("warn", "⚠ есть замечания"),
+    ("err", True): ("err", "✗ есть расхождения"),
+    ("err", False): ("err", "✗ есть расхождения"),
+}
+
+
+def process_dumps(raw_html, page_name, is_listing, out_dir, url_dir, stated_all):
+    """Find hex dumps in a page, write .bin/.rkr files and return
+    (records for catalog, {pre index: bar html})."""
+    records, bars, used = [], {}, set()
+    pres = re.findall(r"<pre[^>]*>(.*?)</pre>", raw_html, re.S)
+    found = []
+    for i, pre in enumerate(pres):
+        d = dumps.find_dumps(html.unescape(re.sub(r"<[^>]+>", "", pre)))
+        if d:
+            found.append((i, d))
+    for n, (i, d) in enumerate(found, 1):
+        if is_listing and len(found) == 1:
+            label = page_name
+        else:
+            label = d["label"] or (f"Коды программы {n}" if len(found) > 1 else "Коды программы")
+        own = [s for s in stated_all if s.get("table") in (None, label, page_name)]
+        a = dumps.analyse(d, own)
+        base = slugify(label.replace(".txt", "")) or f"dump-{n}"
+        segs = []
+        for seg in a["segments"]:
+            name = base if len(a["segments"]) == 1 else f"{base}-{seg['start']:04x}"
+            while name in used:
+                name += "-x"
+            used.add(name)
+            (out_dir / f"{name}.bin").write_bytes(seg["data"])
+            (out_dir / f"{name}.rkr").write_bytes(dumps.rkr(seg))
+            segs.append(
+                {
+                    "start": f"{seg['start']:04X}",
+                    "end": f"{seg['end']:04X}",
+                    "size": len(seg["data"]),
+                    "checksum": f"{seg['cs']:04X}",
+                    "bin": f"{url_dir}{name}.bin",
+                    "rkr": f"{url_dir}{name}.rkr",
+                    "_file": name,
+                }
+            )
+        cls, status_text = STATUS_TEXT[(a["status"], a["verified"])]
+        rec = {
+            "label": label,
+            "status": a["status"],
+            "verified": a["verified"],
+            "line_checksums": a["line_cs"] and {k: a["line_cs"][k] for k in ("algo", "lines", "bad")},
+            "block_checksums": a["block_cs"] and {k: a["block_cs"][k] for k in ("algo", "blocks", "bad")},
+            "stated_checksums": [
+                {"start": f"{x['start']:04X}", "end": f"{x['end']:04X}", "stated": [f"{v:04X}" for v in x["stated"]], "computed": f"{x['computed']:04X}", "ok": x["ok"]}
+                for x in a["stated"]
+            ],
+            "segments": [{k: v for k, v in g.items() if k != "_file"} for g in segs],
+            "notes": [{"kind": k, "text": t} for k, t in a["notes"]],
+        }
+        records.append(rec)
+        files = "".join(
+            f'<span class="dump-seg"><span class="mono">{g["start"]}–{g["end"]} · {g["size"]} байт · КС {g["checksum"]}</span>'
+            f'<a class="chip" href="{g["_file"]}.bin" download>.bin</a><a class="chip" href="{g["_file"]}.rkr" download title="Формат ленты «Радио-86РК»: E6, начало, конец, данные, 00 00 E6, контрольная сумма">.rkr</a></span>'
+            for g in segs
+        )
+        icon = {"ok": "ok", "fix": "fix", "warn": "warn", "err": "err"}
+        items = "".join(f'<li class="n-{icon[k]}">{esc(t)}</li>' for k, t in a["notes"])
+        n_issues = sum(1 for k, _ in a["notes"] if k in ("warn", "err"))
+        summary = "Проверка и исправления" + (f" · {n_issues} замечаний" if n_issues else "")
+        details = f"<details><summary>{summary}</summary><ul class='dump-notes'>{items}</ul></details>" if items else ""
+        bars[i] = (
+            f'<div class="dump-bar s-{cls}" data-pagefind-ignore>'
+            f'<div class="dump-head"><b>{esc(label)}</b><span class="dump-status">{status_text}</span></div>'
+            f'<div class="dump-files">{files}</div>{details}</div>'
+        )
+    return records, bars
+
+
+def inject_bars(cleaned, bars):
+    """Insert dump bars before the n-th <pre> of cleaned html."""
+    if not bars:
+        return cleaned
+    parts = re.split(r"(<pre[^>]*>)", cleaned)
+    out, n = [], -1
+    for part in parts:
+        if part.startswith("<pre"):
+            n += 1
+            if n in bars:
+                out.append(bars[n])
+        out.append(part)
+    return "".join(out)
+
+
 def page(title, body, depth, description="", extra_head="", body_class=""):
     up = "../" * depth
     return f"""<!doctype html>
@@ -320,7 +419,13 @@ def main():
     # ---- article pages
     for i, a in enumerate(meta):
         r = articles[a["title"]]
-        body_html = clean_html(tune_headings(r["html"]), titles_to_url, 2)
+        d = OUT / a["url"]
+        d.mkdir(parents=True)
+        pages_html = [(a["title"], r["html"])] + [(x["title"], subs[x["title"]]["html"]) for x in a["listings"]]
+        a["_stated"] = stated.stated_for(a["title"], pages_html)
+        a["dumps"], bars = process_dumps(r["html"], a["name"], False, d, a["url"], a["_stated"])
+        a["_clean"] = clean_html(tune_headings(r["html"]), titles_to_url, 2)
+        body_html = inject_bars(a["_clean"], bars)
         toc = headings(body_html)
         words = len(re.findall(r"\w+", re.sub(r"<pre.*?</pre>|<[^>]+>", " ", body_html, flags=re.S)))
         a["words"] = words
@@ -381,20 +486,20 @@ def main():
 </main>
 {aside}
 </div>"""
-        d = OUT / a["url"]
-        d.mkdir(parents=True)
         desc = f"{a['name']} — {a['issue']}. {', '.join(a['authors'])}"
-        (d / "index.html").write_text(page(f"{a['name']} · Радио-86РК", body, 2, desc, body_class="article-page"), encoding="utf-8")
+        (d / "index.html").write_text(page(f"{a['name']} · Радио-86РК", body, 2, desc, extra_head='<link rel="alternate" type="text/markdown" href="index.md">', body_class="article-page"), encoding="utf-8")
 
         # ---- listing pages
         for s in a["listings"]:
             sr = subs[s["title"]]
-            sbody = clean_html(tune_headings(sr["html"]), titles_to_url, 3)
             text = pre_text(sr["html"])
             sd = OUT / s["url"]
             sd.mkdir(parents=True)
+            s["dumps"], sbars = process_dumps(sr["html"], s["name"], True, sd, s["url"], a["_stated"])
+            sbody = inject_bars(clean_html(tune_headings(sr["html"]), titles_to_url, 3), sbars)
             (sd / f"{s['slug']}.txt").write_text(text + "\n", encoding="utf-8")
             s["lines"] = text.count("\n") + 1
+            s["_text"] = text
             siblings = "".join(
                 f'<a class="chip{" on" if o is s else ""}" href="../../../{o["url"]}">{esc(o["name"])}</a>' for o in a["listings"]
             )
@@ -436,6 +541,9 @@ def main():
         for a in items:
             lst = f'<span class="badge" title="листинги">▤ {len(a["listings"])}</span>' if a["listings"] else ""
             fig = f'<span class="badge" title="рисунки">◫ {a["figures"]}</span>' if a["figures"] else ""
+            n_bin = sum(len(x["segments"]) for x in a["dumps"]) + sum(len(x["segments"]) for s in a["listings"] for x in s["dumps"])
+            if n_bin:
+                fig += f'<span class="badge" title="двоичные файлы .bin/.rkr">⬇ {n_bin}</span>'
             hay = " ".join([a["name"], a["issue"], a["authors_raw"], " ".join(a["authors"])]).lower()
             rows.append(
                 f'<tr data-hay="{esc(hay)}" data-sort-issue="{a["year"]}{a["months"][0]:02d}" data-sort-title="{esc(a["name"].lower())}" data-sort-author="{esc((a["authors"] or [a["authors_raw"]])[0].split(" ")[-1].lower())}">'
@@ -477,13 +585,22 @@ def main():
   <p class="empty" hidden>Ничего не найдено. Попробуйте <button class="linkish" data-action="search">полнотекстовый поиск</button>.</p>
 </section>
 <footer class="foot">
-  <p>Тексты взяты из раздела <a href="{CATEGORY_URL}">Радио-86РК/Публикации</a> на emuverse.ru. Статьи защищены авторскими правами и размещены для образовательных некоммерческих целей. Каталог: <a href="catalog.json">catalog.json</a> · <a href="{REPO_URL}">исходный код</a>.</p>
+  <p>Тексты взяты из раздела <a href="{CATEGORY_URL}">Радио-86РК/Публикации</a> на emuverse.ru. Статьи защищены авторскими правами и размещены для образовательных некоммерческих целей. Каталог: <a href="catalog.json">catalog.json</a> · для LLM: <a href="llms.txt">llms.txt</a> · <a href="{REPO_URL}">исходный код</a>.</p>
 </footer>
 </main>"""
     (OUT / "index.html").write_text(
         page("Радио-86РК · публикации в журнале «Радио»", home, 0, "Каталог и поиск по статьям о Радио-86РК из журнала «Радио», 1986–1996", body_class="home-page"),
         encoding="utf-8",
     )
+
+    # ---- markdown for LLMs
+    full = [llms.llms_txt(meta).rstrip(), ""]
+    for a in meta:
+        md = llms.article_md(a)
+        (OUT / a["url"] / "index.md").write_text(md, encoding="utf-8")
+        full.append(md)
+    (OUT / "llms.txt").write_text(llms.llms_txt(meta), encoding="utf-8")
+    (OUT / "llms-full.txt").write_text("\n\n".join(full), encoding="utf-8")
 
     (OUT / "404.html").write_text(
         page("Не найдено · Радио-86РК", '<main class="home"><section class="hero"><div class="hero-text"><h1>?SN ERROR</h1><p class="lead">Страница не найдена. <a href="/rk86-articles/">К каталогу</a></p></div></section></main>', 0),
@@ -492,7 +609,8 @@ def main():
 
     catalog = [
         {k: a[k] for k in ("slug", "name", "issue", "issue_label", "year", "months", "authors", "source", "emuverse", "url", "words", "figures")}
-        | {"listings": [{k: s[k] for k in ("name", "url", "txt", "source", "emuverse", "lines")} for s in a["listings"]]}
+        | {"dumps": a["dumps"]}
+        | {"listings": [{k: s[k] for k in ("name", "url", "txt", "source", "emuverse", "lines", "dumps")} for s in a["listings"]]}
         for a in meta
     ]
     text = json.dumps(catalog, ensure_ascii=False, indent=1)

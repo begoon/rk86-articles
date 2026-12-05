@@ -199,6 +199,33 @@ body.wrap .listing pre { white-space: pre-wrap; }
 .search-foot { display: flex; gap: 16px; padding: 8px 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
 .search-more { display: block; margin: 8px auto; }
 
+/* ---- binary dumps */
+:root { --warn: #a07a10; --warn-line: #c99a1e; --err: #b23a2f; --err-line: #c8483c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --warn: #e0b84a; --err: #ff8a7e; } }
+:root[data-theme="dark"] { --warn: #e0b84a; --err: #ff8a7e; }
+.dump-bar { margin: 18px 0 8px; padding: 12px 14px; border: 1px solid var(--line); border-left: 4px solid var(--muted); border-radius: 10px; background: var(--surface); font: 14px/1.5 var(--sans); hyphens: none; }
+.dump-bar.s-ok { border-left-color: var(--accent); }
+.dump-bar.s-warn { border-left-color: var(--warn-line); }
+.dump-bar.s-err { border-left-color: var(--err-line); }
+.dump-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 8px; }
+.dump-status { font-size: 13px; color: var(--muted); }
+.s-ok .dump-status { color: var(--accent-text); }
+.s-warn .dump-status { color: var(--warn); }
+.s-err .dump-status { color: var(--err); }
+.dump-files { display: flex; flex-direction: column; gap: 6px; }
+.dump-seg { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.dump-seg .mono { font: 13px var(--mono); color: var(--muted); margin-right: 4px; }
+.dump-seg .chip { font: 600 12px var(--mono); padding: 2px 10px; }
+.dump-bar details { margin-top: 8px; }
+.dump-bar summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+.dump-notes { list-style: none; margin: 8px 0 0; padding: 0; font-size: 13px; max-height: 320px; overflow-y: auto; }
+.dump-notes li { padding: 3px 0 3px 22px; position: relative; border-top: 1px dashed var(--line); overflow-wrap: anywhere; }
+.dump-notes li::before { position: absolute; left: 2px; font-weight: 700; }
+.dump-notes .n-ok::before { content: "✓"; color: var(--accent); }
+.dump-notes .n-fix::before { content: "✎"; color: var(--muted); }
+.dump-notes .n-warn::before { content: "⚠"; color: var(--warn-line); }
+.dump-notes .n-err::before { content: "✗"; color: var(--err-line); }
+
 /* ---- lightbox */
 .lightbox { position: fixed; inset: 0; z-index: 120; background: rgba(0, 0, 0, .82); display: flex; align-items: center; justify-content: center; padding: 16px; cursor: zoom-out; }
 .lightbox img { max-width: 100%; max-height: 100%; background: #fff; border-radius: 6px; }
