@@ -27,7 +27,9 @@
   async function loadPagefind() {
     if (pagefind) return pagefind;
     try {
-      pagefind = await import(root + "pagefind/pagefind.js");
+      // import() in a classic script resolves relative specifiers against the
+      // script URL, not the page, so make the path absolute from the page.
+      pagefind = await import(new URL(root + "pagefind/pagefind.js", location.href).href);
       await pagefind.options({ baseUrl: rootPath, excerptLength: 26 });
       pagefind.init();
     } catch (e) {
