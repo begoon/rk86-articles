@@ -210,9 +210,40 @@ def load_restored(title):
     return {
         "mem": dumps.parse_restored(path.read_text(encoding="utf-8")),
         "source": item["source"],
+        "url": item.get("url"),
+        "name": item.get("name", pathlib.Path(item["file"]).name),
         "notes": [(n["kind"], n["text"]) for n in item.get("notes", [])],
         "path": path,
     }
+
+
+def restored_view(rest, replaced, txt_name):
+    """Collapsible restored dump with the replaced bytes highlighted."""
+    old = {a: p for a, p, _ in replaced}
+    mem = rest["mem"]
+    rows = []
+    for line in range(min(mem) & ~0xF, max(mem) + 1, 16):
+        cells = []
+        for a in range(line, line + 16):
+            if a not in mem:
+                cells.append("  ")
+            elif a in old:
+                was = "нет в таблице" if old[a] is None else f"в журнале: {old[a]}"
+                cells.append(f'<mark title="{fmt_addr(a)} {esc(was)}">{mem[a]:02X}</mark>')
+            else:
+                cells.append(f"{mem[a]:02X}")
+        rows.append(f"{fmt_addr(line)} " + " ".join(cells))
+    name = f'<a href="{esc(rest["url"])}" rel="noopener">{esc(rest["name"])}</a>' if rest["url"] else esc(rest["name"])
+    return (
+        f"<details class='dump-restored'><summary>Исправленная таблица · заменено {len(replaced)} байт</summary>"
+        f"<p>Сверена с {name}. Выделены байты, которые отличаются от напечатанных; при наведении видно, что было в журнале. "
+        f'<a href="{txt_name}" download>Скачать .txt</a></p>'
+        f"<pre>{chr(10).join(rows)}</pre></details>"
+    )
+
+
+def fmt_addr(a):
+    return f"{a:04X}"
 
 
 def process_dumps(raw_html, page_title, page_name, is_listing, out_dir, url_dir, stated_all):
@@ -274,7 +305,11 @@ def process_dumps(raw_html, page_title, page_name, is_listing, out_dir, url_dir,
             "notes": [{"kind": k, "text": t} for k, t in a["notes"]],
         }
         if restored_txt:
-            rec["restored"] = f"{url_dir}{restored_txt}"
+            rec["restored"] = {
+                "txt": f"{url_dir}{restored_txt}",
+                "source": rest["url"],
+                "replaced": [{"addr": f"{x:04X}", "printed": p, "value": f"{v:02X}"} for x, p, v in a["replaced"]],
+            }
         records.append(rec)
         files = "".join(
             f'<span class="dump-seg"><span class="mono">{g["start"]}–{g["end"]} · {g["size"]} байт · КС {g["checksum"]}</span>'
@@ -283,13 +318,13 @@ def process_dumps(raw_html, page_title, page_name, is_listing, out_dir, url_dir,
             f'<a class="chip" href="{emulator_url("load", g["rkr"])}" target="_blank" rel="noopener" title="Загрузить в эмулятор rk86.ru без запуска">в эмулятор</a></span>'
             for g in segs
         )
-        if restored_txt:
-            files += f'<span class="dump-seg"><a class="chip" href="{restored_txt}" download title="Таблица, сверенная с другим источником; из неё сделаны .bin и .rkr">исправленная таблица .txt</a></span>'
         icon = {"ok": "ok", "fix": "fix", "warn": "warn", "err": "err"}
         items = "".join(f'<li class="n-{icon[k]}">{esc(t)}</li>' for k, t in a["notes"])
         n_issues = sum(1 for k, _ in a["notes"] if k in ("warn", "err"))
         summary = "Проверка и исправления" + (f" · {n_issues} замечаний" if n_issues else "")
         details = f"<details><summary>{summary}</summary><ul class='dump-notes'>{items}</ul></details>" if items else ""
+        if restored_txt:
+            details += restored_view(rest, a["replaced"], restored_txt)
         bars[i] = (
             f'<div class="dump-bar s-{cls}" data-pagefind-ignore>'
             f'<div class="dump-head"><b>{esc(label)}</b><span class="dump-status">{status_text}</span></div>'
