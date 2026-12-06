@@ -174,9 +174,25 @@ def pre_text(raw_html):
     return "\n\n".join(html.unescape(re.sub(r"<[^>]+>", "", b)).strip("\n") for b in blocks)
 
 
+CHIP_RE = re.compile(r"(?<![А-ЯЁA-Z0-9])(?:К[А-Я]{0,2})?(\d{3,4})([А-Я]{2}\d{1,3}[А-Я]?)(?![А-ЯЁA-Z0-9])")
+
+
+def chip_aliases(s):
+    """Add the short forms of chip names for search right after each name,
+    hidden: КР580ВГ75 -> КР580ВГ75<span hidden> 580ВГ75 ВГ75</span>."""
+
+    def alias(m):
+        forms = [m.group(1) + m.group(2)] if m.group(0) != m.group(1) + m.group(2) else []
+        return f"{m.group(0)}<span hidden> {' '.join(forms + [m.group(2)])}</span>"
+
+    parts = re.split(r"(<[^>]+>)", s)
+    return "".join(p if p.startswith("<") else CHIP_RE.sub(alias, p) for p in parts)
+
+
 def tune_headings(s):
     """MediaWiki puts the id on the span; move it to the heading."""
-    return re.sub(r'<h([23])><span class="mw-headline" id="([^"]+)">(.*?)</span></h\1>', r'<h\1 id="\2">\3</h\1>', s, flags=re.S)
+    # an empty legacy-anchor span (<span id=".D0.91..."></span>) may come first
+    return re.sub(r'<h([23])>(?:<span id="[^"]*"></span>)?<span class="mw-headline" id="([^"]+)">(.*?)</span></h\1>', r'<h\1 id="\2">\3</h\1>', s, flags=re.S)
 
 
 # ---------------------------------------------------------------- templates
@@ -251,6 +267,25 @@ def restored_view(rest, replaced, segments, txt_name):
         f"<p>Сверена с {source}. Выделены байты, которые отличаются от напечатанных; при наведении видно, что было в журнале. "
         f'<a href="{txt_name}" download>Скачать .txt</a></p>'
         f"<pre>{chr(10).join(rows)}</pre></details>"
+    )
+
+
+def plural(n, one, few, many):
+    if n % 10 == 1 and n % 100 != 11:
+        return one
+    if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14:
+        return few
+    return many
+
+
+def segments_of(dump_records):
+    return [g for x in dump_records for g in x["segments"]]
+
+
+def run_chip(seg, label="▶ запустить"):
+    return (
+        f'<a class="chip run" href="{emulator_url("run", seg["rkr"])}" target="_blank" rel="noopener" '
+        f'title="Загрузить в эмулятор rk86.ru и запустить с адреса {seg["start"]}">{label}</a>'
     )
 
 
@@ -330,8 +365,8 @@ def process_dumps(raw_html, page_title, page_name, is_listing, out_dir, url_dir,
         files = "".join(
             f'<span class="dump-seg"><span class="mono">{g["start"]}–{g["end"]} · {g["size"]} байт · КС {g["checksum"]}</span>'
             f'<a class="chip" href="{g["_file"]}.bin" download>.bin</a><a class="chip" href="{g["_file"]}.rkr" download title="Формат ленты «Радио-86РК»: E6, начало, конец, данные, 00 00 E6, контрольная сумма">.rkr</a>'
-            f'<a class="chip run" href="{emulator_url("run", g["rkr"])}" target="_blank" rel="noopener" title="Загрузить в эмулятор rk86.ru и запустить с адреса {g["start"]}">▶ запустить</a>'
-            f'<a class="chip" href="{emulator_url("load", g["rkr"])}" target="_blank" rel="noopener" title="Загрузить в эмулятор rk86.ru без запуска">в эмулятор</a></span>'
+            f"{run_chip(g)}"
+            f'<a class="chip" href="{emulator_url("load", g["rkr"])}" target="_blank" rel="noopener" title="Загрузить в эмулятор rk86.ru без запуска">загрузить без запуска</a></span>'
             for g in segs
         )
         icon = {"ok": "ok", "fix": "fix", "warn": "warn", "err": "err"}
@@ -389,7 +424,7 @@ gtag('config', '{GA_ID}');
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{up}style.css">
-<script>try{{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("navFolded")==="1")document.documentElement.classList.add("nav-folded")}}catch(e){{}}</script>
+<script>try{{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("navFolded")==="1")document.documentElement.classList.add("nav-folded");if(localStorage.getItem("wrapLines")==="1")document.documentElement.classList.add("wrap-lines")}}catch(e){{}}</script>
 {extra_head}
 </head>
 <body class="{body_class}" data-root="{up}">
@@ -413,6 +448,7 @@ gtag('config', '{GA_ID}');
     <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> выбор</span><span><kbd>Enter</kbd> открыть</span><span><kbd>Esc</kbd> закрыть</span></div>
   </div>
 </div>
+<button class="to-top" data-action="top" aria-label="Наверх" title="Наверх" hidden>↑</button>
 <script src="{up}app.js" defer></script>
 </body>
 </html>
@@ -549,46 +585,6 @@ def main():
                 aside += f"<h2>Листинги</h2><ul>{lst}</ul>"
             aside += "</div></aside>"
 
-        listings_block = ""
-        if a["listings"]:
-            cards = "".join(
-                f'<li><a href="../../{s["url"]}"><span class="lst-icon">▤</span>{esc(s["name"])}</a>'
-                f'<a class="dl" href="../../{s["txt"]}" download title="Скачать .txt">.txt ↓</a></li>'
-                for s in a["listings"]
-            )
-            listings_block = f'<section class="listings" id="listings"><h2>Листинги и таблицы</h2><ul>{cards}</ul></section>'
-
-        pager = '<nav class="pager">'
-        pager += f'<a class="prev" href="../../{prev_a["url"]}"><small>← {esc(prev_a["issue"])}</small>{esc(prev_a["name"])}</a>' if prev_a else "<span></span>"
-        pager += f'<a class="next" href="../../{next_a["url"]}"><small>{esc(next_a["issue"])} →</small>{esc(next_a["name"])}</a>' if next_a else "<span></span>"
-        pager += "</nav>"
-
-        body = f"""<div class="layout">
-{sidebar(meta, a["slug"], 2)}
-<main class="content{"" if aside else " wide"}" data-pagefind-body>
-<article class="article">
-  <header class="article-head">
-    <p class="kicker"><a href="../../index.html#y{a["year"]}" data-pagefind-ignore>{esc(a["issue"])}</a></p>
-    <h1 data-pagefind-meta="title">{esc(a["name"])}</h1>
-    <p class="byline">{esc(authors)}</p>
-    <p class="chips" data-pagefind-ignore>{"".join(links)}</p>
-    <span hidden data-pagefind-filter="Год">{a["year"]}</span>
-    <span hidden data-pagefind-filter="Тип">статья</span>
-    <span hidden data-pagefind-meta="issue">{esc(a["issue"])}</span>
-  </header>
-  <div class="prose">
-{body_html}
-  </div>
-  {listings_block}
-  <p class="copyright" data-pagefind-ignore>Материал защищён авторскими правами и опубликован в журнале «Радио». Размещён для образовательных некоммерческих целей; текст взят с <a href="{esc(a["emuverse"])}">emuverse.ru</a>.</p>
-</article>
-<div data-pagefind-ignore>{pager}</div>
-</main>
-{aside}
-</div>"""
-        desc = f"{a['name']} — {a['issue']}. {', '.join(a['authors'])}"
-        (d / "index.html").write_text(page(f"{a['name']} · Радио-86РК", body, 2, desc, extra_head='<link rel="alternate" type="text/markdown" href="index.md">', body_class="article-page"), encoding="utf-8")
-
         # ---- listing pages
         for s in a["listings"]:
             sr = subs[s["title"]]
@@ -614,21 +610,87 @@ def main():
     <p class="chips" data-pagefind-ignore>
       <a class="chip primary" href="{esc(s["slug"])}.txt" download>Скачать .txt</a>
       <button class="chip" data-action="copy">Копировать</button>
-      <button class="chip" data-action="wrap">Перенос строк</button>
+      <button class="chip" data-action="wrap" aria-pressed="false" title="Переносить строки, которые не помещаются по ширине" hidden>Перенос строк</button>
       <a href="{esc(s["emuverse"])}" class="chip ext" rel="noopener">emuverse</a>
     </p>
-    <span hidden data-pagefind-filter="Год">{a["year"]}</span>
-    <span hidden data-pagefind-filter="Тип">листинг</span>
-    <span hidden data-pagefind-meta="issue">{esc(a["issue"])}</span>
+    <div hidden data-pagefind-ignore><span data-pagefind-filter="Год">{a["year"]}</span><span data-pagefind-filter="Тип">листинг</span><span data-pagefind-meta="issue">{esc(a["issue"])}</span></div>
   </header>
   {f'<p class="siblings" data-pagefind-ignore>{siblings}</p>' if len(a["listings"]) > 1 else ""}
   <div class="prose listing">
-{sbody}
+{chip_aliases(sbody)}
   </div>
 </article>
 </main>
 </div>"""
             (sd / "index.html").write_text(page(f"{s['name']} — {a['name']} · Радио-86РК", lbody, 3, f"{s['name']} к статье «{a['name']}», {a['issue']}"), encoding="utf-8")
+
+        listings_block = ""
+        if a["listings"]:
+
+            def card_run(s):
+                segs = segments_of(s["dumps"])
+                return run_chip(segs[0], "▶") if len(segs) == 1 else ""
+
+            cards = "".join(
+                f'<li><a href="../../{s["url"]}"><span class="lst-icon">▤</span>{esc(s["name"])}</a>{card_run(s)}'
+                f'<a class="dl" href="../../{s["txt"]}" download title="Скачать .txt">.txt ↓</a></li>'
+                for s in a["listings"]
+            )
+            listings_block = f'<section class="listings" id="listings"><h2>Листинги и таблицы</h2><ul>{cards}</ul></section>'
+
+        # what the article offers besides text, shown under the title
+        if bars:
+            body_html = body_html.replace('<div class="dump-bar', '<div id="programs" class="dump-bar', 1)
+        all_segs = segments_of(a["dumps"]) + [g for s in a["listings"] for g in segments_of(s["dumps"])]
+        offers = []
+        if a["listings"]:
+            n = len(a["listings"])
+            offers.append(f'<a class="chip" href="#listings">▤ {n} {plural(n, "листинг", "листинга", "листингов")}</a>')
+        if len(all_segs) == 1:
+            offers.append(run_chip(all_segs[0], "▶ запустить в эмуляторе"))
+        elif all_segs:
+            n = len(all_segs)
+            target = "#listings" if a["listings"] and not a["dumps"] else "#programs"
+            offers.append(f'<a class="chip run" href="{target}">▶ {n} {plural(n, "программа", "программы", "программ")} для эмулятора</a>')
+        offers_html = f'<p class="chips offers" data-pagefind-ignore>{"".join(offers)}</p>' if offers else ""
+
+        toc_inline = ""
+        if len(toc) >= 3:
+            items = "".join(f'<li class="l{lvl}"><a href="#{esc(hid)}">{esc(text)}</a></li>' for lvl, hid, text in toc)
+            if a["listings"]:
+                items += '<li class="l2"><a href="#listings">Листинги и таблицы</a></li>'
+            toc_inline = f'<details class="toc-inline" data-pagefind-ignore><summary>Содержание <span class="muted">· {len(toc)}</span></summary><ul>{items}</ul></details>'
+
+        pager = '<nav class="pager">'
+        pager += f'<a class="prev" href="../../{prev_a["url"]}"><small>← {esc(prev_a["issue"])}</small>{esc(prev_a["name"])}</a>' if prev_a else "<span></span>"
+        pager += f'<a class="next" href="../../{next_a["url"]}"><small>{esc(next_a["issue"])} →</small>{esc(next_a["name"])}</a>' if next_a else "<span></span>"
+        pager += "</nav>"
+
+        body = f"""<div class="layout">
+{sidebar(meta, a["slug"], 2)}
+<main class="content{"" if aside else " wide"}" data-pagefind-body>
+<article class="article">
+  <header class="article-head">
+    <p class="kicker"><a href="../../index.html#y{a["year"]}" data-pagefind-ignore>{esc(a["issue"])}</a></p>
+    <h1 data-pagefind-meta="title">{esc(a["name"])}</h1>
+    <p class="byline">{esc(authors)}</p>
+    {offers_html}
+    <p class="chips" data-pagefind-ignore>{"".join(links)}</p>
+    <div hidden data-pagefind-ignore><span data-pagefind-filter="Год">{a["year"]}</span><span data-pagefind-filter="Тип">статья</span><span data-pagefind-meta="issue">{esc(a["issue"])}</span></div>
+  </header>
+  {toc_inline}
+  <div class="prose">
+{chip_aliases(body_html)}
+  </div>
+  {listings_block}
+  <p class="copyright" data-pagefind-ignore>Материал защищён авторскими правами и опубликован в журнале «Радио». Размещён для образовательных некоммерческих целей; текст взят с <a href="{esc(a["emuverse"])}">emuverse.ru</a>.</p>
+</article>
+<div data-pagefind-ignore>{pager}</div>
+</main>
+{aside}
+</div>"""
+        desc = f"{a['name']} — {a['issue']}. {', '.join(a['authors'])}"
+        (d / "index.html").write_text(page(f"{a['name']} · Радио-86РК", body, 2, desc, extra_head='<link rel="alternate" type="text/markdown" href="index.md">', body_class="article-page"), encoding="utf-8")
 
     # ---- home page
     years = {}
@@ -644,11 +706,15 @@ def main():
             n_bin = sum(len(x["segments"]) for x in a["dumps"]) + sum(len(x["segments"]) for s in a["listings"] for x in s["dumps"])
             if n_bin:
                 fig += f'<span class="badge" title="двоичные файлы .bin/.rkr">⬇ {n_bin}</span>'
+            m_badges = (f' <span class="m-badge" title="листинги">▤{len(a["listings"])}</span>' if a["listings"] else "") + (
+                ' <span class="m-badge run" title="есть программы для эмулятора">▶</span>' if n_bin else ""
+            )
             hay = " ".join([a["name"], a["issue"], a["authors_raw"], " ".join(a["authors"])]).lower()
             rows.append(
                 f'<tr data-hay="{esc(hay)}" data-sort-issue="{a["year"]}{a["months"][0]:02d}" data-sort-title="{esc(a["name"].lower())}" data-sort-author="{esc((a["authors"] or [a["authors_raw"]])[0].split(" ")[-1].lower())}">'
                 f'<td class="c-issue">{esc(a["issue_short"])}.{str(a["year"])[2:]}</td>'
-                f'<td class="c-title"><a href="{a["url"]}">{esc(a["name"])}</a></td>'
+                f'<td class="c-title"><a href="{a["url"]}">{esc(a["name"])}</a>{m_badges}'
+                f'<div class="m-author">{esc(", ".join(a["authors"]) or a["authors_raw"])}</div></td>'
                 f'<td class="c-author">{esc(", ".join(a["authors"]) or a["authors_raw"])}</td>'
                 f'<td class="c-extra">{lst}{fig}</td></tr>'
             )
@@ -670,13 +736,15 @@ def main():
 -->G6000
 <span class="cursor">█</span></pre>
 </section>
-<nav class="timeline" aria-label="Годы">{timeline}</nav>
 <section class="catalog">
+  <div class="catalog-sticky">
+  <nav class="timeline" aria-label="Годы">{timeline}</nav>
   <div class="catalog-bar">
     <input type="search" id="filter" placeholder="Фильтр по названию, автору, номеру…" autocomplete="off">
     <div class="sort" role="group" aria-label="Сортировка">
       <button data-sort="issue" class="on">по номеру</button><button data-sort="title">по названию</button><button data-sort="author">по автору</button>
     </div>
+  </div>
   </div>
   <table class="catalog-table" id="catalog">
     <thead><tr><th>№</th><th>Статья</th><th>Авторы</th><th></th></tr></thead>

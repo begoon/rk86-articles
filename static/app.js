@@ -18,25 +18,31 @@
   const resultsElement = modalElement.querySelector(".search-results");
   const filtersElement = modalElement.querySelector(".search-filters");
   let pagefind = null;
+  let pagefindLoading = null;
   let typeFilter = "";
   let selected = -1;
   let shown = 0;
   let lastQuery = "";
   let lastResults = [];
 
-  async function loadPagefind() {
-    if (pagefind) return pagefind;
-    try {
+  // One shared load, so keystrokes typed while the index loads all wait for
+  // the same fully configured module.
+  function loadPagefind() {
+    if (pagefind) return Promise.resolve(pagefind);
+    pagefindLoading ??= (async () => {
       // import() in a classic script resolves relative specifiers against the
       // script URL, not the page, so make the path absolute from the page.
-      pagefind = await import(new URL(root + "pagefind/pagefind.js", location.href).href);
-      await pagefind.options({ baseUrl: rootPath, excerptLength: 26 });
-      pagefind.init();
-    } catch (e) {
+      const module = await import(new URL(root + "pagefind/pagefind.js", location.href).href);
+      await module.options({ baseUrl: rootPath, excerptLength: 26 });
+      await module.init();
+      pagefind = module;
+      return module;
+    })().catch((e) => {
+      pagefindLoading = null;
       resultsElement.innerHTML = '<p class="hint">Поисковый индекс недоступен. Он собирается при публикации сайта (pagefind).</p>';
       throw e;
-    }
-    return pagefind;
+    });
+    return pagefindLoading;
   }
 
   function renderFilters() {
@@ -70,6 +76,7 @@
   async function runSearch() {
     const q = inputElement.value.trim();
     lastQuery = q;
+    lastResults = [];
     if (!q) {
       resultsElement.innerHTML = '<p class="hint">Введите слово для поиска.</p>';
       return;
@@ -147,6 +154,7 @@
     if (e.key === "ArrowDown") { e.preventDefault(); moveSelection(1); }
     else if (e.key === "ArrowUp") { e.preventDefault(); moveSelection(-1); }
     else if (e.key === "Enter") {
+      if (!lastResults.length) return; // results for this query are not in yet
       const items = resultsElement.querySelectorAll(".result");
       const target = items[selected >= 0 ? selected : 0];
       if (target) location.href = target.href;
@@ -169,6 +177,7 @@
     if (action === "search") openSearch();
     else if (action === "close") closeSearch();
     else if (action === "theme") toggleTheme();
+    else if (action === "top") scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     else if (action === "nav") {
       // Phones get the sidebar as a drawer; wider screens fold the column away.
       if (matchMedia("(max-width: 860px)").matches) document.body.classList.toggle("nav-open");
@@ -177,7 +186,11 @@
         try { localStorage.setItem("navFolded", folded ? "1" : "0"); } catch (e) { /* ignore */ }
       }
     }
-    else if (action === "wrap") { document.body.classList.toggle("wrap"); actionElement.classList.toggle("on"); }
+    else if (action === "wrap") {
+      const on = document.documentElement.classList.toggle("wrap-lines");
+      try { localStorage.setItem("wrapLines", on ? "1" : "0"); } catch (e) { /* ignore */ }
+      updateWrapButton();
+    }
     else if (action === "copy") {
       const text = [...document.querySelectorAll(".listing pre")].map((p) => p.innerText).join("\n\n");
       navigator.clipboard.writeText(text).then(() => {
@@ -222,6 +235,47 @@
     boxElement.addEventListener("click", () => boxElement.remove());
     document.body.appendChild(boxElement);
   });
+
+  // ---- line wrap: the choice is remembered across pages (applied in <head>);
+  // the button shows only when some listing line is wider than its block
+  const wrapElement = document.querySelector('[data-action="wrap"]');
+  function updateWrapButton() {
+    if (!wrapElement) return;
+    const html = document.documentElement;
+    const on = html.classList.contains("wrap-lines");
+    // measure with wrapping off; nothing is painted in between
+    html.classList.remove("wrap-lines");
+    const overflows = [...document.querySelectorAll(".listing pre")].some((p) => p.scrollWidth > p.clientWidth + 1);
+    html.classList.toggle("wrap-lines", on);
+    wrapElement.hidden = !overflows;
+    wrapElement.classList.toggle("on", on);
+    wrapElement.setAttribute("aria-pressed", String(on));
+  }
+  if (wrapElement) {
+    updateWrapButton();
+    let wrapFrame = 0;
+    addEventListener("resize", () => {
+      cancelAnimationFrame(wrapFrame);
+      wrapFrame = requestAnimationFrame(updateWrapButton);
+    });
+    document.fonts?.ready.then(updateWrapButton); // the mono web font changes line widths
+  }
+
+  // ---- back to top, once the reader is a few screens down
+  const topElement = document.querySelector(".to-top");
+  if (topElement) {
+    const toggleTop = () => { topElement.hidden = scrollY < innerHeight * 2; };
+    addEventListener("scroll", toggleTop, { passive: true });
+    toggleTop();
+  }
+
+  // ---- home: year links land below the sticky year bar and filter
+  const stickyElement = document.querySelector(".catalog-sticky");
+  if (stickyElement) {
+    const setSticky = () => document.documentElement.style.setProperty("--sticky-h", stickyElement.offsetHeight + 8 + "px");
+    addEventListener("resize", setSticky);
+    setSticky();
+  }
 
   // ---- sidebar: keep current item in view
   document.querySelector('.sidebar [aria-current]')?.scrollIntoView({ block: "center" });
