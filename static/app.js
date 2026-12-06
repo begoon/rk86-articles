@@ -20,7 +20,7 @@
   let pagefind = null;
   let typeFilter = "";
   let selected = -1;
-  let shown = 10;
+  let shown = 0;
   let lastQuery = "";
   let lastResults = [];
 
@@ -79,7 +79,6 @@
     const search = await pf.debouncedSearch(q, options, 180);
     if (search === null || q !== lastQuery) return;
     lastResults = search.results;
-    shown = 10;
     selected = -1;
     if (!lastResults.length) {
       resultsElement.innerHTML = `<p class="hint">По запросу «${escapeHtml(q)}» ничего не найдено.</p>`;
@@ -88,24 +87,51 @@
     await renderResults();
   }
 
+  function resultHtml(d) {
+    const type = (d.filters["Тип"] || [""])[0];
+    const subs = (d.sub_results || [])
+      .filter((s) => s.url !== d.url && s.title !== d.meta.title)
+      .slice(0, 2)
+      .map((s) => `<div class="r-sub"><b>${escapeHtml(s.title)}</b> — ${s.excerpt}</div>`)
+      .join("");
+    return `<a class="result" href="${d.url}">
+      <div class="r-meta"><span class="r-type">${escapeHtml(type)}</span><span>${escapeHtml(d.meta.issue || "")}</span></div>
+      <div class="r-title">${escapeHtml(d.meta.title)}</div>
+      <div class="r-ex">${d.excerpt}</div>${subs}</a>`;
+  }
+
+  // Results load in pages of 10: the first page on search, the next ones
+  // when the sentinel at the bottom of the list scrolls into view.
+  const moreObserver = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) loadMore();
+  }, { root: resultsElement, rootMargin: "0px 0px 200px 0px" });
+  let loadingFor = null; // the result list a page is being fetched for
+
   async function renderResults() {
-    const page = await Promise.all(lastResults.slice(0, shown).map((r) => r.data()));
-    const html = page.map((d) => {
-      const type = (d.filters["Тип"] || [""])[0];
-      const subs = (d.sub_results || [])
-        .filter((s) => s.url !== d.url && s.title !== d.meta.title)
-        .slice(0, 2)
-        .map((s) => `<div class="r-sub"><b>${escapeHtml(s.title)}</b> — ${s.excerpt}</div>`)
-        .join("");
-      return `<a class="result" href="${d.url}">
-        <div class="r-meta"><span class="r-type">${escapeHtml(type)}</span><span>${escapeHtml(d.meta.issue || "")}</span></div>
-        <div class="r-title">${escapeHtml(d.meta.title)}</div>
-        <div class="r-ex">${d.excerpt}</div>${subs}</a>`;
-    }).join("");
-    const more = lastResults.length > shown
-      ? `<button class="chip search-more" data-action="more">Ещё ${Math.min(10, lastResults.length - shown)} из ${lastResults.length - shown}</button>`
-      : "";
-    resultsElement.innerHTML = `<p class="hint" style="padding:6px 12px;text-align:left">Найдено: ${lastResults.length}</p>` + html + more;
+    moreObserver.disconnect();
+    shown = 0;
+    resultsElement.innerHTML = `<p class="hint" style="padding:6px 12px;text-align:left">Найдено: ${lastResults.length}</p>`;
+    resultsElement.scrollTop = 0;
+    await loadMore();
+  }
+
+  async function loadMore() {
+    const results = lastResults;
+    if (loadingFor === results || shown >= results.length) return;
+    loadingFor = results;
+    try {
+      const page = await Promise.all(results.slice(shown, shown + 10).map((r) => r.data()));
+      if (results !== lastResults) return; // a newer search replaced the list
+      resultsElement.querySelector(".search-sentinel")?.remove();
+      resultsElement.insertAdjacentHTML("beforeend", page.map(resultHtml).join(""));
+      shown += page.length;
+      if (shown < results.length) {
+        resultsElement.insertAdjacentHTML("beforeend", '<div class="search-sentinel"></div>');
+        moreObserver.observe(resultsElement.querySelector(".search-sentinel"));
+      }
+    } finally {
+      if (loadingFor === results) loadingFor = null;
+    }
   }
 
   function moveSelection(delta) {
@@ -143,8 +169,14 @@
     if (action === "search") openSearch();
     else if (action === "close") closeSearch();
     else if (action === "theme") toggleTheme();
-    else if (action === "nav") document.body.classList.toggle("nav-open");
-    else if (action === "more") { shown += 10; renderResults(); }
+    else if (action === "nav") {
+      // Phones get the sidebar as a drawer; wider screens fold the column away.
+      if (matchMedia("(max-width: 860px)").matches) document.body.classList.toggle("nav-open");
+      else {
+        const folded = document.documentElement.classList.toggle("nav-folded");
+        try { localStorage.setItem("navFolded", folded ? "1" : "0"); } catch (e) { /* ignore */ }
+      }
+    }
     else if (action === "wrap") { document.body.classList.toggle("wrap"); actionElement.classList.toggle("on"); }
     else if (action === "copy") {
       const text = [...document.querySelectorAll(".listing pre")].map((p) => p.innerText).join("\n\n");
