@@ -267,4 +267,4 @@ body.wrap .listing pre { white-space: pre-wrap; }
 }
 .dump-restored p { margin: 8px 0; font-size: 13px; color: var(--muted); }
 .dump-restored pre { margin: 0; padding: 10px 12px; max-height: 420px; overflow: auto; background: var(--code-bg); border-radius: 8px; font: 13px/1.5 var(--mono); }
-.dump-restored mark { background: var(--mark); color: inherit; border-radius: 3px; cursor: help; }
+.dump-restored mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0; cursor: help; }
