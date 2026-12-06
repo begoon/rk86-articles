@@ -206,37 +206,49 @@ def load_restored(title):
     item = manifest.get(title)
     if item is None:
         return None
-    path = RESTORED.parent / item["file"]
-    return {
-        "mem": dumps.parse_restored(path.read_text(encoding="utf-8")),
-        "source": item["source"],
-        "url": item.get("url"),
-        "name": item.get("name", pathlib.Path(item["file"]).name),
-        "notes": [(n["kind"], n["text"]) for n in item.get("notes", [])],
-        "path": path,
-    }
+    notes = [(n["kind"], n["text"]) for n in item.get("notes", [])]
+    if "file" in item:
+        # a whole listing from another source
+        mem = dumps.parse_restored((RESTORED.parent / item["file"]).read_text(encoding="utf-8"))
+    else:
+        # single bytes, each with the reason: {"647E": ["C8", "why"]}
+        mem = {int(a, 16): int(v, 16) for a, (v, _) in item["bytes"].items()}
+        notes += [("fix", f"{a}: {why}") for a, (_, why) in item["bytes"].items()]
+    return {"mem": mem, "source": item["source"], "url": item.get("url"), "name": item.get("name"), "notes": notes}
 
 
-def restored_view(rest, replaced, txt_name):
+def listing(segments):
+    """Hex listing of segments, 16 bytes per line aligned to the address."""
+    rows = []
+    for g in segments:
+        for line in range(g["start"] & ~0xF, g["end"] + 1, 16):
+            cells = [f"{g['data'][a - g['start']]:02X}" if g["start"] <= a <= g["end"] else None for a in range(line, line + 16)]
+            rows.append((line, cells))
+    return rows
+
+
+def restored_view(rest, replaced, segments, txt_name):
     """Collapsible restored dump with the replaced bytes highlighted."""
     old = {a: p for a, p, _ in replaced}
-    mem = rest["mem"]
     rows = []
-    for line in range(min(mem) & ~0xF, max(mem) + 1, 16):
-        cells = []
-        for a in range(line, line + 16):
-            if a not in mem:
-                cells.append("  ")
+    for line, cells in listing(segments):
+        out = []
+        for i, c in enumerate(cells):
+            a = line + i
+            if c is None:
+                out.append("  ")
             elif a in old:
                 was = "нет в таблице" if old[a] is None else f"в журнале: {old[a]}"
-                cells.append(f'<mark title="{fmt_addr(a)} {esc(was)}">{mem[a]:02X}</mark>')
+                out.append(f'<mark title="{fmt_addr(a)} {esc(was)}">{c}</mark>')
             else:
-                cells.append(f"{mem[a]:02X}")
-        rows.append(f"{fmt_addr(line)} " + " ".join(cells))
-    name = f'<a href="{esc(rest["url"])}" rel="noopener">{esc(rest["name"])}</a>' if rest["url"] else esc(rest["name"])
+                out.append(c)
+        rows.append(f"{fmt_addr(line)} " + " ".join(out))
+    source = esc(rest["source"])
+    if rest["url"] and rest["name"]:
+        source = source.replace(esc(rest["name"]), f'<a href="{esc(rest["url"])}" rel="noopener">{esc(rest["name"])}</a>', 1)
     return (
-        f"<details class='dump-restored'><summary>Исправленная таблица · заменено {len(replaced)} байт</summary>"
-        f"<p>Сверена с {name}. Выделены байты, которые отличаются от напечатанных; при наведении видно, что было в журнале. "
+        f"<details class='dump-restored'><summary>Исправленная таблица · заменено {len(replaced)} {dumps.bytes_word(len(replaced))}</summary>"
+        f"<p>Сверена с {source}. Выделены байты, которые отличаются от напечатанных; при наведении видно, что было в журнале. "
         f'<a href="{txt_name}" download>Скачать .txt</a></p>'
         f"<pre>{chr(10).join(rows)}</pre></details>"
     )
@@ -270,7 +282,11 @@ def process_dumps(raw_html, page_title, page_name, is_listing, out_dir, url_dir,
         restored_txt = None
         if rest is not None:
             restored_txt = f"{base}-restored.txt"
-            shutil.copy(rest["path"], out_dir / restored_txt)
+            text = ""
+            for line, cells in listing(a["segments"]):
+                first = next(i for i, c in enumerate(cells) if c)
+                text += f"{fmt_addr(line + first)} {' '.join(c for c in cells if c)}\n"
+            (out_dir / restored_txt).write_text(text, encoding="utf-8")
         segs = []
         for seg in a["segments"]:
             name = base if len(a["segments"]) == 1 else f"{base}-{seg['start']:04x}"
@@ -324,7 +340,7 @@ def process_dumps(raw_html, page_title, page_name, is_listing, out_dir, url_dir,
         summary = "Проверка и исправления" + (f" · {n_issues} замечаний" if n_issues else "")
         details = f"<details><summary>{summary}</summary><ul class='dump-notes'>{items}</ul></details>" if items else ""
         if restored_txt:
-            details += restored_view(rest, a["replaced"], restored_txt)
+            details += restored_view(rest, a["replaced"], a["segments"], restored_txt)
         bars[i] = (
             f'<div class="dump-bar s-{cls}" data-pagefind-ignore>'
             f'<div class="dump-head"><b>{esc(label)}</b><span class="dump-status">{status_text}</span></div>'

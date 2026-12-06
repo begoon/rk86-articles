@@ -200,6 +200,8 @@ def repair_addresses(lines, notes):
     def one_digit(a, b):
         return sum(1 for x, y in zip(fmt(a & 0xFFFF), fmt(b & 0xFFFF)) if x != y) == 1
 
+    lens = [len(p["data"]) for p in lines]
+    row = max(set(lens), key=lens.count)
     fixed = {}
     for i in range(n):
         window = off[max(0, i - 4) : i + 5]
@@ -208,6 +210,10 @@ def repair_addresses(lines, notes):
             counts[o] = counts.get(o, 0) + 1
         major = max(counts, key=counts.get)
         if off[i] == major or counts[major] < 3:
+            continue
+        # a short line followed by a third offset is a separate piece (a patch
+        # such as "1995 05 CA 80 …"), not a misread row of the table
+        if len(lines[i]["data"]) < row and i + 1 < n and off[i + 1] not in (major, off[i]):
             continue
         pos_i = lines[i]["addr"] - off[i]
         if counts[off[i]] == 1 or one_digit(lines[i]["addr"], major + pos_i):
@@ -288,6 +294,13 @@ def ocr_fix_line(p, fn):
             if int(cs_txt[:k] + alt + cs_txt[k + 1 :], 16) == want:
                 sols.append(("cs", k, p["cs"], want))
     return sols
+
+
+def bytes_word(n):
+    """"байт" with the Russian plural ending for n."""
+    if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14):
+        return "байта"
+    return "байт"
 
 
 def parse_restored(text):
@@ -372,8 +385,10 @@ def analyse(dump, stated=None, restored=None):
 
     # unresolved bytes; "??" is printed in the magazine itself (value not given)
     blanks = []
-    for p in lines if restored is None else []:
+    for p in lines:
         for idx, tok in p["unknown"]:
+            if restored is not None and p["addr"] + idx in restored["mem"]:
+                continue
             if tok == "??":
                 blanks.append(p["addr"] + idx)
             else:
@@ -400,7 +415,7 @@ def analyse(dump, stated=None, restored=None):
         unread = [a for a in changed if a in printed]
         text = f"Таблица сверена с {restored['source']}: "
         if changed:
-            text += f"заменено {len(changed)} байт"
+            text += f"заменено {len(changed)} {bytes_word(len(changed))}"
             if unread:
                 text += f", из них {len(unread)} нечитаемых или не указанных в журнале"
             text += ". Они выделены в исправленной таблице."

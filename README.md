@@ -43,9 +43,10 @@ Unreadable bytes are written as `00`.
 
 When the scan is too damaged to repair, a dump can be restored from another source (for example a tape
 file from the [rk86.ru](https://rk86.ru) catalog). [`data/restored.json`](data/restored.json) maps the page
-title to a hex listing in `data/restored/`, names the source and gives notes on how it was reconciled.
+title to a hex listing in `data/restored/` (or, for a few bytes, to `"bytes": {"647E": ["C8", "reason"]}`),
+names the source and gives notes on how it was reconciled.
 Its bytes replace the scanned ones in `.bin` and `.rkr`, every replaced byte is listed in the notes,
-the article's checksums still verify the result, and the listing is offered as `<name>-restored.txt`.
+the article's checksums still verify the result, and the corrected listing is offered as `<name>-restored.txt`.
 
 ## Layout
 
