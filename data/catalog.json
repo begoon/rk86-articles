@@ -2663,7 +2663,7 @@
        },
        {
         "kind": "fix",
-        "text": "Таблица сверена с файлом DUMPCOR.RK из каталога эмулятора rk86.ru (https://rk86.ru/files/DUMPCOR.RK): заменено 126 байт, из них 24 нечитаемых или не указанных в журнале (7004–700F, 71C5, 71CF, 71E1, 71FA–71FB, 7200, 7209, 7216, 722E, 7239, 72A6, 7445). 7004: ??→00, 7005: 0?→01, 7006: ??→00, 7007: ??→00, 7008: ??→00, 7009: ??→00, 700A: ??→00, 700B: ??→AA, 700C: ??→00, 700D: ??→00, 700E: ??→00, 700F: ??→00, 701A: 72→75, 701B: 2F→2E, 701D: 59→39, 701E: 10→30, 7026: 27→20, 7029: 52→55, 702B: 4F→4D, 702D: 20→50, 702F: 42→43, 703C: 21→6D, 7046: 20→30, 704C: 22→32, 704F: 20→33, 7052: 74→34, 7055: 55→35, 7058: 26→36, 705B: 77→37, 705E: 55→38, 7061: 79→39, 706A: 47→43, 7077: 47→43, 7078: 57→53, 707C: 75→35, 707E: 7C→3C, 7080: 7E→3E, 708C: 7C→3C, 708D: 43→48, 708E: 7E→3E, 709A: 7C→3C, 709B: 06→0B, 709C: 7E→3E, 709E: 2B→2D, 70A3: 77→73, 70AF: 7C→3C, 70B1: 7E→3E, 70B8: 77→73, 70C3: 5B→3D, 70C4: 7D→3D, 70C5: 7E→3E, 70CD: 77→73, 70D9: 7C→3C, 70DA: 7D→3D, 70DB: 7D→3D, 70DE: 2B→2D, 70E3: 77→73, 70EF: 7C→3C, 70F0: 77→73, 70F3: 7E→3E, 7100: 7C→3C, 7102: 7E→3E, 7106: CE→6E, 710A: 62→6A, 710F: 2F→2E, 7113: 7C→3C, 7116: 7E→3E, 711F: 7B→70, 7120: 77→73, 7124: 27→23, 7129: 74→34, 712F: 62→69, 7141: 77→73, 714A: 7C→3C, 714D: 71→3E, 714E: 7A→3A, 7152: 27→23, 716B: 07→03, 716C: 7E→3E, 716D: 7E→3E, 7170: 67→63, 7175: CB→CD, 718D: 7B→3B, 7194: 77→73, 7196: 07→03, 719D: 77→73, 71A0: 77→73, 71A8: 72→7A, 71AE: D3→D1, 71AF: F1→E1, 71B6: F5→E5, 71BF: 71→73, 71C0: 2A→3A, 71C3: 1C→3C, 71C4: F1→FE, 71C5: 0Я→08, 71C8: 72→73, 71C9: 22→32, 71CA: BD→0D, 71CD: 1D→10, 71CF: (2→09, 71D8: C2→C3, 71D9: 62→B3, 71DB: 5E→3E, 71DD: 72→32, 71DE: BD→0D, 71E1: 0^→03, 71E3: FF→FE, 71F6: 78→73, 71FA: ^1→31, 71FB: 7^→73, 7200: 7^→73, 7209: ^E→3E, 7216: ^0→30, 7224: FF→FE, 722E: ^A→3A, 7238: 20→2A, 7239: 0^→06, 72A6: ^2→32, 72CC: 7A→71, 733C: FB→DB, 7388: 0F→0E, 740F: CD→CA, 7413: 06→0B, 7445: 0^→0B, 74AD: 6F→6E."
+        "text": "Таблица сверена с файлом DUMPCOR.RK из каталога эмулятора rk86.ru: заменено 126 байт, из них 24 нечитаемых или не указанных в журнале. Они выделены в исправленной таблице."
        },
        {
         "kind": "fix",
@@ -2698,7 +2698,642 @@
         "text": "Контрольная сумма 7400–74BF совпала с указанной в табл. 2 статьи (там напечатано 8632: B распознана как 6; с 8B32 сумма блоков сходится с общей BFC3): 8B32."
        }
       ],
-      "restored": "a/1991-02-programma-dumpcor/tablitsa-1/tablitsa-1-restored.txt"
+      "restored": {
+       "txt": "a/1991-02-programma-dumpcor/tablitsa-1/tablitsa-1-restored.txt",
+       "source": "https://rk86.ru/files/DUMPCOR.RK",
+       "replaced": [
+        {
+         "addr": "7004",
+         "printed": "??",
+         "value": "00"
+        },
+        {
+         "addr": "7005",
+         "printed": "0?",
+         "value": "01"
+        },
+        {
+         "addr": "7006",
+         "printed": "??",
+         "value": "00"
+        },
+        {
+         "addr": "7007",
+         "printed": "??",
+         "value": "00"
+        },
+        {
+         "addr": "7008",
+         "printed": "??",
+         "value": "00"
+        },
+        {
+         "addr": "7009",
+         "printed": "??",
+         "value": "00"
+        },
+        {
+         "addr": "700A",
+         "printed": "??",
+         "value": "00"
+        },
+        {
+         "addr": "700B",
+         "printed": "??",
+         "value": "AA"
+        },
+        {
+         "addr": "700C",
+         "printed": "??",
+         "value": "00"
+        },
+        {
+         "addr": "700D",
+         "printed": "??",
+         "value": "00"
+        },
+        {
+         "addr": "700E",
+         "printed": "??",
+         "value": "00"
+        },
+        {
+         "addr": "700F",
+         "printed": "??",
+         "value": "00"
+        },
+        {
+         "addr": "701A",
+         "printed": "72",
+         "value": "75"
+        },
+        {
+         "addr": "701B",
+         "printed": "2F",
+         "value": "2E"
+        },
+        {
+         "addr": "701D",
+         "printed": "59",
+         "value": "39"
+        },
+        {
+         "addr": "701E",
+         "printed": "10",
+         "value": "30"
+        },
+        {
+         "addr": "7026",
+         "printed": "27",
+         "value": "20"
+        },
+        {
+         "addr": "7029",
+         "printed": "52",
+         "value": "55"
+        },
+        {
+         "addr": "702B",
+         "printed": "4F",
+         "value": "4D"
+        },
+        {
+         "addr": "702D",
+         "printed": "20",
+         "value": "50"
+        },
+        {
+         "addr": "702F",
+         "printed": "42",
+         "value": "43"
+        },
+        {
+         "addr": "703C",
+         "printed": "21",
+         "value": "6D"
+        },
+        {
+         "addr": "7046",
+         "printed": "20",
+         "value": "30"
+        },
+        {
+         "addr": "704C",
+         "printed": "22",
+         "value": "32"
+        },
+        {
+         "addr": "704F",
+         "printed": "20",
+         "value": "33"
+        },
+        {
+         "addr": "7052",
+         "printed": "74",
+         "value": "34"
+        },
+        {
+         "addr": "7055",
+         "printed": "55",
+         "value": "35"
+        },
+        {
+         "addr": "7058",
+         "printed": "26",
+         "value": "36"
+        },
+        {
+         "addr": "705B",
+         "printed": "77",
+         "value": "37"
+        },
+        {
+         "addr": "705E",
+         "printed": "55",
+         "value": "38"
+        },
+        {
+         "addr": "7061",
+         "printed": "79",
+         "value": "39"
+        },
+        {
+         "addr": "706A",
+         "printed": "47",
+         "value": "43"
+        },
+        {
+         "addr": "7077",
+         "printed": "47",
+         "value": "43"
+        },
+        {
+         "addr": "7078",
+         "printed": "57",
+         "value": "53"
+        },
+        {
+         "addr": "707C",
+         "printed": "75",
+         "value": "35"
+        },
+        {
+         "addr": "707E",
+         "printed": "7C",
+         "value": "3C"
+        },
+        {
+         "addr": "7080",
+         "printed": "7E",
+         "value": "3E"
+        },
+        {
+         "addr": "708C",
+         "printed": "7C",
+         "value": "3C"
+        },
+        {
+         "addr": "708D",
+         "printed": "43",
+         "value": "48"
+        },
+        {
+         "addr": "708E",
+         "printed": "7E",
+         "value": "3E"
+        },
+        {
+         "addr": "709A",
+         "printed": "7C",
+         "value": "3C"
+        },
+        {
+         "addr": "709B",
+         "printed": "06",
+         "value": "0B"
+        },
+        {
+         "addr": "709C",
+         "printed": "7E",
+         "value": "3E"
+        },
+        {
+         "addr": "709E",
+         "printed": "2B",
+         "value": "2D"
+        },
+        {
+         "addr": "70A3",
+         "printed": "77",
+         "value": "73"
+        },
+        {
+         "addr": "70AF",
+         "printed": "7C",
+         "value": "3C"
+        },
+        {
+         "addr": "70B1",
+         "printed": "7E",
+         "value": "3E"
+        },
+        {
+         "addr": "70B8",
+         "printed": "77",
+         "value": "73"
+        },
+        {
+         "addr": "70C3",
+         "printed": "5B",
+         "value": "3D"
+        },
+        {
+         "addr": "70C4",
+         "printed": "7D",
+         "value": "3D"
+        },
+        {
+         "addr": "70C5",
+         "printed": "7E",
+         "value": "3E"
+        },
+        {
+         "addr": "70CD",
+         "printed": "77",
+         "value": "73"
+        },
+        {
+         "addr": "70D9",
+         "printed": "7C",
+         "value": "3C"
+        },
+        {
+         "addr": "70DA",
+         "printed": "7D",
+         "value": "3D"
+        },
+        {
+         "addr": "70DB",
+         "printed": "7D",
+         "value": "3D"
+        },
+        {
+         "addr": "70DE",
+         "printed": "2B",
+         "value": "2D"
+        },
+        {
+         "addr": "70E3",
+         "printed": "77",
+         "value": "73"
+        },
+        {
+         "addr": "70EF",
+         "printed": "7C",
+         "value": "3C"
+        },
+        {
+         "addr": "70F0",
+         "printed": "77",
+         "value": "73"
+        },
+        {
+         "addr": "70F3",
+         "printed": "7E",
+         "value": "3E"
+        },
+        {
+         "addr": "7100",
+         "printed": "7C",
+         "value": "3C"
+        },
+        {
+         "addr": "7102",
+         "printed": "7E",
+         "value": "3E"
+        },
+        {
+         "addr": "7106",
+         "printed": "CE",
+         "value": "6E"
+        },
+        {
+         "addr": "710A",
+         "printed": "62",
+         "value": "6A"
+        },
+        {
+         "addr": "710F",
+         "printed": "2F",
+         "value": "2E"
+        },
+        {
+         "addr": "7113",
+         "printed": "7C",
+         "value": "3C"
+        },
+        {
+         "addr": "7116",
+         "printed": "7E",
+         "value": "3E"
+        },
+        {
+         "addr": "711F",
+         "printed": "7B",
+         "value": "70"
+        },
+        {
+         "addr": "7120",
+         "printed": "77",
+         "value": "73"
+        },
+        {
+         "addr": "7124",
+         "printed": "27",
+         "value": "23"
+        },
+        {
+         "addr": "7129",
+         "printed": "74",
+         "value": "34"
+        },
+        {
+         "addr": "712F",
+         "printed": "62",
+         "value": "69"
+        },
+        {
+         "addr": "7141",
+         "printed": "77",
+         "value": "73"
+        },
+        {
+         "addr": "714A",
+         "printed": "7C",
+         "value": "3C"
+        },
+        {
+         "addr": "714D",
+         "printed": "71",
+         "value": "3E"
+        },
+        {
+         "addr": "714E",
+         "printed": "7A",
+         "value": "3A"
+        },
+        {
+         "addr": "7152",
+         "printed": "27",
+         "value": "23"
+        },
+        {
+         "addr": "716B",
+         "printed": "07",
+         "value": "03"
+        },
+        {
+         "addr": "716C",
+         "printed": "7E",
+         "value": "3E"
+        },
+        {
+         "addr": "716D",
+         "printed": "7E",
+         "value": "3E"
+        },
+        {
+         "addr": "7170",
+         "printed": "67",
+         "value": "63"
+        },
+        {
+         "addr": "7175",
+         "printed": "CB",
+         "value": "CD"
+        },
+        {
+         "addr": "718D",
+         "printed": "7B",
+         "value": "3B"
+        },
+        {
+         "addr": "7194",
+         "printed": "77",
+         "value": "73"
+        },
+        {
+         "addr": "7196",
+         "printed": "07",
+         "value": "03"
+        },
+        {
+         "addr": "719D",
+         "printed": "77",
+         "value": "73"
+        },
+        {
+         "addr": "71A0",
+         "printed": "77",
+         "value": "73"
+        },
+        {
+         "addr": "71A8",
+         "printed": "72",
+         "value": "7A"
+        },
+        {
+         "addr": "71AE",
+         "printed": "D3",
+         "value": "D1"
+        },
+        {
+         "addr": "71AF",
+         "printed": "F1",
+         "value": "E1"
+        },
+        {
+         "addr": "71B6",
+         "printed": "F5",
+         "value": "E5"
+        },
+        {
+         "addr": "71BF",
+         "printed": "71",
+         "value": "73"
+        },
+        {
+         "addr": "71C0",
+         "printed": "2A",
+         "value": "3A"
+        },
+        {
+         "addr": "71C3",
+         "printed": "1C",
+         "value": "3C"
+        },
+        {
+         "addr": "71C4",
+         "printed": "F1",
+         "value": "FE"
+        },
+        {
+         "addr": "71C5",
+         "printed": "0Я",
+         "value": "08"
+        },
+        {
+         "addr": "71C8",
+         "printed": "72",
+         "value": "73"
+        },
+        {
+         "addr": "71C9",
+         "printed": "22",
+         "value": "32"
+        },
+        {
+         "addr": "71CA",
+         "printed": "BD",
+         "value": "0D"
+        },
+        {
+         "addr": "71CD",
+         "printed": "1D",
+         "value": "10"
+        },
+        {
+         "addr": "71CF",
+         "printed": "(2",
+         "value": "09"
+        },
+        {
+         "addr": "71D8",
+         "printed": "C2",
+         "value": "C3"
+        },
+        {
+         "addr": "71D9",
+         "printed": "62",
+         "value": "B3"
+        },
+        {
+         "addr": "71DB",
+         "printed": "5E",
+         "value": "3E"
+        },
+        {
+         "addr": "71DD",
+         "printed": "72",
+         "value": "32"
+        },
+        {
+         "addr": "71DE",
+         "printed": "BD",
+         "value": "0D"
+        },
+        {
+         "addr": "71E1",
+         "printed": "0^",
+         "value": "03"
+        },
+        {
+         "addr": "71E3",
+         "printed": "FF",
+         "value": "FE"
+        },
+        {
+         "addr": "71F6",
+         "printed": "78",
+         "value": "73"
+        },
+        {
+         "addr": "71FA",
+         "printed": "^1",
+         "value": "31"
+        },
+        {
+         "addr": "71FB",
+         "printed": "7^",
+         "value": "73"
+        },
+        {
+         "addr": "7200",
+         "printed": "7^",
+         "value": "73"
+        },
+        {
+         "addr": "7209",
+         "printed": "^E",
+         "value": "3E"
+        },
+        {
+         "addr": "7216",
+         "printed": "^0",
+         "value": "30"
+        },
+        {
+         "addr": "7224",
+         "printed": "FF",
+         "value": "FE"
+        },
+        {
+         "addr": "722E",
+         "printed": "^A",
+         "value": "3A"
+        },
+        {
+         "addr": "7238",
+         "printed": "20",
+         "value": "2A"
+        },
+        {
+         "addr": "7239",
+         "printed": "0^",
+         "value": "06"
+        },
+        {
+         "addr": "72A6",
+         "printed": "^2",
+         "value": "32"
+        },
+        {
+         "addr": "72CC",
+         "printed": "7A",
+         "value": "71"
+        },
+        {
+         "addr": "733C",
+         "printed": "FB",
+         "value": "DB"
+        },
+        {
+         "addr": "7388",
+         "printed": "0F",
+         "value": "0E"
+        },
+        {
+         "addr": "740F",
+         "printed": "CD",
+         "value": "CA"
+        },
+        {
+         "addr": "7413",
+         "printed": "06",
+         "value": "0B"
+        },
+        {
+         "addr": "7445",
+         "printed": "0^",
+         "value": "0B"
+        },
+        {
+         "addr": "74AD",
+         "printed": "6F",
+         "value": "6E"
+        }
+       ]
+      }
      }
     ]
    }
