@@ -41,6 +41,12 @@ The dumps come from scanned magazine pages, so `scripts/dumps.py` corrects the s
 Each fix and each mismatch is listed under the dump on the site and in `catalog.json`.
 Unreadable bytes are written as `00`.
 
+When the scan is too damaged to repair, a dump can be restored from another source (for example a tape
+file from the [rk86.ru](https://rk86.ru) catalog). [`data/restored.json`](data/restored.json) maps the page
+title to a hex listing in `data/restored/`, names the source and gives notes on how it was reconciled.
+Its bytes replace the scanned ones in `.bin` and `.rkr`, every replaced byte is listed in the notes,
+the article's checksums still verify the result, and the listing is offered as `<name>-restored.txt`.
+
 ## Layout
 
 ```

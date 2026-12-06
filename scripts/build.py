@@ -19,6 +19,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 IMAGES = ROOT / "data" / "images"
 STATIC = ROOT / "static"
+RESTORED = ROOT / "data" / "restored.json"
 OUT = ROOT / "_site"
 
 WIKI = "https://emuverse.ru/wiki/"
@@ -199,10 +200,26 @@ def emulator_url(mode, rkr_path):
     return f"{EMULATOR}?{mode}=" + urllib.parse.quote(llms.SITE + rkr_path, safe="")
 
 
-def process_dumps(raw_html, page_name, is_listing, out_dir, url_dir, stated_all):
+def load_restored(title):
+    """Restored dump for a page from data/restored.json, or None."""
+    manifest = json.loads(RESTORED.read_text(encoding="utf-8")) if RESTORED.exists() else {}
+    item = manifest.get(title)
+    if item is None:
+        return None
+    path = RESTORED.parent / item["file"]
+    return {
+        "mem": dumps.parse_restored(path.read_text(encoding="utf-8")),
+        "source": item["source"],
+        "notes": [(n["kind"], n["text"]) for n in item.get("notes", [])],
+        "path": path,
+    }
+
+
+def process_dumps(raw_html, page_title, page_name, is_listing, out_dir, url_dir, stated_all):
     """Find hex dumps in a page, write .bin/.rkr files and return
     (records for catalog, {pre index: bar html})."""
     records, bars, used = [], {}, set()
+    restored = load_restored(page_title)
     pres = re.findall(r"<pre[^>]*>(.*?)</pre>", raw_html, re.S)
     found = []
     for i, pre in enumerate(pres):
@@ -215,8 +232,14 @@ def process_dumps(raw_html, page_name, is_listing, out_dir, url_dir, stated_all)
         else:
             label = d["label"] or (f"Коды программы {n}" if len(found) > 1 else "Коды программы")
         own = [s for s in stated_all if s.get("table") in (None, label, page_name)]
-        a = dumps.analyse(d, own)
+        # a restored dump is keyed by page, so it applies to a page's only dump
+        rest = restored if len(found) == 1 else None
+        a = dumps.analyse(d, own, rest)
         base = slugify(label.replace(".txt", "")) or f"dump-{n}"
+        restored_txt = None
+        if rest is not None:
+            restored_txt = f"{base}-restored.txt"
+            shutil.copy(rest["path"], out_dir / restored_txt)
         segs = []
         for seg in a["segments"]:
             name = base if len(a["segments"]) == 1 else f"{base}-{seg['start']:04x}"
@@ -250,6 +273,8 @@ def process_dumps(raw_html, page_name, is_listing, out_dir, url_dir, stated_all)
             "segments": [{k: v for k, v in g.items() if k != "_file"} for g in segs],
             "notes": [{"kind": k, "text": t} for k, t in a["notes"]],
         }
+        if restored_txt:
+            rec["restored"] = f"{url_dir}{restored_txt}"
         records.append(rec)
         files = "".join(
             f'<span class="dump-seg"><span class="mono">{g["start"]}–{g["end"]} · {g["size"]} байт · КС {g["checksum"]}</span>'
@@ -258,6 +283,8 @@ def process_dumps(raw_html, page_name, is_listing, out_dir, url_dir, stated_all)
             f'<a class="chip" href="{emulator_url("load", g["rkr"])}" target="_blank" rel="noopener" title="Загрузить в эмулятор rk86.ru без запуска">в эмулятор</a></span>'
             for g in segs
         )
+        if restored_txt:
+            files += f'<span class="dump-seg"><a class="chip" href="{restored_txt}" download title="Таблица, сверенная с другим источником; из неё сделаны .bin и .rkr">исправленная таблица .txt</a></span>'
         icon = {"ok": "ok", "fix": "fix", "warn": "warn", "err": "err"}
         items = "".join(f'<li class="n-{icon[k]}">{esc(t)}</li>' for k, t in a["notes"])
         n_issues = sum(1 for k, _ in a["notes"] if k in ("warn", "err"))
@@ -445,7 +472,7 @@ def main():
         d.mkdir(parents=True)
         pages_html = [(a["title"], r["html"])] + [(x["title"], subs[x["title"]]["html"]) for x in a["listings"]]
         a["_stated"] = stated.stated_for(a["title"], pages_html)
-        a["dumps"], bars = process_dumps(r["html"], a["name"], False, d, a["url"], a["_stated"])
+        a["dumps"], bars = process_dumps(r["html"], a["title"], a["name"], False, d, a["url"], a["_stated"])
         a["_clean"] = clean_html(tune_headings(r["html"]), titles_to_url, 2)
         body_html = inject_bars(a["_clean"], bars)
         toc = headings(body_html)
@@ -517,7 +544,7 @@ def main():
             text = pre_text(sr["html"])
             sd = OUT / s["url"]
             sd.mkdir(parents=True)
-            s["dumps"], sbars = process_dumps(sr["html"], s["name"], True, sd, s["url"], a["_stated"])
+            s["dumps"], sbars = process_dumps(sr["html"], s["title"], s["name"], True, sd, s["url"], a["_stated"])
             sbody = inject_bars(clean_html(tune_headings(sr["html"]), titles_to_url, 3), sbars)
             (sd / f"{s['slug']}.txt").write_text(text + "\n", encoding="utf-8")
             s["lines"] = text.count("\n") + 1
