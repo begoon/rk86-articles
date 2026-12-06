@@ -371,6 +371,16 @@ def analyse(dump, stated=None, restored=None):
                         continue
                     p["candidates"] = len(sols)
                     bad.append(p)
+            if restored is not None:
+                # a line the restored bytes repair is a fix, not an error
+                still = []
+                for p in bad:
+                    data = [restored["mem"].get(p["addr"] + i, b) for i, b in enumerate(p["data"])]
+                    if None not in data and fn(data) == p["cs"]:
+                        notes.append(("fix", f"{fmt(p['addr'])}: контрольная сумма строки {p['cs']:04X} сходится после исправления по {restored['source']}."))
+                    else:
+                        still.append(p)
+                bad = still
             matched = sum(1 for p in lines if p["cs"] is not None and not p["unknown"]) - len(bad)
             line_cs_info = {"algo": algo, "title": ALGO_TITLES[algo], "lines": matched + len(bad), "bad": len(bad)}
             if len(bad) > 12:
