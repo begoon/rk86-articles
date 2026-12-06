@@ -13,7 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 MANUAL = ROOT / "data" / "stated-checksums.json"
 
 H = r"[0-9A-FА-ЯOЗ]{4}"
-TOKEN = re.compile(rf"(?P<r>(?<![0-9A-Za-zА-Яа-я])({H})H?\s*[-—–]\s*({H})H?(?![0-9A-Za-zА-Яа-я]))|(?P<v>(?<![0-9A-Za-zА-Яа-я:])({H})(?:H|Н)?(?![0-9A-Za-zА-Яа-я:]))")
+TOKEN = re.compile(rf"(?P<r>(?<![0-9A-Za-zА-Яа-я])({H})[HН]?\s*[-—–]\s*({H})[HН]?(?![0-9A-Za-zА-Яа-я]))|(?P<v>(?<![0-9A-Za-zА-Яа-я:])({H})(?:H|Н)?(?![0-9A-Za-zА-Яа-я:]))")
 
 
 def _hex(s):
@@ -22,6 +22,9 @@ def _hex(s):
 
 
 def text_of(h):
+    # keep each table row on one line: the whitespace MediaWiki puts between
+    # cells would otherwise read as blank lines and split a row into chunks
+    h = re.sub(r"<table.*?</table>", lambda m: re.sub(r">\s+|\s+<", lambda w: w.group(0).strip(), m.group(0)), h, flags=re.S)
     h = re.sub(r"</(td|th)>", " \t ", h)
     h = re.sub(r"</tr>|<br\s*/?>|</p>|</pre>|</li>|</h\d>", "\n", h)
     return html.unescape(re.sub(r"<[^>]+>", "", h))
@@ -53,7 +56,8 @@ def harvest(text):
             while k < len(toks) and toks[k][0] == "v":
                 k += 1
             ranges, values = toks[i:j], toks[j:k]
-            if len(ranges) == 1 and values:
+            if len(ranges) == 1 and values and values[0][1] not in ranges[0][1]:
+                # "6000Н-63FFH … по адресу 63FFH" is an address, not a checksum
                 out.append((*ranges[0][1], values[0][1]))
                 i = j + 1
             elif len(ranges) > 1 and len(values) == len(ranges):
