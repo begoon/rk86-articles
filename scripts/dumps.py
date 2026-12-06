@@ -290,10 +290,37 @@ def ocr_fix_line(p, fn):
     return sols
 
 
-def analyse(dump, stated=None):
+def parse_restored(text):
+    """Hex listing of a restored dump ("7000 C3 62 71 ...") -> {address: byte}."""
+    mem = {}
+    for line in text.splitlines():
+        toks = line.split()
+        if not toks:
+            continue
+        a = int(toks[0], 16)
+        for i, t in enumerate(toks[1:]):
+            mem[a + i] = int(t, 16)
+    return mem
+
+
+def _ranges(addrs):
+    """Sorted addresses -> "7004–700F, 71C5" style text."""
+    out, start = [], None
+    for i, a in enumerate(addrs):
+        if start is None:
+            start = a
+        if i + 1 == len(addrs) or addrs[i + 1] != a + 1:
+            out.append(fmt(start) if a == start else f"{fmt(start)}–{fmt(a)}")
+            start = None
+    return ", ".join(out)
+
+
+def analyse(dump, stated=None, restored=None):
     """Turn a parsed dump into segments with bytes, checksums and notes.
 
     stated: optional list of {"start","end","cs","where"} checksums printed in the article.
+    restored: optional {"mem": {address: byte}, "source": text, "notes": [(kind, text)]},
+    a dump restored from another source; its bytes replace the scanned ones.
     """
     notes = []  # (kind, text) kind: ok | fix | warn | err
     lines = sorted(dump["lines"], key=lambda p: p["addr"]) if False else dump["lines"]
@@ -356,7 +383,7 @@ def analyse(dump, stated=None):
 
     # unresolved bytes; "??" is printed in the magazine itself (value not given)
     blanks = []
-    for p in lines:
+    for p in lines if restored is None else []:
         for idx, tok in p["unknown"]:
             if tok == "??":
                 blanks.append(p["addr"] + idx)
@@ -376,6 +403,17 @@ def analyse(dump, stated=None):
             mem[a] = 0 if b is None else b
     if dups:
         notes.append(("warn", f"{dups} байт встречаются в таблице дважды; взято последнее значение."))
+    if restored is not None:
+        printed = {p["addr"] + idx: tok for p in lines for idx, tok in p["unknown"]}
+        changed = sorted(a for a, b in restored["mem"].items() if a in printed or mem.get(a) != b)
+        unread = [a for a in changed if a in printed]
+        detail = ", ".join(f"{fmt(a)}: {printed.get(a, f'{mem[a]:02X}' if a in mem else '—')}→{restored['mem'][a]:02X}" for a in changed)
+        text = f"Таблица сверена с {restored['source']}: заменено {len(changed)} байт"
+        if unread:
+            text += f", из них {len(unread)} нечитаемых или не указанных в журнале ({_ranges(unread)})"
+        notes.append(("fix", f"{text}. {detail}." if changed else f"Таблица сверена с {restored['source']}: расхождений нет."))
+        notes.extend(restored["notes"])
+        mem.update(restored["mem"])
     addrs = sorted(mem)
     segments = []
     start = prev = addrs[0]
