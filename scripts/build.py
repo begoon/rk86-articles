@@ -389,12 +389,12 @@ gtag('config', '{GA_ID}');
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{up}style.css">
-<script>try{{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+<script>try{{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("navFolded")==="1")document.documentElement.classList.add("nav-folded")}}catch(e){{}}</script>
 {extra_head}
 </head>
 <body class="{body_class}" data-root="{up}">
 <header class="topbar">
-  <button class="icon-btn nav-toggle" aria-label="Оглавление" data-action="nav">☰</button>
+  <button class="icon-btn nav-toggle" aria-label="Список статей" title="Свернуть или показать список статей" data-action="nav">☰</button>
   <a class="brand" href="{up}index.html"><span class="brand-mark">РК</span><span class="brand-text">Радио-86РК <span class="muted">· публикации</span></span></a>
   <button class="search-trigger" data-action="search" aria-label="Поиск"><span>Поиск по статьям…</span><kbd>/</kbd></button>
   <a class="emu-link" href="https://rk86.ru/" title="Эмулятор «Радио-86РК» в браузере">Эмулятор ↗</a>
@@ -565,7 +565,7 @@ def main():
 
         body = f"""<div class="layout">
 {sidebar(meta, a["slug"], 2)}
-<main class="content" data-pagefind-body>
+<main class="content{"" if aside else " wide"}" data-pagefind-body>
 <article class="article">
   <header class="article-head">
     <p class="kicker"><a href="../../index.html#y{a["year"]}" data-pagefind-ignore>{esc(a["issue"])}</a></p>
