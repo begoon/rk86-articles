@@ -466,7 +466,7 @@ def sidebar(articles, current_slug, depth):
         parts.append(f'<details class="year"{" open" if open_ else ""}><summary>{y} <span class="count">{len(items)}</span></summary><ul>')
         for a in items:
             cur = ' aria-current="page"' if a["slug"] == current_slug else ""
-            parts.append(f'<li><a href="{up}{a["url"]}"{cur}><span class="iss">{esc(a["issue_short"])}</span>{esc(a["name"])}</a></li>')
+            parts.append(f'<li><a href="{up}{a["url"]}"{cur}><span class="iss">{esc(a["issue_short"]).replace("/", "/<wbr>")}</span>{esc(a["name"])}</a></li>')
         parts.append("</ul></details>")
     parts.append("</div></nav>")
     return "".join(parts)
